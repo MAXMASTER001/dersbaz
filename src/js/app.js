@@ -473,6 +473,23 @@ const Router = (()=>{
     $$('.feedback,.modal-back,.banner,.speech').forEach(f=>f.remove());
     const app=$('#app');app.innerHTML='';
     window.scrollTo(0,0);
+    if(typeof Cloud!=='undefined'){
+      if(Cloud.isHttp()&&!Cloud.isLoaded()){
+        menuBack.hidden=true;$('#btn-class-back').hidden=true;
+        Cloud.showLoadingScreen(app);
+        return;
+      }
+      if(Cloud.mustLogin()){
+        menuBack.hidden=true;$('#btn-class-back').hidden=true;
+        Cloud.showLoginScreen(app);
+        return;
+      }
+      if(Cloud.needsOnboarding()){
+        menuBack.hidden=true;$('#btn-class-back').hidden=true;
+        Cloud.showOnboardingForm(app);
+        return;
+      }
+    }
     current=scr;
     try{scr.mount(app);}catch(err){console.error(err);app.innerHTML=`<div class="panel">Bir hata oluştu: ${esc(err.message)}</div>`;}
   }
@@ -502,8 +519,8 @@ const Router = (()=>{
   Router.go();
   if(!Store.persistent) setTimeout(()=>UI.toast('⚠️ Bu tarayıcı, dosyadan açılan sayfalarda kayıt yapmaya izin vermiyor. Oyun çalışır ama ilerleme ve eklenen sorular sayfa kapanınca silinir.','gold',8000),1200);
   Cloud.init().then(cs=>{
-    if(Router.current()==='profile'||Router.current()==='teacher') Router.go();
-    else if(!cs.authenticated&&!Store.profile().grade&&!Store.profile().studentCode){
+    Router.go();
+    if(!cs.available&&!Store.profile().grade&&!Store.profile().studentCode){
       setTimeout(()=>Game.editProfile(true),400);
     }
   });

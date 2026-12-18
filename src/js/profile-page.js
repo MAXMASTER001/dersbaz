@@ -109,21 +109,21 @@ const ProfilePage = (() => {
           <label>Ad Soyad
             <input class="inp" id="pf-name" maxlength="60" required placeholder="Örn: Elif Kaya" value="${esc(p.name || (cs.user && cs.user.name) || '')}">
           </label>
-          <label>Okul Adı
-            <input class="inp" id="pf-school" list="pf-school-list" maxlength="100" placeholder="Örn: Atatürk Anadolu Lisesi" value="${esc(p.schoolName || '')}">
+          <label>Okul Adı *
+            <input class="inp" id="pf-school" list="pf-school-list" maxlength="100" required placeholder="Örn: Atatürk Anadolu Lisesi" value="${esc(p.schoolName || '')}">
             <datalist id="pf-school-list">${knownSchools.map((s) => `<option value="${esc(s)}"></option>`).join('')}</datalist>
           </label>
-          <label>Sınıf
-            <select class="inp" id="pf-grade">
+          <label>Sınıf *
+            <select class="inp" id="pf-grade" required>
               <option value="">Seçiniz</option>
               ${['9','10','11','12','5','6','7','8','1','2','3','4'].map((g) => `<option value="${g}" ${String(p.grade) === g ? 'selected' : ''}>${g}. sınıf</option>`).join('')}
             </select>
           </label>
-          <label>Şube
-            <input class="inp" id="pf-section" maxlength="6" placeholder="Örn: A, B, K" value="${esc(p.section || '')}">
+          <label>Şube *
+            <input class="inp" id="pf-section" maxlength="6" required placeholder="Örn: A, B, K" value="${esc(p.section || '')}">
           </label>
-          <label>Öğrenci Numarası
-            <input class="inp" id="pf-number" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="20" placeholder="Örn: 1042" value="${esc(p.studentNumber || '')}">
+          <label>Öğrenci Numarası *
+            <input class="inp" id="pf-number" type="text" inputmode="numeric" pattern="[0-9]+" maxlength="20" required placeholder="Örn: 1042" value="${esc(p.studentNumber || '')}">
           </label>
           ${cs.authenticated ? `<label>Sınıf Katılım Kodu (isteğe bağlı)
             <input class="inp" id="pf-join-code" maxlength="20" placeholder="Öğretmeninin verdiği kod (örn: D9-AB12)">

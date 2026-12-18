@@ -157,6 +157,12 @@ export async function PATCH(request) {
     const joinCode = cleanText(body.joinCode, 20).toUpperCase();
 
     if (!displayName) return json({ error: 'Ad Soyad gerekli.' }, 400);
+    if (!auth.isTeacher) {
+      if (!schoolName) return json({ error: 'Okul adı gerekli.' }, 400);
+      if (!grade) return json({ error: 'Sınıf seçimi gerekli.' }, 400);
+      if (!section) return json({ error: 'Şube gerekli.' }, 400);
+      if (!studentNumber) return json({ error: 'Öğrenci numarası gerekli.' }, 400);
+    }
     if (!ALLOWED_GRADES.has(grade)) return json({ error: 'Geçersiz sınıf seçimi.' }, 400);
     if (section && !/^[A-ZÇĞİÖŞÜ0-9]{1,6}$/.test(section)) {
       return json({ error: 'Şube yalnızca harf veya rakam olmalıdır.' }, 400);
