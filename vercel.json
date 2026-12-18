@@ -1,0 +1,7 @@
+{
+  "buildCommand": "node build.js --check",
+  "outputDirectory": "src",
+  "rewrites": [
+    { "source": "/dersbaz.html", "destination": "/index.html" }
+  ]
+}
