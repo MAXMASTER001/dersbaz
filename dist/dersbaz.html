@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script>try{var _s=JSON.parse(localStorage.getItem("ko_settings")||"{}");document.documentElement.setAttribute("data-theme",_s.theme||"defter");}catch(e){document.documentElement.setAttribute("data-theme","defter");}</script>
 <title>Dersbaz – Kimya Etkinlikleri</title>
+<link rel="icon" type="image/png" href="assets/dersbaz-logo.png">
 <script>if(!location.hash){window.DERSBAZ_CHEMISTRY_START=true;location.hash="/menu";}</script>
 <style>
 
@@ -1426,6 +1427,43 @@ window.DERSBAZ_PERIODIC_PDF="data:application/pdf;base64,JVBERi0xLjQKJZOMi54gUmV
 <style>
 .gl-boyles .gl-readouts{grid-template-columns:repeat(2,minmax(0,1fr))}.gl-boyles #gl-P,.gl-boyles #gl-V{font-size:clamp(32px,5vw,48px);color:#002395}.gl-boyles #gl-slider-label{font-size:26px}.gl-boyles-examples p{font-size:20px;font-weight:700;line-height:1.9}.gl-boyles .gas-number-scale{margin-left:16px;margin-right:16px}.gl-boyles .gas-number-tick{font-size:14px;min-width:36px}
 </style>
+<style>
+/* Bulut girişi, profil sayfası, rozetler ve öğretmen takip paneli stilleri */
+.cloud-auth-btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;border-radius:10px}
+.cloud-google-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 18px;border-radius:12px;border:2px solid #cbd5e1;background:#fff;color:#1e293b;font-weight:800;font-size:16px;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.cloud-google-btn:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,.1)}
+.cloud-role-pill{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800;background:#e0e7ff;color:#002395}
+.cloud-role-pill.teacher{background:#fef3c7;color:#92400e}
+.cloud-streak-pill{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:800;background:#ffedd5;color:#c2410c;margin-left:6px}
+.pf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:16px 0}
+.pf-form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0}
+.pf-form-grid label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14px}
+.pf-stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:14px 0}
+.pf-stat-card{padding:14px;border-radius:12px;border:1px solid #cbd5e1;background:var(--paper,#fff);text-align:center}
+.pf-stat-card b{display:block;font-size:26px;color:#002395;line-height:1.2}
+.pf-stat-card span{font-size:13px;opacity:.8}
+.lb-list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.lb-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:10px;border:1px solid #cbd5e1;background:var(--paper,#fff)}
+.lb-row.me{border-color:#002395;background:#eef2ff;font-weight:800}
+.lb-rank{min-width:30px;font-weight:900;color:#002395}
+.td-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.td-table-wrap{overflow-x:auto;margin-top:12px;border:1px solid #cbd5e1;border-radius:12px;background:var(--paper,#fff)}
+.td-table{width:100%;border-collapse:collapse;font-size:14px}
+.td-table th,.td-table td{padding:10px 12px;text-align:left;border-bottom:1px solid #e2e8f0;white-space:nowrap}
+.td-table th{background:rgba(0,35,149,.06);font-weight:800;color:#002395}
+.td-table tbody tr{cursor:pointer;transition:background .1s}
+.td-table tbody tr:hover{background:rgba(0,35,149,.05)}
+.td-bar-track{height:10px;border-radius:999px;background:#e2e8f0;overflow:hidden;margin-top:6px}
+.td-bar-fill{height:100%;border-radius:999px;background:#16a34a}
+.td-bar-fill.mid{background:#f59e0b}
+.td-bar-fill.low{background:#dc2626}
+.td-code-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:8px;background:#eef2ff;color:#002395;font-family:ui-monospace,monospace;font-weight:900;font-size:15px}
+.td-room-card{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border:1px solid #cbd5e1;border-radius:12px;margin-top:10px;background:var(--paper,#fff)}
+.tile-done-badge{position:absolute;top:10px;right:10px;background:#16a34a;color:#fff;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px}
+.mode-tile{position:relative}
+.td-timeline{display:flex;flex-direction:column;gap:8px;max-height:320px;overflow-y:auto;margin-top:10px}
+.td-timeline-item{display:flex;justify-content:space-between;gap:10px;padding:8px 10px;border:1px solid #e2e8f0;border-radius:8px;font-size:13px}
+</style>
 </head>
 <body>
 <canvas id="bg-canvas"></canvas>
@@ -1442,6 +1480,8 @@ window.DERSBAZ_PERIODIC_PDF="data:application/pdf;base64,JVBERi0xLjQKJZOMi54gUmV
       </div>
     </div>
     <a class="icon-btn" href="#/dersler" title="Ders değiştir">📚</a>
+    <button type="button" class="btn btn-sm btn-ghost cloud-auth-btn" id="btn-cloud-auth" hidden>Giriş Yap</button>
+    <a class="btn btn-sm btn-primary" id="btn-teacher-dash" href="#/teacher" hidden>📊 Öğrenci Takip</a>
     <a class="btn btn-sm btn-ghost" id="btn-subject-back" href="#/menu" hidden>← Ders menüsüne dön</a>
     <button class="btn btn-sm btn-ghost" id="btn-lesson-notes" aria-expanded="false" aria-controls="lesson-notes">✎ Yazı sayfası aç</button>
     <button class="btn btn-sm btn-ghost" id="btn-lesson-pdf" aria-controls="lesson-notes">＋ PDF ekle</button>
@@ -3330,7 +3370,7 @@ const Store = (()=>{
     equations(){return get('equations',null)||clone(DEFAULT_EQUATIONS);},
     saveEquations(a){return set('equations',a);},
     profile(){
-      const def={name:'',grade:'',section:'',studentNumber:'',studentCode:'',avatar:'🧑‍🔬',xp:0,badges:[],best:0,balance:{},atomDone:[],phDone:[],orbital:{},levels:{},games:{},bestBy:{},gasDone:[],
+      const def={name:'',schoolName:'',grade:'',section:'',studentNumber:'',studentCode:'',avatar:'🧑‍🔬',xp:0,streakDays:0,lastActiveDate:'',badges:[],best:0,balance:{},atomDone:[],phDone:[],orbital:{},levels:{},games:{},bestBy:{},gasDone:[],activities:{},
         stats:{answered:0,correct:0,games:0,bestCombo:0}};
       const p=Object.assign(def,get('profile',{}));
       p.stats=Object.assign(def.stats,p.stats||{});
@@ -5611,7 +5651,7 @@ const PeriodicProperties=(()=>{
  function quizMenu(){root.innerHTML=`<section class="screen"><button class="btn btn-sm btn-ghost" id="pp-quiz-back">← Periyodik Özellikler menüsüne dön</button><h1 class="screen-title">🎯 Soru Kartları</h1><p class="sub">${quiz.length} soru · Her soruda 4 şık · Z: atom numarası</p><div class="pp-question-grid">${quiz.map((q,i)=>`<button type="button" class="pp-question-tile ${quizSolved.has(i)?'pp-solved':''}" data-pp-quiz="${i}"><b>${i+1}</b><span>${q.topic}</span>${quizSolved.has(i)?'<small>✓ Tamamlandı</small>':''}</button>`).join('')}</div></section>`;root.querySelector('#pp-quiz-back').onclick=menu;root.querySelectorAll('[data-pp-quiz]').forEach(b=>b.onclick=()=>{quizIndex=+b.dataset.ppQuiz;quizChoice=-1;quizWrong=false;quizHint=false;renderQuiz();});}
  function renderQuiz(){const q=quiz[quizIndex],correct=quizChoice===q.correct;
  root.innerHTML=`<section class="screen lesson-handout periodic-foy" data-handout-key="pp:quiz:${quizIndex}"><nav class="topic-back"><button type="button" class="btn btn-sm btn-ghost" id="pp-quiz-list">← Soru kartlarına dön</button></nav><h1 class="screen-title">${q.topic}</h1><p>Soru ${quizIndex+1} / ${quiz.length}</p><div class="pp-atom-labels">${q.elements.map(([z,s])=>`<span><b>${s}</b><small>Z = ${z}</small></span>`).join('')}</div><h2>${q.q}</h2><div class="pp-choice-grid">${q.options.map((o,i)=>correct&&i!==q.correct?'':`<button type="button" class="pp-choice ${correct?'pp-correct':''}" data-pp-choice="${i}" ${correct?'disabled':''}><b>${'ABCD'[i]}</b><span>${o}</span></button>`).join('')}</div><div role="status" aria-live="polite">${correct?`<div class="pp-celebration"><h2>🎉 Tebrikler!</h2><p>${q.why}</p></div>`:quizWrong?'<p class="pp-retry">Yanlış cevap. Tekrar dene.</p>':''}</div>${!correct?`<button class="btn btn-ghost" id="pp-quiz-hint">İpucu</button>${quizHint?`<p>${q.hint}</p>`:''}`:''}<nav class="topic-back"><button class="btn btn-ghost" id="pp-quiz-prev" ${quizIndex===0?'disabled':''}>← Önceki soru</button><button class="btn btn-primary" id="pp-quiz-next">${quizIndex===quiz.length-1?'Soru kartlarına dön':'Sonraki soru →'}</button></nav></section>`;
- root.querySelector('#pp-quiz-list').onclick=quizMenu;root.querySelectorAll('[data-pp-choice]').forEach(b=>b.onclick=()=>{quizChoice=+b.dataset.ppChoice;quizWrong=quizChoice!==q.correct;if(!quizWrong)quizSolved.add(quizIndex);renderQuiz();});const hint=root.querySelector('#pp-quiz-hint');if(hint)hint.onclick=()=>{quizHint=true;renderQuiz();};root.querySelector('#pp-quiz-prev').onclick=()=>{if(quizIndex>0){quizIndex--;quizChoice=-1;quizWrong=false;quizHint=false;renderQuiz();}};root.querySelector('#pp-quiz-next').onclick=()=>{if(quizIndex===quiz.length-1){quizMenu();return;}quizIndex++;quizChoice=-1;quizWrong=false;quizHint=false;renderQuiz();};
+ root.querySelector('#pp-quiz-list').onclick=quizMenu;root.querySelectorAll('[data-pp-choice]').forEach(b=>b.onclick=()=>{quizChoice=+b.dataset.ppChoice;quizWrong=quizChoice!==q.correct;if(!quizWrong&&!quizSolved.has(quizIndex)){quizSolved.add(quizIndex);if(typeof Game!=='undefined'&&Game.finishActivity&&quizSolved.size%5===0)Game.finishActivity({activityId:'periodicproperties',mode:'cards',correct:quizSolved.size,total:quiz.length,xp:40,badge:quizSolved.size===quiz.length?'gasMaster':null});}renderQuiz();});const hint=root.querySelector('#pp-quiz-hint');if(hint)hint.onclick=()=>{quizHint=true;renderQuiz();};root.querySelector('#pp-quiz-prev').onclick=()=>{if(quizIndex>0){quizIndex--;quizChoice=-1;quizWrong=false;quizHint=false;renderQuiz();}};root.querySelector('#pp-quiz-next').onclick=()=>{if(quizIndex===quiz.length-1){quizMenu();return;}quizIndex++;quizChoice=-1;quizWrong=false;quizHint=false;renderQuiz();};
  }
 
  function trend(){const radius=topic===0;return `<div class="pp-trend"><div><h3>Aynı periyotta →</h3><p>${topics[topic].horizontal}</p></div><div><h3>Aynı grupta ↓</h3><p>${topics[topic].vertical}</p></div><p class="pp-direction">${radius?'Artış yönü: ← ve ↓':'Genel artış yönü: → ve ↑'}</p></div>`;}
@@ -5753,7 +5793,7 @@ const BondLessons=(()=>{
  if(mode==='lesson'){
  root.querySelectorAll('[data-bl-metal]').forEach(b=>b.onclick=()=>{metalIndex=+b.dataset.blMetal;render();});
  if(index===0){const motion=root.querySelector('#bm-motion'),svg=root.querySelector('#bm-svg');motion.onclick=()=>{const paused=svg.animationsPaused();if(paused){svg.unpauseAnimations();motion.textContent='⏸ Elektronları durdur';}else{svg.pauseAnimations();motion.textContent='▶ Elektronları hareket ettir';}motion.setAttribute('aria-pressed',String(paused));};}
- root.querySelector('#bl-practice').onclick=()=>{mode='quiz';qi=0;choice=-1;hint=false;render();};if(index===3)root.querySelector('#lf-toggle').onclick=()=>{lewisShown=!lewisShown;render();};root.querySelectorAll('[data-bl-atom]').forEach(b=>b.onclick=()=>{lewisIndex=+b.dataset.blAtom;lewisShown=false;render();});}else{root.querySelectorAll('[data-bl-q]').forEach(b=>b.onclick=()=>{qi=+b.dataset.blQ;choice=-1;hint=false;render();});root.querySelectorAll('[data-bl-choice]').forEach(b=>b.onclick=()=>{choice=+b.dataset.blChoice;render();});const h=root.querySelector('#bl-hint');if(h)h.onclick=()=>{hint=true;render();};root.querySelector('#bl-prev').onclick=()=>{if(qi>0){qi--;choice=-1;hint=false;render();}};root.querySelector('#bl-next').onclick=()=>{if(qi===t.questions.length-1){mode='lesson';}else qi++;choice=-1;hint=false;render();};}
+ root.querySelector('#bl-practice').onclick=()=>{mode='quiz';qi=0;choice=-1;hint=false;render();};if(index===3)root.querySelector('#lf-toggle').onclick=()=>{lewisShown=!lewisShown;render();};root.querySelectorAll('[data-bl-atom]').forEach(b=>b.onclick=()=>{lewisIndex=+b.dataset.blAtom;lewisShown=false;render();});}else{root.querySelectorAll('[data-bl-q]').forEach(b=>b.onclick=()=>{qi=+b.dataset.blQ;choice=-1;hint=false;render();});root.querySelectorAll('[data-bl-choice]').forEach(b=>b.onclick=()=>{choice=+b.dataset.blChoice;render();});const h=root.querySelector('#bl-hint');if(h)h.onclick=()=>{hint=true;render();};root.querySelector('#bl-prev').onclick=()=>{if(qi>0){qi--;choice=-1;hint=false;render();}};root.querySelector('#bl-next').onclick=()=>{if(qi===t.questions.length-1){if(typeof Game!=='undefined'&&Game.finishActivity)Game.finishActivity({activityId:'chemicalbonds',mode:t.name,correct:t.questions.length,total:t.questions.length,xp:40,badge:'bondMaster'});mode='lesson';}else qi++;choice=-1;hint=false;render();};}
  }
  function menu(){IonicFormation.unmount();CovalentFormation.unmount();root.innerHTML=`<section class="screen"><h1 class="screen-title">Bağlar ve Moleküller</h1><p class="sub">6 konu · 14 örnek · 18 dört şıklı soru</p><div class="mode-pick sy-menu-compact">${lessons.map((t,i)=>`<button type="button" data-bl-topic="${i}" class="mode-card"><div class="mi">${t.icon}</div><h4>${t.name}</h4><p>Tanım, görsel, örnekler ve soru kartları</p></button>`).join('')}</div></section>`;root.querySelectorAll('[data-bl-topic]').forEach(b=>b.onclick=()=>{index=+b.dataset.blTopic;mode='lesson';qi=0;choice=-1;hint=false;render();});}
  function screen(i){return {mount(app){root=app;index=i;mode='lesson';qi=0;choice=-1;hint=false;lewisIndex=0;metalIndex=0;lewisShown=false;render();},unmount(){IonicFormation.unmount();CovalentFormation.unmount();root=null;}};}
@@ -5875,7 +5915,7 @@ const MolWorkshop=(()=>{
   const NA=6.02e23,fmt=v=>Number(v.toFixed(4)).toLocaleString('tr-TR'),numN=v=>fmt(v/1e23)+' × 10²³ tane';
   let root=null,tab=0,scaleIndex=0,weights=[],released=false,formulaIndex=0,atoms={},built=false,coefficient=1,transferIndex=0,bridgeStep=0,quizIndex=0,quizAnswers={},message='',bad=false,freeIndex=0,freeUnit='mol',freeValue=1;
   function feedback(text,wrong=false){message=text;bad=wrong;if(wrong)FX.banner('✗ Yeniden dene','bad');}
-  function celebrate(){if(!window.matchMedia||!window.matchMedia('(prefers-reduced-motion: reduce)').matches)FX.confetti(90);FX.banner('🎉 Tebrikler!','good');}
+  function celebrate(){if(!window.matchMedia||!window.matchMedia('(prefers-reduced-motion: reduce)').matches)FX.confetti(90);FX.banner('🎉 Tebrikler!','good');if(typeof Game!=='undefined'&&Game.finishActivity)Game.finishActivity({activityId:'molworkshop',mode:'tab'+tab,correct:1,total:1,xp:20,badge:'molMaster',silent:true});}
   function mount(app){root=app;tab=0;scaleIndex=0;weights=[];released=false;formulaIndex=0;atoms={};built=false;coefficient=1;transferIndex=0;bridgeStep=0;quizIndex=0;quizAnswers={};message='';bad=false;freeIndex=0;freeUnit='mol';freeValue=1;render();}
   function unmount(){root=null;}
   function choiceButtons(items,active,attr){return `<div class="mw-choices">${items.map((text,i)=>`<button class="btn btn-sm ${i===active?'btn-primary':'btn-ghost'}" ${attr}="${i}" aria-pressed="${i===active}">${text}</button>`).join('')}</div>`;}
@@ -8137,7 +8177,7 @@ const AtomNumberLesson=(()=>{
  <div class="pf-notes"><h2>Atom numarası nedir?</h2><p><b>Atom numarası (Z), çekirdekteki proton sayısıdır.</b> Nötr atomda proton ve elektron sayıları eşittir. Bu yüzden nötr atomun toplam elektron sayısı bize atom numarasını verir.</p><p><b>Nötr atom için: Z = proton sayısı = toplam elektron sayısı.</b></p></div><h2>${kind==='orbital'?'Elektron diziliminden nasıl buluruz?':'Katman dağılımından nasıl buluruz?'}</h2><p>${kind==='orbital'?'1s, 2s, 2p gibi ifadelerin sağ üstündeki elektron sayılarını topla. Başta yazan 1, 2, 3 gibi enerji düzeyi sayılarını toplama.':'Her katmandaki elektron sayısını topla. Örneğin 2–8–1 gösteriminde birinci katmanda 2, ikinci katmanda 8, üçüncü katmanda 1 elektron vardır.'}</p><label for="an-sample"><b>Birlikte inceleyelim</b></label><select class="inp" id="an-sample">${atoms.map((x,i)=>`<option value="${i}" ${i===sample?'selected':''}>${x.name} (${x.s})</option>`).join('')}</select><article class="panel">${representation(a,reveal>=3)}<div aria-live="polite">${reveal>=1?`<p class="cc-step"><b>1. Elektronları say:</b> ${parts(a).join(' + ')} = ${a.z} elektron.</p>`:''}${reveal>=2?`<p class="cc-step"><b>2. Nötr atomu hatırla:</b> Elektron sayısı = proton sayısı = ${a.z}.</p>`:''}${reveal>=3?`<p class="cc-step"><b>3. Sonuç:</b> Z = ${a.z}. Bu element ${a.name} (${a.s}).</p>`:''}</div><button class="btn btn-primary" id="an-step" ${reveal>=3?'disabled':''}>${reveal?'Sonraki adımı göster':'Çözümü adım adım aç'}</button><button class="btn btn-ghost" id="an-hide">Çözümü kapat</button></article><p class="help">Bu etkinlikteki bütün tanecikler nötr atomdur. İyonlarda elektron sayısı tek başına atom numarasını vermez. Bohr çizimi, ilk 20 element için basitleştirilmiş katman modelidir.</p>`:`<article class="panel"><h2>Soru ${question+1} / 10</h2><p>Aşağıdaki elektron düzenine sahip <b>nötr atomun atom numarası</b> kaçtır?</p>${representation(a,correct)}${correct?`<div class="pp-celebration" role="status"><h2>🎉 Tebrikler!</h2><p>${parts(a).join(' + ')} = ${a.z} elektron. Nötr atom için <b>Z = ${a.z}</b>.</p></div><button class="btn btn-primary" id="an-next">${question===9?'Tamamla':'Sonraki soru →'}</button>`:`<form id="an-answer-form"><label for="an-answer">Atom numarası (Z)</label><input class="inp" id="an-answer" type="text" inputmode="numeric" autocomplete="off" maxlength="3" required><button class="btn btn-primary" type="submit">Cevabı kontrol et</button></form><p role="status" class="pp-retry">${feedback}</p>`}</article>`}</section>`;
  root.querySelectorAll('[data-an-kind]').forEach(b=>b.onclick=()=>{kind=b.dataset.anKind;reveal=0;correct=false;feedback='';render();});root.querySelector('#an-lesson').onclick=()=>{mode='lesson';reveal=0;render();};root.querySelector('#an-quiz').onclick=()=>{mode='quiz';question=0;correct=false;feedback='';render();};
  if(mode==='lesson'){root.querySelector('#an-sample').onchange=e=>{sample=Number(e.target.value);reveal=0;render();};root.querySelector('#an-step').onclick=()=>{reveal=Math.min(3,reveal+1);render();};root.querySelector('#an-hide').onclick=()=>{reveal=0;render();};}
- else if(correct)root.querySelector('#an-next').onclick=()=>{if(question===9){mode='lesson';reveal=0;}else question++;correct=false;feedback='';render();};
+ else if(correct)root.querySelector('#an-next').onclick=()=>{if(question===9){if(typeof Game!=='undefined'&&Game.finishActivity)Game.finishActivity({activityId:'atomnumber',mode:kind,correct:10,total:10,xp:60,badge:'atomNumMaster'});mode='lesson';reveal=0;}else question++;correct=false;feedback='';render();};
  else root.querySelector('#an-answer-form').onsubmit=e=>{e.preventDefault();const answer=root.querySelector('#an-answer').value.trim();if(!/^[0-9]+$/.test(answer)){feedback='Atom numarasını rakamlarla yaz.';}else if(Number(answer)===a.z){correct=true;feedback='';}else feedback='Yanlış cevap. Elektron sayılarını toplayıp tekrar dene.';render();if(!correct)root.querySelector('#an-answer').focus();};
  }
  return {mount(app){root=app;kind='orbital';sample=4;reveal=0;mode='lesson';question=0;correct=false;feedback='';render();},unmount(){root=null;}};
@@ -8184,15 +8224,852 @@ const GroupFinding=(()=>{
  {s:'Si',z:14,p:3,g:'4A',given:'config',c:'1s² 2s² 2p⁶ 3s² 3p²',opts:['2A','4B','6A'],pos:3,why:'Son katman 3. enerji düzeyidir. 3s² + 3p² → 2 + 2 = 4 değerlik elektronu bulunduğundan grup 4A’dır (Si, Z = 14).'},
  {s:'Zn',z:30,p:4,g:'2B',given:'proton',opts:['2A','1B','8B'],pos:1,why:'30 protonlu nötr atomun dizilimi 1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ şeklindedir. d blokunda 4s² + 3d¹⁰ → 2 + 10 = 12 olduğundan grup 2B’dir (Zn).'}
  ];
- let root=null,mode='lesson',kind='orbital',q=0,choice=-1;
+ let root=null,mode='lesson',kind='orbital',q=0,choice=-1,firstTryCorrect=0,missedThis=false;
  const value=(a,k)=>k==='orbital'?`${a.p}. periyot · ${a.g}`:a.g;
  function options(a){if(kind==='ab'){const result=a.opts.slice();result.splice(a.pos,0,a.g);return result;}const good=value(a,kind);const groups=['1A','2A','3A','4A','5A','6A','7A','8A','1B','2B','3B','8B'];const alternatives=groups.filter(g=>g!==a.g).map(g=>kind==='orbital'?`${a.p}. periyot · ${g}`:g);if(kind==='orbital')alternatives.unshift(`${a.p===3?4:3}. periyot · ${a.g}`);const result=alternatives.slice(0,3);result.splice(q%4,0,good);return result;}
  function nav(){return '<nav class="topic-back"><a class="btn btn-ghost" href="#/menu">← Kimya menüsüne dön</a><button class="btn btn-ghost" id="gf-menu">← Grup Bulma menüsüne dön</button></nav>';}
- function home(){mode='lesson';q=0;choice=-1;root.innerHTML=`<section class="screen lesson-handout periodic-foy gf-lesson"><a class="btn btn-ghost" href="#/menu">← Kimya menüsüne dön</a><h1 class="screen-title">Grup Bulma</h1><p>9. sınıf · Elektron dizilimi, periyot ve grup ilişkisi</p><div class="pf-notes"><h2>Önce nötr atomun temel hâl elektron dizilimini yaz</h2><p><b>Valans elektronları:</b> Atomun en dış temel enerji kabuğundaki elektronlarıdır.</p><p><b>Valans orbitalleri:</b> Valans elektronlarının yer aldığı orbitallerdir.</p><p><b>Periyot:</b> Dizilimdeki en büyük ana enerji düzeyi (n), periyot numarasıdır. Dizilimin en son yazılan orbitalindeki sayı her zaman en büyük n değildir.</p></div><h2>s ve p blokları · A grupları</h2><p>Son katmandaki s ve p elektronlarını topla. Toplam, A grup numarasını verir.</p><p class="gf-config">ns¹ → 1A · ns² → 2A<br>ns² np¹ → 3A … ns² np⁶ → 8A</p><p><b>He istisnası:</b> 1s² dizilimine sahiptir; 1. periyot, 8A grubundadır.</p><article class="panel"><h3>Birlikte inceleyelim · Cl (Z = 17)</h3><p class="gf-config">1s² 2s² 2p⁶ 3s² 3p⁵</p><details><summary>Grup ve periyodu göster</summary><p>En büyük n = 3 → 3. periyot. Son katmandaki 3s² ve 3p⁵ elektronları: 2 + 5 = 7 → 7A.</p></details></article><article class="panel"><h3>Birlikte inceleyelim · Mg (Z = 12)</h3><p class="gf-config">1s² 2s² 2p⁶ 3s²</p><details><summary>Grup ve periyodu göster</summary><p>En büyük n = 3 → 3. periyot. 3s² → 2A.</p></details></article><details class="panel"><summary><b>d bloku · B grupları ve örnek</b></summary><p>ns ve (n−1)d elektron sayılarını topla. Toplam 3–7 ise 3B–7B; 8, 9 veya 10 ise 8B; 11 ise 1B; 12 ise 2B.</p><p><b>Fe (Z = 26):</b> 1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d⁶. En büyük n = 4 → 4. periyot. 2 + 6 = 8 → 8B.</p><p><b>Temel hâl istisnaları:</b> Cr (Z = 24): 1s² 2s² 2p⁶ 3s² 3p⁶ 4s¹ 3d⁵ → 6B. Cu (Z = 29): 1s² 2s² 2p⁶ 3s² 3p⁶ 4s¹ 3d¹⁰ → 1B. İkisi de 4. periyottadır.</p></details><div class="pf-notes"><h2>Yalnız periyot verilirse grup bulunur mu?</h2><p><b>Hayır.</b> Aynı periyotta farklı gruplardan elementler vardır. Grup bulmak için valans elektron sayısı veya valans orbital dizilimi gibi ek bilgi gerekir.</p><p>Örneğin 3. periyotta 1 değerlik elektronlu A grubu elementi Na → 1A; 7 değerlik elektronlu A grubu elementi Cl → 7A.</p></div><h2>Sıra sende</h2><div class="mode-pick sy-menu-compact"><button class="mode-card" data-gf-kind="orbital"><h3>Elektron dizilimine göre</h3><p>10 soru · Grup ve periyodu bul.</p></button><button class="mode-card" data-gf-kind="period"><h3>Periyot ve ek bilgiye göre</h3><p>10 soru · Verilen valans bilgisinden grubu bul.</p></button><button class="mode-card" data-gf-kind="ab"><h3>A ve B grupları (karma)</h3><p>10 soru · Elektron dizilimi ve proton sayısından grubu bul.</p></button></div></section>`;root.querySelectorAll('[data-gf-kind]').forEach(b=>b.onclick=()=>{kind=b.dataset.gfKind;mode='quiz';q=0;choice=-1;render();});}
- function render(){const list=kind==='orbital'?orbitalQuestions:kind==='ab'?abQuestions:periodQuestions,a=list[q],answers=options(a),right=answers.indexOf(value(a,kind)),correct=choice===right,title=kind==='orbital'?'Elektron dizilimi':kind==='ab'?'A ve B grupları':'Periyot ve ek bilgi',sub=kind==='ab'?`Soru ${q+1} / ${list.length} · Nötr, temel hâl atomları · ${a.given==='config'?'Elektron dizilimi verildi':'Proton sayısı verildi'}`:`Soru ${q+1} / ${list.length} · Nötr, temel hâl atomları`,prompt=kind==='orbital'?'Bu atomun grubu ve periyodu nedir?':kind==='ab'?(a.given==='config'?'Verilen elektron dizilimine göre bu atomun grubu nedir?':'Verilen proton sayısına göre bu nötr atomun grubu nedir?'):'Bu elementin grubu nedir?',stem=kind==='orbital'?`<p class="gf-config">${a.c}</p>`:kind==='ab'?(a.given==='config'?`<p class="gf-config">${a.c}</p>`:`<p class="gf-config">Proton sayısı (Z) = ${a.z}</p>`):`<p class="pp-lead">${a.clue}</p>`,retry=kind==='ab'&&a.given==='proton'?'Yanlış cevap. Önce elektron dizilimini yazıp valans elektronlarını kontrol ederek tekrar dene.':'Yanlış cevap. Periyot ve valans elektronlarını kontrol ederek tekrar dene.';root.innerHTML=`<section class="screen lesson-handout periodic-foy gf-lesson">${nav()}<h1 class="screen-title">Grup Bulma · ${title}</h1><p>${sub}</p><article class="panel"><h2>${prompt}</h2>${stem}<div class="pp-choice-grid">${answers.map((answer,i)=>correct&&i!==right?'':`<button class="pp-choice ${correct?'pp-correct':''}" data-gf-choice="${i}" ${correct?'disabled':''}><b>${'ABCD'[i]}</b><span>${answer}</span></button>`).join('')}</div><div aria-live="polite">${correct?`<div class="pp-celebration"><h2>🎉 Tebrikler!</h2><p>${a.why}</p></div><button class="btn btn-primary" id="gf-next">${q===list.length-1?'Tamamla':'Sonraki soru →'}</button>`:choice>=0?`<p class="pp-retry">${retry}</p>`:''}</div></article></section>`;root.querySelector('#gf-menu').onclick=home;root.querySelectorAll('[data-gf-choice]').forEach(b=>b.onclick=()=>{choice=Number(b.dataset.gfChoice);render();});if(correct)root.querySelector('#gf-next').onclick=()=>{if(q===list.length-1)home();else{q++;choice=-1;render();}};}
+ function home(){mode='lesson';q=0;choice=-1;root.innerHTML=`<section class="screen lesson-handout periodic-foy gf-lesson"><a class="btn btn-ghost" href="#/menu">← Kimya menüsüne dön</a><h1 class="screen-title">Grup Bulma</h1><p>9. sınıf · Elektron dizilimi, periyot ve grup ilişkisi</p><div class="pf-notes"><h2>Önce nötr atomun temel hâl elektron dizilimini yaz</h2><p><b>Valans elektronları:</b> Atomun en dış temel enerji kabuğundaki elektronlarıdır.</p><p><b>Valans orbitalleri:</b> Valans elektronlarının yer aldığı orbitallerdir.</p><p><b>Periyot:</b> Dizilimdeki en büyük ana enerji düzeyi (n), periyot numarasıdır. Dizilimin en son yazılan orbitalindeki sayı her zaman en büyük n değildir.</p></div><h2>s ve p blokları · A grupları</h2><p>Son katmandaki s ve p elektronlarını topla. Toplam, A grup numarasını verir.</p><p class="gf-config">ns¹ → 1A · ns² → 2A<br>ns² np¹ → 3A … ns² np⁶ → 8A</p><p><b>He istisnası:</b> 1s² dizilimine sahiptir; 1. periyot, 8A grubundadır.</p><article class="panel"><h3>Birlikte inceleyelim · Cl (Z = 17)</h3><p class="gf-config">1s² 2s² 2p⁶ 3s² 3p⁵</p><details><summary>Grup ve periyodu göster</summary><p>En büyük n = 3 → 3. periyot. Son katmandaki 3s² ve 3p⁵ elektronları: 2 + 5 = 7 → 7A.</p></details></article><article class="panel"><h3>Birlikte inceleyelim · Mg (Z = 12)</h3><p class="gf-config">1s² 2s² 2p⁶ 3s²</p><details><summary>Grup ve periyodu göster</summary><p>En büyük n = 3 → 3. periyot. 3s² → 2A.</p></details></article><details class="panel"><summary><b>d bloku · B grupları ve örnek</b></summary><p>ns ve (n−1)d elektron sayılarını topla. Toplam 3–7 ise 3B–7B; 8, 9 veya 10 ise 8B; 11 ise 1B; 12 ise 2B.</p><p><b>Fe (Z = 26):</b> 1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d⁶. En büyük n = 4 → 4. periyot. 2 + 6 = 8 → 8B.</p><p><b>Temel hâl istisnaları:</b> Cr (Z = 24): 1s² 2s² 2p⁶ 3s² 3p⁶ 4s¹ 3d⁵ → 6B. Cu (Z = 29): 1s² 2s² 2p⁶ 3s² 3p⁶ 4s¹ 3d¹⁰ → 1B. İkisi de 4. periyottadır.</p></details><div class="pf-notes"><h2>Yalnız periyot verilirse grup bulunur mu?</h2><p><b>Hayır.</b> Aynı periyotta farklı gruplardan elementler vardır. Grup bulmak için valans elektron sayısı veya valans orbital dizilimi gibi ek bilgi gerekir.</p><p>Örneğin 3. periyotta 1 değerlik elektronlu A grubu elementi Na → 1A; 7 değerlik elektronlu A grubu elementi Cl → 7A.</p></div><h2>Sıra sende</h2><div class="mode-pick sy-menu-compact"><button class="mode-card" data-gf-kind="orbital"><h3>Elektron dizilimine göre</h3><p>10 soru · Grup ve periyodu bul.</p></button><button class="mode-card" data-gf-kind="period"><h3>Periyot ve ek bilgiye göre</h3><p>10 soru · Verilen valans bilgisinden grubu bul.</p></button><button class="mode-card" data-gf-kind="ab"><h3>A ve B grupları (karma)</h3><p>10 soru · Elektron dizilimi ve proton sayısından grubu bul.</p></button></div></section>`;root.querySelectorAll('[data-gf-kind]').forEach(b=>b.onclick=()=>{kind=b.dataset.gfKind;mode='quiz';q=0;choice=-1;firstTryCorrect=0;missedThis=false;window.scrollTo(0,0);render();});}
+ function render(){const list=kind==='orbital'?orbitalQuestions:kind==='ab'?abQuestions:periodQuestions,a=list[q],answers=options(a),right=answers.indexOf(value(a,kind)),correct=choice===right,title=kind==='orbital'?'Elektron dizilimi':kind==='ab'?'A ve B grupları':'Periyot ve ek bilgi',sub=kind==='ab'?`Soru ${q+1} / ${list.length} · Nötr, temel hâl atomları · ${a.given==='config'?'Elektron dizilimi verildi':'Proton sayısı verildi'}`:`Soru ${q+1} / ${list.length} · Nötr, temel hâl atomları`,prompt=kind==='orbital'?'Bu atomun grubu ve periyodu nedir?':kind==='ab'?(a.given==='config'?'Verilen elektron dizilimine göre bu atomun grubu nedir?':'Verilen proton sayısına göre bu nötr atomun grubu nedir?'):'Bu elementin grubu nedir?',stem=kind==='orbital'?`<p class="gf-config">${a.c}</p>`:kind==='ab'?(a.given==='config'?`<p class="gf-config">${a.c}</p>`:`<p class="gf-config">Proton sayısı (Z) = ${a.z}</p>`):`<p class="pp-lead">${a.clue}</p>`,retry=kind==='ab'&&a.given==='proton'?'Yanlış cevap. Önce elektron dizilimini yazıp valans elektronlarını kontrol ederek tekrar dene.':'Yanlış cevap. Periyot ve valans elektronlarını kontrol ederek tekrar dene.';root.innerHTML=`<section class="screen lesson-handout periodic-foy gf-lesson">${nav()}<h1 class="screen-title">Grup Bulma · ${title}</h1><p>${sub}</p><article class="panel"><h2>${prompt}</h2>${stem}<div class="pp-choice-grid">${answers.map((answer,i)=>correct&&i!==right?'':`<button class="pp-choice ${correct?'pp-correct':''}" data-gf-choice="${i}" ${correct?'disabled':''}><b>${'ABCD'[i]}</b><span>${answer}</span></button>`).join('')}</div><div aria-live="polite">${correct?`<div class="pp-celebration"><h2>🎉 Tebrikler!</h2><p>${a.why}</p></div><button class="btn btn-primary" id="gf-next">${q===list.length-1?'Tamamla':'Sonraki soru →'}</button>`:choice>=0?`<p class="pp-retry">${retry}</p>`:''}</div></article></section>`;root.querySelector('#gf-menu').onclick=home;root.querySelectorAll('[data-gf-choice]').forEach(b=>b.onclick=()=>{const picked=Number(b.dataset.gfChoice);if(picked!==right)missedThis=true;else if(!missedThis)firstTryCorrect++;choice=picked;render();});if(correct)root.querySelector('#gf-next').onclick=()=>{if(q===list.length-1){if(typeof Game!=='undefined'&&Game.finishActivity){Game.finishActivity({activityId:'groupfinding',mode:kind,correct:firstTryCorrect,total:list.length,xp:40+firstTryCorrect*4,badge:firstTryCorrect===list.length?'groupMaster':null});}home();}else{q++;choice=-1;missedThis=false;render();}};}
  return {mount(app){root=app;home();},unmount(){root=null;}};
 })();
 
+</script>
+<script>
+/* js/cloud.js */
+'use strict';
+/* =========================================================
+   Bulut senkronizasyonu + Google ile Giriş (Better Auth + Neon)
+   Çevrimdışı / file:// ortamında sessizce yerel moda geçer.
+   ========================================================= */
+const Cloud = (() => {
+  const isHttp = location.protocol === 'http:' || location.protocol === 'https:';
+  let state = {
+    available: false,
+    loaded: false,
+    authenticated: false,
+    user: null,
+    classrooms: [],
+    leaderboard: null,
+    knownSchools: [],
+  };
+
+  function googleIconSVG() {
+    return '<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.6 32.6 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.5-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.4-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.6l6.2 5.2C41 35.4 44 30.1 44 24c0-1.3-.1-2.5-.4-3.5z"/></svg>';
+  }
+
+  function applyCloudProfile(cloudProfile) {
+    if (!cloudProfile) return;
+    const merged = Object.assign(Store.profile(), cloudProfile);
+    Store.saveProfile(merged);
+    if (typeof Game !== 'undefined' && Game.refreshHUD) Game.refreshHUD();
+  }
+
+  function updateHUDButtons() {
+    const authBtn = document.getElementById('btn-cloud-auth');
+    const teacherBtn = document.getElementById('btn-teacher-dash');
+    if (authBtn) {
+      if (!state.available) {
+        authBtn.hidden = true;
+      } else if (state.authenticated) {
+        authBtn.hidden = false;
+        authBtn.innerHTML = '👤 Profilim';
+        authBtn.onclick = () => Router.nav('profile');
+      } else {
+        authBtn.hidden = false;
+        authBtn.innerHTML = `${googleIconSVG()}<span>Giriş Yap</span>`;
+        authBtn.onclick = () => signInWithGoogle();
+      }
+    }
+    if (teacherBtn) {
+      teacherBtn.hidden = !(state.authenticated && state.user && state.user.isTeacher);
+    }
+  }
+
+  async function init() {
+    if (!isHttp) {
+      state.loaded = true;
+      updateHUDButtons();
+      return state;
+    }
+    try {
+      const res = await fetch('/api/me', { credentials: 'include' });
+      if (!res.ok) {
+        state.loaded = true;
+        state.available = false;
+        updateHUDButtons();
+        return state;
+      }
+      const data = await res.json();
+      state.available = true;
+      state.loaded = true;
+      state.authenticated = !!data.authenticated;
+      state.user = data.user || null;
+      state.classrooms = data.classrooms || [];
+      state.leaderboard = data.leaderboard || null;
+      state.knownSchools = data.knownSchools || [];
+
+      if (data.authenticated && data.profile) {
+        const localBefore = Store.profile();
+        // If user earned XP as guest before signing in and cloud has 0 XP, merge once
+        if ((localBefore.xp || 0) > 0 && (data.profile.xp || 0) === 0) {
+          try {
+            const mRes = await fetch('/api/me', {
+              method: 'POST',
+              credentials: 'include',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ localProfile: localBefore }),
+            });
+            if (mRes.ok) {
+              const mData = await mRes.json();
+              if (mData.profile) data.profile = mData.profile;
+              if (mData.merged && typeof UI !== 'undefined') {
+                UI.toast('🎉 Misafir ilerlemen Google hesabına aktarıldı!', 'good', 4500);
+              }
+            }
+          } catch (_) {}
+        }
+        applyCloudProfile(data.profile);
+
+        // If logged in student hasn't filled school/grade/number yet, guide to profile page
+        const p = Store.profile();
+        if (!data.user.isTeacher && (!p.schoolName || !p.grade || !p.studentNumber)) {
+          if (Router.current() !== 'profile') {
+            setTimeout(() => {
+              UI.toast('👋 Hoş geldin! Okul, sınıf ve öğrenci numaranı tamamla.', 'gold', 5000);
+              Router.nav('profile');
+            }, 300);
+          }
+        }
+      }
+    } catch (_) {
+      state.available = false;
+      state.loaded = true;
+    }
+    updateHUDButtons();
+    return state;
+  }
+
+  async function signInWithGoogle() {
+    if (!state.available) {
+      UI.toast('Google ile giriş yalnızca canlı web sitesinde (dersbaz.vercel.app) çalışır.', 'gold', 4000);
+      return;
+    }
+    try {
+      const res = await fetch('/api/auth/sign-in/social', {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          provider: 'google',
+          callbackURL: location.origin + '/#/profile',
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (data && data.url) {
+        location.href = data.url;
+        return;
+      }
+      UI.toast(data.message || data.error || 'Google girişi başlatılamadı.', 'bad', 4500);
+    } catch (err) {
+      UI.toast('Giriş sırasında bağlantı hatası oluştu.', 'bad', 4500);
+    }
+  }
+
+  async function signOut() {
+    try {
+      await fetch('/api/auth/sign-out', {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({}),
+      });
+    } catch (_) {}
+    state.authenticated = false;
+    state.user = null;
+    state.classrooms = [];
+    state.leaderboard = null;
+    updateHUDButtons();
+    if (typeof UI !== 'undefined') UI.toast('Çıkış yapıldı.', 'good', 2500);
+    Router.nav('menu');
+  }
+
+  async function saveProfile(payload) {
+    if (!state.authenticated) {
+      const p = Store.profile();
+      Object.assign(p, {
+        name: payload.name || p.name,
+        schoolName: payload.schoolName || '',
+        grade: payload.grade || '',
+        section: (payload.section || '').toLocaleUpperCase('tr-TR'),
+        studentNumber: payload.studentNumber || '',
+        studentCode: payload.grade && payload.section && payload.studentNumber
+          ? `${payload.grade}${(payload.section || '').toLocaleUpperCase('tr-TR')}${payload.studentNumber}`
+          : (payload.studentNumber || ''),
+        avatar: payload.avatar || p.avatar || '🧑‍🔬',
+      });
+      Store.saveProfile(p);
+      Game.refreshHUD();
+      return { ok: true, localOnly: true, profile: p };
+    }
+
+    const res = await fetch('/api/me', {
+      method: 'PATCH',
+      credentials: 'include',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) return { ok: false, error: data.error || 'Kaydedilemedi.' };
+    if (data.profile) applyCloudProfile(data.profile);
+    if (data.classrooms) state.classrooms = data.classrooms;
+    if ('leaderboard' in data) state.leaderboard = data.leaderboard;
+    updateHUDButtons();
+    return { ok: true, joinedClassroom: data.joinedClassroom || null, profile: data.profile };
+  }
+
+  async function recordActivity(evt) {
+    if (!state.authenticated) return null;
+    try {
+      const p = Store.profile();
+      const res = await fetch('/api/progress', {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          activityId: evt.activityId,
+          mode: evt.mode || '',
+          correct: evt.correct || 0,
+          total: evt.total || 0,
+          score: evt.score || 0,
+          durationSec: evt.durationSec || 0,
+          xpEarned: evt.xpEarned || 0,
+          badges: p.badges || [],
+          stateSnapshot: {
+            best: p.best,
+            balance: p.balance,
+            atomDone: p.atomDone,
+            phDone: p.phDone,
+            gasDone: p.gasDone,
+            orbital: p.orbital,
+            levels: p.levels,
+            games: p.games,
+            bestBy: p.bestBy,
+            stats: p.stats,
+          },
+        }),
+      });
+      if (!res.ok) return null;
+      const data = await res.json();
+      const cur = Store.profile();
+      if (typeof data.xp === 'number') cur.xp = data.xp;
+      if (typeof data.streakDays === 'number') cur.streakDays = data.streakDays;
+      if (Array.isArray(data.badges)) cur.badges = data.badges;
+      if (data.activities) cur.activities = data.activities;
+      Store.saveProfile(cur);
+      Game.refreshHUD();
+      return data;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  return {
+    init,
+    signInWithGoogle,
+    signOut,
+    saveProfile,
+    recordActivity,
+    googleIconSVG,
+    getState: () => state,
+    isAuthenticated: () => state.authenticated,
+    isTeacher: () => !!(state.authenticated && state.user && state.user.isTeacher),
+    isAvailable: () => state.available,
+  };
+})();
+</script>
+<script>
+/* js/profile-page.js */
+'use strict';
+/* =========================================================
+   Öğrenci Profil & İlerleme Sayfası (#/profile)
+   Okul, sınıf, şube, öğrenci no düzenleme, rozetler ve sıralama
+   ========================================================= */
+const ProfilePage = (() => {
+  const AVATARS = ['🧑‍🔬','👩‍🔬','👨‍🔬','🧑‍🎓','👩‍🎓','🧪','📐','🦊','🐼','🐱','🦉','🤖','🚀','🦄','🏆','🧬'];
+  const ACTIVITY_NAMES = {
+    groupfinding: 'Grup Bulma',
+    atomnumber: 'Atom Numarası Bulma',
+    molworkshop: 'Atomdan Mole, Molden Taneciğe',
+    molpackages: 'Büyük Sayılar, Mol Kutuları',
+    countingshop: 'Say, Grupla, Mole Ulaş',
+    molvisual: 'Molü Gör, Soruyu Çöz',
+    periodicproperties: 'Periyodik Özellikler',
+    chemicalbonds: 'Kimyasal Bağlar',
+    balance: 'Denkleştirme Lab.',
+    atom: 'Atom Kurucu',
+    orbital: 'Orbital Yerleşimi',
+    simetri: 'Küresel Simetri',
+    grup: 'Periyodik Tablo Yer Bulma',
+    ph: 'pH Laboratuvarı',
+    gas: 'Gaz Simülatörü',
+    quiz: 'Soru Arenası',
+    mbalon: 'Balon Patlat',
+    mpizza: 'Kesir Pizzacısı',
+    msaat: 'Saat Ustası',
+    mgrafik: 'Grafik Nişancısı',
+    mdenklem: 'Denklem Terazisi',
+  };
+
+  let root = null;
+  let selectedAvatar = '🧑‍🔬';
+
+  function render() {
+    if (!root) return;
+    const p = Store.profile();
+    selectedAvatar = p.avatar || '🧑‍🔬';
+    const cs = Cloud.getState();
+    const li = Game.levelInfo(p.xp || 0);
+    const acc = p.stats.answered ? Math.round((p.stats.correct / p.stats.answered) * 100) : 0;
+    const actEntries = Object.entries(p.activities || {});
+    const knownSchools = cs.knownSchools || [];
+
+    const accountSection = cs.authenticated
+      ? `<div class="panel" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px">
+          <div style="display:flex;align-items:center;gap:14px">
+            <div style="font-size:44px;line-height:1">${esc(p.avatar || '🧑‍🔬')}</div>
+            <div>
+              <h2 style="margin:0">${esc(p.name || cs.user.name || 'Öğrenci')}
+                <span class="cloud-role-pill ${cs.user.isTeacher ? 'teacher' : ''}">${cs.user.isTeacher ? '👩‍🏫 Öğretmen' : '🎓 Öğrenci'}</span>
+              </h2>
+              <p class="muted" style="margin:4px 0 0">${esc(cs.user.email)} · Bulut senkronizasyonu aktif ☁️</p>
+            </div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            ${cs.user.isTeacher ? '<a class="btn btn-primary" href="#/teacher">📊 Öğretmen Takip Paneli</a>' : ''}
+            <button type="button" class="btn btn-ghost" id="pf-signout">Çıkış Yap</button>
+          </div>
+        </div>`
+      : `<div class="panel" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px">
+          <div>
+            <h2 style="margin:0 0 6px">☁️ İlerlemeni Bulutta Sakla</h2>
+            <p class="muted" style="margin:0">Google hesabınla giriş yaparak puanlarını, rozetlerini ve serini tüm cihazlarında koru; öğretmenin gelişimini görsün.</p>
+          </div>
+          ${cs.available
+            ? `<button type="button" class="cloud-google-btn" id="pf-google-btn">${Cloud.googleIconSVG()}<span>Google ile Giriş Yap</span></button>`
+            : '<span class="muted">Çevrimdışı / yerel modda çalışıyorsun.</span>'}
+        </div>`;
+
+    const roomsHtml = cs.classrooms && cs.classrooms.length
+      ? `<div style="margin-top:10px"><b>Bağlı olduğun sınıflar:</b> ${cs.classrooms.map((c) => `<span class="cloud-role-pill" style="margin:4px 6px 0 0">🏫 ${esc(c.name)} (${esc(c.join_code)})</span>`).join('')}</div>`
+      : '';
+
+    const lbHtml = cs.leaderboard && cs.leaderboard.entries && cs.leaderboard.entries.length
+      ? `<div class="panel">
+          <h3>🏆 Haftalık Sınıf Sıralaması · ${esc(cs.leaderboard.classroomName)}</h3>
+          <p class="muted" style="margin-top:0">Son 7 günde kazanılan XP’ye göre güncellenir.</p>
+          <div class="lb-list">
+            ${cs.leaderboard.entries.map((e) => `<div class="lb-row ${e.isMe ? 'me' : ''}">
+              <div style="display:flex;align-items:center;gap:10px">
+                <span class="lb-rank">#${e.rank}</span>
+                <span>${esc(e.avatar)} ${esc(e.label)}${e.isMe ? ' (Sen)' : ''}</span>
+              </div>
+              <div><b>+${e.weeklyXp} XP</b> ${e.streakDays >= 2 ? `<span class="cloud-streak-pill">🔥 ${e.streakDays}g</span>` : ''}</div>
+            </div>`).join('')}
+          </div>
+        </div>`
+      : '';
+
+    root.innerHTML = `<section class="screen">
+      <a class="btn btn-ghost" href="#/menu">← Ders menüsüne dön</a>
+      <h1 class="screen-title">👤 Öğrenci Profili ve İlerleme</h1>
+
+      ${accountSection}
+
+      <div class="pf-stat-row">
+        <div class="pf-stat-card"><b>Seviye ${li.L}</b><span>${esc(li.title)}</span></div>
+        <div class="pf-stat-card"><b>${p.xp || 0} XP</b><span>Sonraki seviyeye ${li.toNext} XP</span></div>
+        <div class="pf-stat-card"><b>🔥 ${p.streakDays || 0}</b><span>Günlük çalışma serisi</span></div>
+        <div class="pf-stat-card"><b>%${acc}</b><span>Doğruluk (${p.stats.correct}/${p.stats.answered})</span></div>
+        <div class="pf-stat-card"><b>${(p.badges || []).length}/${BADGES.length}</b><span>Kazanılan rozet</span></div>
+      </div>
+
+      <form class="panel" id="pf-form">
+        <h2 style="margin-top:0">✏️ Profil Bilgilerim</h2>
+        <div class="pf-form-grid">
+          <label>Ad Soyad
+            <input class="inp" id="pf-name" maxlength="60" required placeholder="Örn: Elif Kaya" value="${esc(p.name || (cs.user && cs.user.name) || '')}">
+          </label>
+          <label>Okul Adı
+            <input class="inp" id="pf-school" list="pf-school-list" maxlength="100" placeholder="Örn: Atatürk Anadolu Lisesi" value="${esc(p.schoolName || '')}">
+            <datalist id="pf-school-list">${knownSchools.map((s) => `<option value="${esc(s)}"></option>`).join('')}</datalist>
+          </label>
+          <label>Sınıf
+            <select class="inp" id="pf-grade">
+              <option value="">Seçiniz</option>
+              ${['9','10','11','12','5','6','7','8','1','2','3','4'].map((g) => `<option value="${g}" ${String(p.grade) === g ? 'selected' : ''}>${g}. sınıf</option>`).join('')}
+            </select>
+          </label>
+          <label>Şube
+            <input class="inp" id="pf-section" maxlength="6" placeholder="Örn: A, B, K" value="${esc(p.section || '')}">
+          </label>
+          <label>Öğrenci Numarası
+            <input class="inp" id="pf-number" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="20" placeholder="Örn: 1042" value="${esc(p.studentNumber || '')}">
+          </label>
+          ${cs.authenticated ? `<label>Sınıf Katılım Kodu (isteğe bağlı)
+            <input class="inp" id="pf-join-code" maxlength="20" placeholder="Öğretmeninin verdiği kod (örn: D9-AB12)">
+          </label>` : ''}
+        </div>
+        <div style="margin:12px 0">
+          <div style="font-weight:700;font-size:14px;margin-bottom:6px">Avatar Seç</div>
+          <div class="avatar-pick" id="pf-avatars">${AVATARS.map((a) => `<button type="button" class="${a === selectedAvatar ? 'active' : ''}" data-av="${a}">${a}</button>`).join('')}</div>
+        </div>
+        ${roomsHtml}
+        <p id="pf-msg" role="status" style="min-height:22px;margin:10px 0 4px"></p>
+        <button type="submit" class="btn btn-good" id="pf-save">💾 Profili Kaydet</button>
+      </form>
+
+      ${lbHtml}
+
+      <div class="pf-grid">
+        <div class="panel">
+          <h3>🏅 Rozet Vitrini (${(p.badges || []).length}/${BADGES.length})</h3>
+          <div class="badges">
+            ${BADGES.map((b) => `<div class="badge ${(p.badges || []).includes(b.id) ? '' : 'locked'}" title="${esc(b.desc)}"><div class="bi">${b.icon}</div>${esc(b.name)}</div>`).join('')}
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>📈 Tamamlanan Etkinlikler</h3>
+          ${actEntries.length
+            ? `<div class="td-timeline">${actEntries.map(([k, v]) => {
+                const [aid, mode] = k.split(':');
+                const label = (ACTIVITY_NAMES[aid] || aid) + (mode ? ` (${mode})` : '');
+                const pct = v.total ? Math.round((v.bestCorrect / v.total) * 100) : 100;
+                return `<div class="td-timeline-item"><span><b>${esc(label)}</b></span><span>En iyi: ${v.bestCorrect}/${v.total || v.bestCorrect} (%${pct}) · ${v.attempts || 1} kez</span></div>`;
+              }).join('')}</div>`
+            : '<p class="muted">Henüz tamamlanan etkinlik kaydı yok. Bir etkinlik çözerek ilk XP’ni kazan!</p>'}
+        </div>
+      </div>
+    </section>`;
+
+    const gBtn = root.querySelector('#pf-google-btn');
+    if (gBtn) gBtn.onclick = () => Cloud.signInWithGoogle();
+    const outBtn = root.querySelector('#pf-signout');
+    if (outBtn) outBtn.onclick = () => Cloud.signOut();
+
+    root.querySelectorAll('#pf-avatars button').forEach((b) => {
+      b.onclick = () => {
+        selectedAvatar = b.dataset.av;
+        root.querySelectorAll('#pf-avatars button').forEach((x) => x.classList.toggle('active', x === b));
+        if (typeof FX !== 'undefined') FX.sfx.pop();
+      };
+    });
+
+    root.querySelector('#pf-form').onsubmit = async (e) => {
+      e.preventDefault();
+      const saveBtn = root.querySelector('#pf-save');
+      const msg = root.querySelector('#pf-msg');
+      const payload = {
+        name: root.querySelector('#pf-name').value.trim(),
+        schoolName: root.querySelector('#pf-school').value.trim(),
+        grade: root.querySelector('#pf-grade').value,
+        section: root.querySelector('#pf-section').value.trim().toLocaleUpperCase('tr-TR'),
+        studentNumber: root.querySelector('#pf-number').value.trim(),
+        avatar: selectedAvatar,
+        joinCode: root.querySelector('#pf-join-code') ? root.querySelector('#pf-join-code').value.trim() : '',
+      };
+      if (payload.studentNumber && !/^[0-9]+$/.test(payload.studentNumber)) {
+        msg.style.color = '#dc2626';
+        msg.textContent = 'Öğrenci numarası yalnızca rakamlardan oluşmalıdır.';
+        return;
+      }
+      saveBtn.disabled = true;
+      saveBtn.textContent = 'Kaydediliyor...';
+      const res = await Cloud.saveProfile(payload);
+      saveBtn.disabled = false;
+      saveBtn.textContent = '💾 Profili Kaydet';
+      if (!res.ok) {
+        msg.style.color = '#dc2626';
+        msg.textContent = res.error || 'Bir hata oluştu.';
+        return;
+      }
+      if (payload.grade === '9' || payload.grade === '10') {
+        Menu.chemGrade = Number(payload.grade);
+      }
+      UI.toast(
+        res.joinedClassroom
+          ? `✅ Profil kaydedildi ve "${res.joinedClassroom.name}" sınıfına katıldın!`
+          : '✅ Profil bilgilerin kaydedildi!',
+        'good',
+        3500
+      );
+      render();
+    };
+  }
+
+  return {
+    mount(app) {
+      root = app;
+      render();
+    },
+    unmount() {
+      root = null;
+    },
+  };
+})();
+</script>
+<script>
+/* js/teacher-dashboard.js */
+'use strict';
+/* =========================================================
+   Öğretmen Takip ve Analiz Paneli (#/teacher)
+   Sınıf kodları, öğrenci puan/rozet/doğruluk tablosu, konu
+   analizi, tek öğrenci detayı ve Excel (CSV) dışa aktarma.
+   ========================================================= */
+const TeacherDashboard = (() => {
+  const ACTIVITY_LABELS = {
+    groupfinding: 'Grup Bulma',
+    atomnumber: 'Atom Numarası Bulma',
+    molworkshop: 'Atomdan Mole, Molden Taneciğe',
+    molpackages: 'Mol Kutuları',
+    countingshop: 'Say, Grupla, Mole Ulaş',
+    molvisual: 'Molü Gör, Soruyu Çöz',
+    periodicproperties: 'Periyodik Özellikler',
+    chemicalbonds: 'Kimyasal Bağlar',
+    balance: 'Denkleştirme Lab.',
+    atom: 'Atom Kurucu',
+    orbital: 'Orbital Yerleşimi',
+    simetri: 'Küresel Simetri',
+    grup: 'Periyodik Tablo',
+    ph: 'pH Laboratuvarı',
+    gas: 'Gaz Simülatörü',
+    quiz: 'Soru Arenası',
+    mbalon: 'Balon Patlat',
+    mpizza: 'Kesir Pizzacısı',
+    msaat: 'Saat Ustası',
+    mgrafik: 'Grafik Nişancısı',
+    mdenklem: 'Denklem Terazisi',
+  };
+
+  let root = null;
+  let data = { students: [], classrooms: [], schools: [], topicStats: [] };
+  let filters = { classroomId: '', school: '', grade: '', section: '', q: '' };
+  let loading = false;
+  let errorMsg = '';
+
+  function buildQuery(extra = {}) {
+    const p = new URLSearchParams();
+    Object.entries({ ...filters, ...extra }).forEach(([k, v]) => {
+      if (v) p.set(k, v);
+    });
+    return p.toString();
+  }
+
+  async function load() {
+    loading = true;
+    errorMsg = '';
+    render();
+    try {
+      const res = await fetch('/api/teacher?' + buildQuery({ view: 'overview' }), { credentials: 'include' });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        errorMsg = json.error || 'Veriler yüklenemedi.';
+      } else {
+        data = json;
+      }
+    } catch (_) {
+      errorMsg = 'Sunucuya bağlanılamadı.';
+    }
+    loading = false;
+    render();
+  }
+
+  async function openStudentDetail(userId) {
+    UI.modal({
+      title: '📋 Öğrenci Detayı',
+      html: '<p class="muted">Yükleniyor...</p>',
+      buttons: [{ label: 'Kapat', cls: 'btn-ghost' }],
+      onOpen: async (el) => {
+        const bodyEl = el.querySelector('.modal-body') || el;
+        try {
+          const res = await fetch('/api/teacher?view=student&userId=' + encodeURIComponent(userId), { credentials: 'include' });
+          const d = await res.json();
+          if (!res.ok) {
+            bodyEl.innerHTML = `<p style="color:#dc2626">${esc(d.error || 'Yüklenemedi.')}</p>`;
+            return;
+          }
+          const s = d.student;
+          const li = Game.levelInfo(s.xp || 0);
+          bodyEl.innerHTML = `
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+              <div style="font-size:40px">${esc(s.avatar || '🧑‍🔬')}</div>
+              <div>
+                <b style="font-size:19px">${esc(s.display_name || 'Öğrenci')}</b>
+                <div class="muted">${esc(s.school_name || 'Okul belirtilmedi')} · ${s.grade ? esc(s.grade + (s.section ? '-' + s.section : '') + '. sınıf') : 'Sınıf yok'} · No: ${esc(s.student_number || '—')}</div>
+                <div class="muted">${esc(s.email || '')}</div>
+              </div>
+            </div>
+            <div class="pf-stat-row">
+              <div class="pf-stat-card"><b>Seviye ${li.L}</b><span>${s.xp || 0} XP</span></div>
+              <div class="pf-stat-card"><b>🔥 ${s.streak_days || 0}</b><span>Günlük Seri</span></div>
+              <div class="pf-stat-card"><b>${d.badges.length}</b><span>Rozet</span></div>
+              <div class="pf-stat-card"><b>${d.attempts.length}</b><span>Kayıtlı Etkinlik</span></div>
+            </div>
+            <h3 style="margin:12px 0 6px">Son Etkinlik Geçmişi</h3>
+            ${d.attempts.length
+              ? `<div class="td-timeline">${d.attempts.map((a) => {
+                  const pct = a.total_count > 0 ? Math.round((a.correct_count / a.total_count) * 100) : 100;
+                  const dt = new Date(a.created_at).toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short' });
+                  const title = (ACTIVITY_LABELS[a.activity_id] || a.activity_id) + (a.mode ? ` (${a.mode})` : '');
+                  return `<div class="td-timeline-item">
+                    <div><b>${esc(title)}</b><br><span class="muted">${esc(dt)}</span></div>
+                    <div style="text-align:right"><b>${a.correct_count}/${a.total_count} (%${pct})</b><br><span style="color:#16a34a">+${a.xp_awarded} XP</span></div>
+                  </div>`;
+                }).join('')}</div>`
+              : '<p class="muted">Henüz kaydedilmiş etkinlik yok.</p>'}`;
+        } catch (_) {
+          bodyEl.innerHTML = '<p style="color:#dc2626">Bağlantı hatası.</p>';
+        }
+      },
+    });
+  }
+
+  function render() {
+    if (!root) return;
+    const cs = Cloud.getState();
+
+    if (!cs.authenticated) {
+      root.innerHTML = `<section class="screen">
+        <a class="btn btn-ghost" href="#/menu">← Menüye dön</a>
+        <h1 class="screen-title">📊 Öğretmen Takip Paneli</h1>
+        <div class="panel">
+          <p>Öğrenci ilerlemelerini görüntülemek için yetkili öğretmen Google hesabınızla giriş yapın.</p>
+          <button type="button" class="cloud-google-btn" id="td-login">${Cloud.googleIconSVG()}<span>Google ile Giriş Yap</span></button>
+        </div>
+      </section>`;
+      root.querySelector('#td-login').onclick = () => Cloud.signInWithGoogle();
+      return;
+    }
+
+    if (!cs.user.isTeacher) {
+      root.innerHTML = `<section class="screen">
+        <a class="btn btn-ghost" href="#/menu">← Menüye dön</a>
+        <h1 class="screen-title">📊 Öğretmen Takip Paneli</h1>
+        <div class="panel">
+          <p>Bu panel yalnızca yetkili öğretmen hesaplarına açıktır. Giriş yapılan hesap: <b>${esc(cs.user.email)}</b></p>
+        </div>
+      </section>`;
+      return;
+    }
+
+    const students = data.students || [];
+    const totalAttempts = students.reduce((t, s) => t + (s.attempt_count || 0), 0);
+    const totalCorrect = students.reduce((t, s) => t + (s.total_correct || 0), 0);
+    const totalQuestions = students.reduce((t, s) => t + (s.total_questions || 0), 0);
+    const avgAcc = totalQuestions ? Math.round((totalCorrect / totalQuestions) * 100) : 0;
+    const activeWeek = students.filter((s) => (s.weekly_xp || 0) > 0).length;
+
+    root.innerHTML = `<section class="screen">
+      <nav class="topic-back">
+        <a class="btn btn-ghost" href="#/menu">← Ders menüsüne dön</a>
+        <a class="btn btn-ghost" href="#/admin">🛠️ Soru & İçerik Paneli</a>
+        <a class="btn btn-good" href="/api/teacher?${buildQuery({ view: 'csv' })}" download="dersbaz-ogrenciler.csv">📥 Excel (CSV) İndir</a>
+      </nav>
+
+      <h1 class="screen-title">📊 Öğretmen Takip ve Analiz Paneli</h1>
+      <p class="sub">Öğrencilerinizin okul, sınıf, puan (XP), rozet, günlük seri ve konu bazlı başarılarını anlık izleyin.</p>
+
+      ${errorMsg ? `<div class="panel" style="border-color:#dc2626;color:#dc2626"><b>Hata:</b> ${esc(errorMsg)}</div>` : ''}
+
+      <div class="pf-stat-row">
+        <div class="pf-stat-card"><b>${students.length}</b><span>Kayıtlı Öğrenci</span></div>
+        <div class="pf-stat-card"><b>${activeWeek}</b><span>Son 7 Günde Aktif</span></div>
+        <div class="pf-stat-card"><b>%${avgAcc}</b><span>Genel Doğruluk</span></div>
+        <div class="pf-stat-card"><b>${totalAttempts}</b><span>Tamamlanan Etkinlik</span></div>
+      </div>
+
+      <div class="panel">
+        <h2 style="margin-top:0">🏫 Sınıflarım ve Katılım Kodları</h2>
+        <p class="muted" style="margin-top:0">Bir sınıf oluşturup katılım kodunu öğrencilerinle paylaş. Öğrenciler profil sayfasına bu kodu girerek sınıfına bağlanır.</p>
+        <form id="td-new-room" class="pf-form-grid">
+          <label>Sınıf Adı <input class="inp" id="td-room-name" required maxlength="80" placeholder="Örn: 9-A Kimya"></label>
+          <label>Okul Adı <input class="inp" id="td-room-school" maxlength="100" placeholder="Örn: Atatürk Anadolu Lisesi"></label>
+          <label>Sınıf Düzeyi
+            <select class="inp" id="td-room-grade">
+              <option value="">Tümü</option>
+              ${['9','10','11','12'].map((g) => `<option value="${g}">${g}. sınıf</option>`).join('')}
+            </select>
+          </label>
+          <div style="display:flex;align-items:flex-end">
+            <button type="submit" class="btn btn-primary" style="width:100%">＋ Sınıf Oluştur</button>
+          </div>
+        </form>
+        ${(data.classrooms || []).map((c) => `<div class="td-room-card">
+          <div>
+            <b>${esc(c.name)}</b> ${c.school_name ? `<span class="muted">· ${esc(c.school_name)}</span>` : ''}
+            <div class="muted">${c.member_count || 0} öğrenci</div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+            <span class="td-code-chip">${esc(c.join_code)}</span>
+            <button type="button" class="btn btn-sm btn-ghost" data-copy="${esc(c.join_code)}">Kopyala</button>
+            <button type="button" class="btn btn-sm btn-ghost" data-toggle-lb="${esc(c.id)}" data-lb-val="${c.leaderboard_enabled ? '1' : '0'}">${c.leaderboard_enabled ? '🏆 Sıralama Açık' : '🔒 Sıralama Kapalı'}</button>
+            <button type="button" class="btn btn-sm btn-ghost" data-del-room="${esc(c.id)}" style="color:#dc2626">Sil</button>
+          </div>
+        </div>`).join('')}
+      </div>
+
+      ${(data.topicStats || []).length ? `<div class="panel">
+        <h2 style="margin-top:0">🎯 Konu Bazlı Sınıf Başarısı</h2>
+        <p class="muted" style="margin-top:0">Kırmızı ve turuncu konular sınıfın en çok zorlandığı alanları gösterir.</p>
+        <div class="pf-grid">
+          ${data.topicStats.map((t) => {
+            const pct = t.total_questions > 0 ? Math.round((t.total_correct / t.total_questions) * 100) : 100;
+            const cls = pct >= 75 ? '' : pct >= 55 ? 'mid' : 'low';
+            return `<div class="pf-stat-card" style="text-align:left">
+              <b>${esc(ACTIVITY_LABELS[t.activity_id] || t.activity_id)}</b>
+              <div class="muted">${t.unique_students} öğrenci · ${t.attempts} deneme · <b>%${pct}</b> başarı</div>
+              <div class="td-bar-track"><div class="td-bar-fill ${cls}" style="width:${pct}%"></div></div>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>` : ''}
+
+      <div class="panel">
+        <h2 style="margin-top:0">👩‍🎓 Öğrenci Listesi ${loading ? '<span class="muted">(Yükleniyor...)</span>' : ''}</h2>
+        <div class="td-filters">
+          <select class="inp" id="f-room">
+            <option value="">Tüm sınıflar</option>
+            ${(data.classrooms || []).map((c) => `<option value="${esc(c.id)}" ${filters.classroomId === c.id ? 'selected' : ''}>${esc(c.name)} (${esc(c.join_code)})</option>`).join('')}
+          </select>
+          <select class="inp" id="f-school">
+            <option value="">Tüm okullar</option>
+            ${(data.schools || []).map((s) => `<option value="${esc(s)}" ${filters.school === s ? 'selected' : ''}>${esc(s)}</option>`).join('')}
+          </select>
+          <select class="inp" id="f-grade">
+            <option value="">Tüm sınıf düzeyleri</option>
+            ${['9','10','11','12'].map((g) => `<option value="${g}" ${filters.grade === g ? 'selected' : ''}>${g}. sınıf</option>`).join('')}
+          </select>
+          <input class="inp" id="f-section" maxlength="6" placeholder="Şube (A, B...)" value="${esc(filters.section)}">
+          <input class="inp" id="f-q" maxlength="60" placeholder="Ad, no veya e-posta ara..." value="${esc(filters.q)}">
+          <button type="button" class="btn btn-primary" id="f-apply">Filtrele</button>
+        </div>
+
+        <div class="td-table-wrap">
+          <table class="td-table">
+            <thead>
+              <tr>
+                <th>No</th><th>Öğrenci</th><th>Okul</th><th>Sınıf</th><th>Seviye / XP</th><th>7 Gün XP</th><th>Doğruluk</th><th>Etkinlik</th><th>Rozet</th><th>Seri</th><th>Son Aktiflik</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${students.length ? students.map((s) => {
+                const li = Game.levelInfo(s.xp || 0);
+                const acc = s.total_questions > 0 ? Math.round((s.total_correct / s.total_questions) * 100) : 0;
+                return `<tr data-student-id="${esc(s.user_id)}">
+                  <td>${esc(s.student_number || '—')}</td>
+                  <td><b>${esc(s.avatar || '🧑‍🔬')} ${esc(s.display_name || 'İsimsiz')}</b></td>
+                  <td>${esc(s.school_name || '—')}</td>
+                  <td>${s.grade ? esc(s.grade + (s.section ? '-' + s.section : '')) : '—'}</td>
+                  <td><b>Sv.${li.L}</b> · ${s.xp || 0} XP</td>
+                  <td>+${s.weekly_xp || 0}</td>
+                  <td>%${acc}</td>
+                  <td>${s.attempt_count || 0}</td>
+                  <td>🏅 ${s.badge_count || 0}</td>
+                  <td>🔥 ${s.streak_days || 0}g</td>
+                  <td>${esc(s.last_active_date || '—')}</td>
+                </tr>`;
+              }).join('') : '<tr><td colspan="11" class="muted" style="text-align:center;padding:24px">Kriterlere uygun öğrenci bulunamadı.</td></tr>'}
+            </tbody>
+          </table>
+        </div>
+        <p class="help">Ayrıntılı etkinlik geçmişini görmek için tablodan herhangi bir öğrenciye tıklayın.</p>
+      </div>
+    </section>`;
+
+    // Bind classroom creation
+    root.querySelector('#td-new-room').onsubmit = async (e) => {
+      e.preventDefault();
+      const res = await fetch('/api/teacher', {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: root.querySelector('#td-room-name').value.trim(),
+          schoolName: root.querySelector('#td-room-school').value.trim(),
+          grade: root.querySelector('#td-room-grade').value,
+        }),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        UI.toast(json.error || 'Sınıf oluşturulamadı.', 'bad');
+        return;
+      }
+      UI.toast(`✅ "${json.classroom.name}" oluşturuldu! Kod: ${json.classroom.join_code}`, 'good', 4500);
+      load();
+    };
+
+    root.querySelectorAll('[data-copy]').forEach((b) => {
+      b.onclick = () => {
+        navigator.clipboard?.writeText(b.dataset.copy).then(() => UI.toast(`Kod kopyalandı: ${b.dataset.copy}`, 'good', 2000));
+      };
+    });
+
+    root.querySelectorAll('[data-toggle-lb]').forEach((b) => {
+      b.onclick = async () => {
+        const nextVal = b.dataset.lbVal !== '1';
+        await fetch('/api/teacher', {
+          method: 'PATCH',
+          credentials: 'include',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ classroomId: b.dataset.toggleLb, leaderboardEnabled: nextVal }),
+        });
+        load();
+      };
+    });
+
+    root.querySelectorAll('[data-del-room]').forEach((b) => {
+      b.onclick = async () => {
+        if (!confirm('Bu sınıfı silmek istediğinize emin misiniz? Öğrenci hesapları silinmez.')) return;
+        await fetch('/api/teacher?classroomId=' + encodeURIComponent(b.dataset.delRoom), {
+          method: 'DELETE',
+          credentials: 'include',
+        });
+        load();
+      };
+    });
+
+    const applyFilters = () => {
+      filters = {
+        classroomId: root.querySelector('#f-room').value,
+        school: root.querySelector('#f-school').value,
+        grade: root.querySelector('#f-grade').value,
+        section: root.querySelector('#f-section').value.trim(),
+        q: root.querySelector('#f-q').value.trim(),
+      };
+      load();
+    };
+    root.querySelector('#f-apply').onclick = applyFilters;
+    ['#f-room', '#f-school', '#f-grade'].forEach((s) => {
+      root.querySelector(s).onchange = applyFilters;
+    });
+    root.querySelector('#f-q').onkeydown = (e) => { if (e.key === 'Enter') applyFilters(); };
+
+    root.querySelectorAll('tr[data-student-id]').forEach((tr) => {
+      tr.onclick = () => openStudentDetail(tr.dataset.studentId);
+    });
+  }
+
+  return {
+    mount(app) {
+      root = app;
+      if (Cloud.isTeacher()) load();
+      else render();
+    },
+    unmount() {
+      root = null;
+    },
+  };
+})();
 </script>
 <script>
 /* js/app.js */
@@ -8304,6 +9181,13 @@ const BADGES = [
   {id:'graphAll',sub:'matematik',icon:'📈',name:'Fonksiyon Ustası',desc:'Tüm grafik seviyelerini tamamla'},
   {id:'eq5',sub:'matematik',icon:'⚖️',name:'Cebir Çırağı',desc:'5 denklem terazisi seviyesini tamamla'},
   {id:'eqAll',sub:'matematik',icon:'🧮',name:'Denklem Ustası',desc:'Tüm denklem seviyelerini tamamla'},
+  {id:'streak3',sub:'all',icon:'🔥',name:'3 Günlük Seri',desc:'Üst üste 3 gün etkinlik çöz'},
+  {id:'streak7',sub:'all',icon:'⚡',name:'Haftanın Şampiyonu',desc:'Üst üste 7 gün çalışma serisi yap'},
+  {id:'groupMaster',sub:'kimya',icon:'🧩',name:'Grup Avcısı',desc:'Grup Bulma testini hatasız tamamla'},
+  {id:'atomNumMaster',sub:'kimya',icon:'🔢',name:'Atom Kâşifi',desc:'Atom Numarası Bulma testini tamamla'},
+  {id:'molMaster',sub:'kimya',icon:'⚗️',name:'Mol Ustası',desc:'Mol etkinliklerinden birini başarıyla tamamla'},
+  {id:'bondMaster',sub:'kimya',icon:'🔗',name:'Bağ Mimarı',desc:'Kimyasal Bağlar soru kartlarını tamamla'},
+  {id:'gasMaster',sub:'kimya',icon:'🎈',name:'Gaz Bilgini',desc:'Periyodik Özellikler veya Gaz testini tamamla'},
 ];
 
 /* ---------- Uygulama durumu: seçili ders ---------- */
@@ -8372,7 +9256,7 @@ const Game = {
     p.stats.bestCombo=Math.max(p.stats.bestCombo,streak);
     Store.saveProfile(p);
   },
-  finishQuiz({score,perfect,xp}){
+  finishQuiz({score,perfect,xp,correct=0,total=0}){
     const p=Store.profile();const sub=App.subject().id;
     p.stats.games++;
     const prev=p.bestBy[sub]||0;
@@ -8380,7 +9264,29 @@ const Game = {
     p.best=Math.max(p.best,score);
     if(perfect) this.award(p,'perfect');
     this.addXP(p,xp);Store.saveProfile(p);this.refreshHUD();
+    if(typeof Cloud!=='undefined') Cloud.recordActivity({activityId:'quiz',mode:sub,correct:correct||(perfect?5:3),total:total||5,score,xpEarned:xp});
     return {score,best:p.bestBy[sub]||0,newBest:newBest&&score>0};
+  },
+  /* Tüm yeni konu ve soru etkinlikleri için ortak kayıt */
+  finishActivity({activityId,mode='',correct=0,total=0,xp=30,badge=null,score=0,silent=false}){
+    const p=Store.profile();
+    p.activities=p.activities||{};
+    const key=mode?`${activityId}:${mode}`:activityId;
+    const prev=p.activities[key]||{bestCorrect:0,total:0,attempts:0};
+    p.activities[key]={bestCorrect:Math.max(prev.bestCorrect||0,correct),total:Math.max(prev.total||0,total),attempts:(prev.attempts||0)+1,lastAt:new Date().toISOString()};
+    p.stats.answered+=total;
+    p.stats.correct+=correct;
+    p.stats.games++;
+    if(correct>0) this.award(p,'first');
+    if(p.stats.correct>=50) this.award(p,'scholar');
+    if(badge) this.award(p,badge);
+    const localXp=prev.attempts>=1?Math.max(10,Math.round(xp*0.5)):xp;
+    this.addXP(p,localXp,{silent});
+    Store.saveProfile(p);
+    this.refreshHUD();
+    if(!silent) UI.toast(`✨ Etkinlik tamamlandı! +${localXp} XP kazandın.`,'good',3500);
+    if(typeof Cloud!=='undefined') Cloud.recordActivity({activityId,mode,correct,total,score:score||correct*10,xpEarned:xp});
+    return {xp:localXp};
   },
   /* Seviyeli oyunlar (yıldız) */
   finishLevel(game,lvl,stars,total,badgeSome,badgeAll,someN=5){
@@ -8393,6 +9299,7 @@ const Game = {
     if(badgeSome&&n>=someN) this.award(p,badgeSome);
     if(badgeAll&&n>=total) this.award(p,badgeAll);
     this.addXP(p,xp);Store.saveProfile(p);this.refreshHUD();
+    if(typeof Cloud!=='undefined') Cloud.recordActivity({activityId:game,mode:String(lvl),correct:stars,total:3,score:stars*100,xpEarned:xp});
     return {xp};
   },
   levelStars(game){return Store.profile().levels[game]||{};},
@@ -8404,6 +9311,7 @@ const Game = {
     const newBest=score>g.best;if(newBest) g.best=score;
     if(badge) this.award(p,badge);
     this.addXP(p,xp,{silent});Store.saveProfile(p);this.refreshHUD();
+    if(typeof Cloud!=='undefined') Cloud.recordActivity({activityId:game,mode:'arcade',correct:Math.min(50,Math.max(1,Math.round(score/10))),total:Math.min(50,Math.max(1,Math.round(score/10))),score,xpEarned:xp});
     return {best:g.best,newBest:newBest&&score>0};
   },
   finishBalance(id,stars,total){
@@ -8415,6 +9323,7 @@ const Game = {
     if(n>=5) this.award(p,'balance5');
     if(n>=total) this.award(p,'balanceAll');
     this.addXP(p,xp);Store.saveProfile(p);this.refreshHUD();
+    if(typeof Cloud!=='undefined') Cloud.recordActivity({activityId:'balance',mode:String(id),correct:stars,total:3,score:stars*100,xpEarned:xp});
     return {xp};
   },
   finishAtom(id,total){
@@ -8423,6 +9332,7 @@ const Game = {
     if(p.atomDone.length>=5) this.award(p,'atom5');
     if(p.atomDone.length>=total) this.award(p,'atomAll');
     Store.saveProfile(p);this.refreshHUD();
+    if(typeof Cloud!=='undefined') Cloud.recordActivity({activityId:'atom',mode:String(id),correct:1,total:1,score:100,xpEarned:15});
   },
   finishOrbital(id,stars,total){
     const p=Store.profile();
@@ -8433,6 +9343,7 @@ const Game = {
     if(n>=5) this.award(p,'orb5');
     if(n>=total) this.award(p,'orbAll');
     this.addXP(p,xp);Store.saveProfile(p);this.refreshHUD();
+    if(typeof Cloud!=='undefined') Cloud.recordActivity({activityId:'orbital',mode:String(id),correct:stars,total:3,score:stars*100,xpEarned:xp});
     return {xp};
   },
   finishPH(id,total){
@@ -8441,60 +9352,66 @@ const Game = {
     if(id==='p1') this.award(p,'ph');
     if(p.phDone.length>=total) this.award(p,'phAll');
     Store.saveProfile(p);this.refreshHUD();
+    if(typeof Cloud!=='undefined') Cloud.recordActivity({activityId:'ph',mode:String(id),correct:1,total:1,score:100,xpEarned:20});
   },
   finishGas(id,total){
     const p=Store.profile();
     if(!p.gasDone.includes(id)){p.gasDone.push(id);this.addXP(p,15);}
     if(p.gasDone.length>=total) this.award(p,'gasAll');
     Store.saveProfile(p);this.refreshHUD();
+    if(typeof Cloud!=='undefined') Cloud.recordActivity({activityId:'gas',mode:String(id),correct:1,total:1,score:100,xpEarned:15});
   },
   refreshHUD(){
     const p=Store.profile();const li=this.levelInfo(p.xp);
-    $('#pname').textContent=p.studentCode||p.name||'Oyuncu';
+    const label=p.name||p.studentCode||'Oyuncu';
+    $('#pname').textContent=label;
     $('#avatar').textContent=p.avatar||'🧑‍🔬';
-    $('#plevel').textContent=`Seviye ${li.L} · ${li.title} · ${p.xp} XP`;
+    $('#plevel').innerHTML=`Seviye ${li.L} · ${li.title} · ${p.xp} XP${p.streakDays>=2?`<span class="cloud-streak-pill">🔥 ${p.streakDays}g</span>`:''}`;
     $('#xpfill').style.width=li.pct+'%';
   },
   editProfile(first=false){
     const p=Store.profile();
-    const AV=['🧑‍🔬','👩‍🔬','👨‍🔬','🧑‍🎓','👩‍🎓','🧪','📐','🦊','🐼','🐱','🦉','🤖','🚀','🦄'];
-    let av=p.avatar;
-    UI.modal({title:first?'👋 Hoş geldin!':'👤 Profil',dismiss:!first,
-      html:`<p class="muted">${first?'Başlamak için sınıfını, şubeni ve öğrenci numaranı yaz.':'Sınıfını, şubeni, öğrenci numaranı ve avatarını değiştirebilirsin.'}</p>
+    const AV=['🧑‍🔬','👩‍🔬','👨‍🔬','🧑‍🎓','👩‍🎓','🧪','📐','🦊','🐼','🐱','🦉','🤖','🚀','🦄','🏆','🧬'];
+    let av=p.avatar||'🧑‍🔬';
+    const showGoogle=typeof Cloud!=='undefined'&&Cloud.isAvailable()&&!Cloud.isAuthenticated();
+    UI.modal({title:first?'👋 Hoş geldin!':'👤 Profil',dismiss:true,
+      html:`${showGoogle?`<div style="margin-bottom:14px;padding:12px;border-radius:12px;background:#eef2ff;border:1px solid #c7d2fe;text-align:center">
+          <p style="margin:0 0 10px;font-weight:700;color:#002395">Puanların ve rozetlerin bulutta saklansın, öğretmenin ilerlemeni görsün:</p>
+          <button type="button" class="cloud-google-btn" id="modal-google-login" style="width:100%">${Cloud.googleIconSVG()}<span>Google ile Giriş Yap</span></button>
+          <p class="muted" style="margin:8px 0 0;font-size:12px">veya aşağıdan misafir / akıllı tahta olarak devam et:</p>
+        </div>`:''}
+        <p class="muted" style="margin-top:0">${first?'Başlamak için okulunu, sınıfını, şubeni ve öğrenci numaranı yaz.':'Profil bilgilerini ve avatarını düzenleyebilirsin.'}</p>
+        <div class="pf-form-grid">
+          <label>Ad Soyad<input class="inp" id="pn" maxlength="60" placeholder="Örn: Elif Kaya" value="${esc(p.name)}"></label>
+          <label>Okul Adı<input class="inp" id="student-school" maxlength="100" placeholder="Örn: Atatürk Anadolu Lisesi" value="${esc(p.schoolName||'')}"></label>
+        </div>
         <div class="student-fields">
-          <label>Sınıf<select class="inp" id="student-grade" required><option value="">Seç</option>${['9','10'].map(g=>`<option value="${g}" ${String(p.grade)===g?'selected':''}>${g}. sınıf</option>`).join('')}</select></label>
-          <label>Şube<select class="inp" id="student-section" required><option value="">Önce sınıf seç</option></select></label>
-          <label>Öğrenci numarası<input class="inp" id="student-number" type="text" inputmode="numeric" pattern="[0-9]+" maxlength="20" placeholder="45556" autocomplete="off" required value="${esc(p.studentNumber)}"></label>
+          <label>Sınıf<select class="inp" id="student-grade" required><option value="">Seç</option>${['9','10','11','12','5','6','7','8'].map(g=>`<option value="${g}" ${String(p.grade)===g?'selected':''}>${g}. sınıf</option>`).join('')}</select></label>
+          <label>Şube<input class="inp" id="student-section" maxlength="6" placeholder="A, B, K..." value="${esc(p.section||'')}"></label>
+          <label>Öğrenci numarası<input class="inp" id="student-number" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="20" placeholder="1042" autocomplete="off" value="${esc(p.studentNumber)}"></label>
         </div>
         <p class="student-code-preview">Öğrenci kodun: <strong id="student-code" aria-live="polite">—</strong></p>
         <p id="student-error" class="student-error" role="alert" hidden></p>
-        <label>Adın (isteğe bağlı)<input class="inp" id="pn" maxlength="24" placeholder="Adın (örn: Elif)" value="${esc(p.name)}" style="font-size:20px"></label>
         <div class="avatar-pick">${AV.map(a=>`<button type="button" class="${a===av?'active':''}" data-a="${a}">${a}</button>`).join('')}</div>`,
       onOpen:(el)=>{
+        const gl=$('#modal-google-login',el);
+        if(gl) gl.onclick=()=>Cloud.signInWithGoogle();
         const update=()=>{
-          const section=$('#student-section',el);
-          const g=$('#student-grade',el).value, n=$('#student-number',el).value.trim();
-          if(section.dataset.grade!==g){
-            const previous=section.dataset.grade===undefined?p.section:section.value;
-            const choices=g==='9'?['A','B','C','D','E','F','G','H']:g==='10'?['K']:[];
-            section.innerHTML=(g==='10'?'':`<option value="">${g?'Şube seç':'Önce sınıf seç'}</option>`)+choices.map(s=>`<option value="${s}">${s}</option>`).join('');
-            section.value=g==='10'?'K':choices.includes(previous)?previous:'';
-            section.disabled=g!=='9';section.dataset.grade=g;
-          }
-          $('#student-code',el).textContent=g&&section.value&&n?g+section.value+n:'—';
+          const g=$('#student-grade',el).value, s=$('#student-section',el).value.trim().toLocaleUpperCase('tr-TR'), n=$('#student-number',el).value.trim();
+          $('#student-code',el).textContent=g&&s&&n?g+s+n:(n||'—');
           $('#student-error',el).hidden=true;
         };
         ['student-grade','student-section','student-number'].forEach(id=>{const field=$('#'+id,el);field.addEventListener('input',update);if(field.tagName==='SELECT')field.addEventListener('change',update);});
         update();
         $$('.avatar-pick button',el).forEach(b=>b.onclick=()=>{av=b.dataset.a;$$('.avatar-pick button',el).forEach(x=>x.classList.toggle('active',x===b));FX.sfx.pop();});
-        setTimeout(()=>$('#student-grade',el).focus(),100);
       },
-      buttons:[{label:first?'Başlayalım! 🚀':'Kaydet',cls:'btn-good',onClick:(el)=>{
-        const grade=$('#student-grade',el).value,section=$('#student-section',el).value.trim().toLocaleUpperCase('tr-TR'),studentNumber=$('#student-number',el).value.trim();
-        const invalid=!['9','10'].includes(grade)?['student-grade','Sınıfını seç.']:!(grade==='9'?['A','B','C','D','E','F','G','H'].includes(section):section==='K')?['student-section','Sınıfına uygun şubeyi seç.']:!(/^[0-9]{1,20}$/.test(studentNumber))?['student-number','Öğrenci numaranı yalnızca rakamlarla yaz.']:null;
-        if(invalid){const error=$('#student-error',el);error.textContent=invalid[1];error.hidden=false;$('#'+invalid[0],el).focus();return false;}
-        const q=Store.profile();Object.assign(q,{name:$('#pn',el).value.trim()||'Oyuncu',grade,section,studentNumber,studentCode:grade+section+studentNumber,avatar:av});Store.saveProfile(q);this.refreshHUD();
-        if(first||['menu','dersler'].includes(Router.current())){Menu.chemGrade=Number(grade);App.setSubject('kimya');Router.nav('menu');}
+      buttons:[{label:first?'Misafir Başla 🚀':'Kaydet',cls:'btn-good',onClick:(el)=>{
+        const grade=$('#student-grade',el).value,section=$('#student-section',el).value.trim().toLocaleUpperCase('tr-TR'),studentNumber=$('#student-number',el).value.trim(),schoolName=$('#student-school',el).value.trim();
+        if(!grade){const error=$('#student-error',el);error.textContent='Sınıfını seç.';error.hidden=false;$('#student-grade',el).focus();return false;}
+        if(studentNumber&&!(/^[0-9]{1,20}$/.test(studentNumber))){const error=$('#student-error',el);error.textContent='Öğrenci numaranı yalnızca rakamlarla yaz.';error.hidden=false;$('#student-number',el).focus();return false;}
+        const payload={name:$('#pn',el).value.trim()||'Oyuncu',schoolName,grade,section,studentNumber,avatar:av};
+        Cloud.saveProfile(payload);
+        if(first||['menu','dersler'].includes(Router.current())){if(grade==='9'||grade==='10')Menu.chemGrade=Number(grade);App.setSubject('kimya');Router.nav('menu');}
       }}]});
   }
 };
@@ -8538,7 +9455,11 @@ const Menu = {
     const acc=p.stats.answered?Math.round(p.stats.correct/p.stats.answered*100):0;
     const badges=BADGES.filter(b=>b.sub==='all'||b.sub===S.id);
     const owned=badges.filter(b=>p.badges.includes(b.id)).length;
-    const tile=t=>`<a class="mode-tile" href="${t.href}" style="--c1:${t.c1};--c2:${t.c2}"><span class="tagline">${t.tag}</span><span class="ico">${t.ico}</span><h3>${t.t}</h3><p>${t.d}</p></a>`;
+    const tile=t=>{
+      const slug=t.href.replace(/^#\/?/,'');
+      const done=Object.keys(p.activities||{}).some(k=>k===slug||k.startsWith(slug+':'));
+      return `<a class="mode-tile" href="${t.href}" style="--c1:${t.c1};--c2:${t.c2}">${done?'<span class="tile-done-badge">✓ Tamamlandı</span>':''}<span class="tagline">${t.tag}</span><span class="ico">${t.ico}</span><h3>${t.t}</h3><p>${t.d}</p></a>`;
+    };
     let extra;
     if(S.id==='kimya') extra=`<div class="mini-stat"><b>${Object.keys(p.balance).length}</b><span>Denkleşen denklem</span></div>`;
     else{
@@ -8586,7 +9507,7 @@ const Menu = {
 
 /* ---------- Yönlendirici ---------- */
 const Router = (()=>{
-  const screens={dersler:SubjectPicker,menu:Menu,quiz:Quiz,admin:Admin,
+  const screens={dersler:SubjectPicker,menu:Menu,quiz:Quiz,admin:Admin,profile:ProfilePage,teacher:TeacherDashboard,
     groupfinding:GroupFinding,atomnumber:AtomNumberLesson,gaslessons:GasLessons,metallicbond:BondLessons.screens[0],ionicbond:BondLessons.screens[1],covalentbond:BondLessons.screens[2],lewis:BondLessons.screens[3],polarmolecules:BondLessons.screens[4],apolarmolecules:BondLessons.screens[5],atomtoion:AtomToIon,periodicproperties:PeriodicProperties,chemicalcalculations:ChemicalCalculations,mebkimya10:MEBChemistryBook10,mebkimya9:MEBChemistryBook,molworkshop:MolWorkshop,molpackages:MolPackages,countingshop:CountingShop,yieldpurity:YieldPurity,molvisual:MolVisual,balance:Balance,atom:AtomBuilder,orbital:Orbital,simetri:KSimetri,periodic:PeriodicHandout,grup:KGrup,redox:RedoxSim,precipitation:PrecipitationSim,ph:PHLab,gaslaws:GasLaws,gas:GasSim,
     mbalon:MBalloon,mpizza:MPizza,msaat:MClock,mgrafik:MGraph,mdenklem:MEquation};
   let current=null,forced=null;
@@ -8645,8 +9566,8 @@ const Router = (()=>{
     if(document.fullscreenElement) document.exitFullscreen();
     else document.documentElement.requestFullscreen?.().catch(()=>UI.toast('Tam ekran desteklenmiyor.','bad'));
   };
-  $('#player-chip').onclick=()=>Game.editProfile(false);
-  $('#btn-class-back').onclick=()=>Game.editProfile(true);
+  $('#player-chip').onclick=()=>Router.nav('profile');
+  $('#btn-class-back').onclick=()=>{Menu.chemGrade=null;Router.nav('menu');};
   $('#btn-theme').onclick=()=>App.pickTheme();
   document.documentElement.setAttribute('data-theme',App.theme());
   document.documentElement.toggleAttribute('data-spin',App.spinOn());
@@ -8654,7 +9575,12 @@ const Router = (()=>{
   Iconify.start();
   Router.go();
   if(!Store.persistent) setTimeout(()=>UI.toast('⚠️ Bu tarayıcı, dosyadan açılan sayfalarda kayıt yapmaya izin vermiyor. Oyun çalışır ama ilerleme ve eklenen sorular sayfa kapanınca silinir.','gold',8000),1200);
-  if(!Store.profile().studentCode) setTimeout(()=>Game.editProfile(true),400);
+  Cloud.init().then(cs=>{
+    if(Router.current()==='profile'||Router.current()==='teacher') Router.go();
+    else if(!cs.authenticated&&!Store.profile().grade&&!Store.profile().studentCode){
+      setTimeout(()=>Game.editProfile(true),400);
+    }
+  });
 })();
 
 </script>

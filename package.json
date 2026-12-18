@@ -8,5 +8,10 @@
     "check": "node build.js --check",
     "build": "node build.js",
     "build:root": "node build.js --out dersbaz.html"
+  },
+  "dependencies": {
+    "@vercel/functions": "^4.0.5",
+    "better-auth": "^1.7.31",
+    "pg": "^8.23.1"
   }
 }

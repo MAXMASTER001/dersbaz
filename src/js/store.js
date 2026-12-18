@@ -37,7 +37,7 @@ const Store = (()=>{
     equations(){return get('equations',null)||clone(DEFAULT_EQUATIONS);},
     saveEquations(a){return set('equations',a);},
     profile(){
-      const def={name:'',grade:'',section:'',studentNumber:'',studentCode:'',avatar:'🧑‍🔬',xp:0,badges:[],best:0,balance:{},atomDone:[],phDone:[],orbital:{},levels:{},games:{},bestBy:{},gasDone:[],
+      const def={name:'',schoolName:'',grade:'',section:'',studentNumber:'',studentCode:'',avatar:'🧑‍🔬',xp:0,streakDays:0,lastActiveDate:'',badges:[],best:0,balance:{},atomDone:[],phDone:[],orbital:{},levels:{},games:{},bestBy:{},gasDone:[],activities:{},
         stats:{answered:0,correct:0,games:0,bestCombo:0}};
       const p=Object.assign(def,get('profile',{}));
       p.stats=Object.assign(def.stats,p.stats||{});

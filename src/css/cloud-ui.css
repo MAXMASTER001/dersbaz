@@ -1,0 +1,35 @@
+/* Bulut girişi, profil sayfası, rozetler ve öğretmen takip paneli stilleri */
+.cloud-auth-btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;border-radius:10px}
+.cloud-google-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 18px;border-radius:12px;border:2px solid #cbd5e1;background:#fff;color:#1e293b;font-weight:800;font-size:16px;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.cloud-google-btn:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,.1)}
+.cloud-role-pill{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800;background:#e0e7ff;color:#002395}
+.cloud-role-pill.teacher{background:#fef3c7;color:#92400e}
+.cloud-streak-pill{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:800;background:#ffedd5;color:#c2410c;margin-left:6px}
+.pf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:16px 0}
+.pf-form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0}
+.pf-form-grid label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14px}
+.pf-stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:14px 0}
+.pf-stat-card{padding:14px;border-radius:12px;border:1px solid #cbd5e1;background:var(--paper,#fff);text-align:center}
+.pf-stat-card b{display:block;font-size:26px;color:#002395;line-height:1.2}
+.pf-stat-card span{font-size:13px;opacity:.8}
+.lb-list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.lb-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:10px;border:1px solid #cbd5e1;background:var(--paper,#fff)}
+.lb-row.me{border-color:#002395;background:#eef2ff;font-weight:800}
+.lb-rank{min-width:30px;font-weight:900;color:#002395}
+.td-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.td-table-wrap{overflow-x:auto;margin-top:12px;border:1px solid #cbd5e1;border-radius:12px;background:var(--paper,#fff)}
+.td-table{width:100%;border-collapse:collapse;font-size:14px}
+.td-table th,.td-table td{padding:10px 12px;text-align:left;border-bottom:1px solid #e2e8f0;white-space:nowrap}
+.td-table th{background:rgba(0,35,149,.06);font-weight:800;color:#002395}
+.td-table tbody tr{cursor:pointer;transition:background .1s}
+.td-table tbody tr:hover{background:rgba(0,35,149,.05)}
+.td-bar-track{height:10px;border-radius:999px;background:#e2e8f0;overflow:hidden;margin-top:6px}
+.td-bar-fill{height:100%;border-radius:999px;background:#16a34a}
+.td-bar-fill.mid{background:#f59e0b}
+.td-bar-fill.low{background:#dc2626}
+.td-code-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:8px;background:#eef2ff;color:#002395;font-family:ui-monospace,monospace;font-weight:900;font-size:15px}
+.td-room-card{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border:1px solid #cbd5e1;border-radius:12px;margin-top:10px;background:var(--paper,#fff)}
+.tile-done-badge{position:absolute;top:10px;right:10px;background:#16a34a;color:#fff;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px}
+.mode-tile{position:relative}
+.td-timeline{display:flex;flex-direction:column;gap:8px;max-height:320px;overflow-y:auto;margin-top:10px}
+.td-timeline-item{display:flex;justify-content:space-between;gap:10px;padding:8px 10px;border:1px solid #e2e8f0;border-radius:8px;font-size:13px}

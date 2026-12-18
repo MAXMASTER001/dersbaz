@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script>try{var _s=JSON.parse(localStorage.getItem("ko_settings")||"{}");document.documentElement.setAttribute("data-theme",_s.theme||"defter");}catch(e){document.documentElement.setAttribute("data-theme","defter");}</script>
 <title>Dersbaz – Kimya Etkinlikleri</title>
+<link rel="icon" type="image/png" href="assets/dersbaz-logo.png">
 <script>if(!location.hash){window.DERSBAZ_CHEMISTRY_START=true;location.hash="/menu";}</script>
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/main.css">
@@ -14,6 +15,7 @@
 <link rel="stylesheet" href="css/group-finding.css">
 <link rel="stylesheet" href="css/gas-heat.css">
 <link rel="stylesheet" href="css/gas-laws.css">
+<link rel="stylesheet" href="css/cloud-ui.css">
 </head>
 <body>
 <canvas id="bg-canvas"></canvas>
@@ -30,6 +32,8 @@
       </div>
     </div>
     <a class="icon-btn" href="#/dersler" title="Ders değiştir">📚</a>
+    <button type="button" class="btn btn-sm btn-ghost cloud-auth-btn" id="btn-cloud-auth" hidden>Giriş Yap</button>
+    <a class="btn btn-sm btn-primary" id="btn-teacher-dash" href="#/teacher" hidden>📊 Öğrenci Takip</a>
     <a class="btn btn-sm btn-ghost" id="btn-subject-back" href="#/menu" hidden>← Ders menüsüne dön</a>
     <button class="btn btn-sm btn-ghost" id="btn-lesson-notes" aria-expanded="false" aria-controls="lesson-notes">✎ Yazı sayfası aç</button>
     <button class="btn btn-sm btn-ghost" id="btn-lesson-pdf" aria-controls="lesson-notes">＋ PDF ekle</button>
@@ -98,6 +102,9 @@
 <script src="js/lesson-notes.js"></script>
 <script src="js/atom-number.js"></script>
 <script src="js/group-finding.js"></script>
+<script src="js/cloud.js"></script>
+<script src="js/profile-page.js"></script>
+<script src="js/teacher-dashboard.js"></script>
 <script src="js/app.js"></script>
 <script src="js/handout-ink.js"></script>
 <script src="js/mobile-ui.js"></script>

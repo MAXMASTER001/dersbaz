@@ -10,7 +10,7 @@ const MolWorkshop=(()=>{
   const NA=6.02e23,fmt=v=>Number(v.toFixed(4)).toLocaleString('tr-TR'),numN=v=>fmt(v/1e23)+' × 10²³ tane';
   let root=null,tab=0,scaleIndex=0,weights=[],released=false,formulaIndex=0,atoms={},built=false,coefficient=1,transferIndex=0,bridgeStep=0,quizIndex=0,quizAnswers={},message='',bad=false,freeIndex=0,freeUnit='mol',freeValue=1;
   function feedback(text,wrong=false){message=text;bad=wrong;if(wrong)FX.banner('✗ Yeniden dene','bad');}
-  function celebrate(){if(!window.matchMedia||!window.matchMedia('(prefers-reduced-motion: reduce)').matches)FX.confetti(90);FX.banner('🎉 Tebrikler!','good');}
+  function celebrate(){if(!window.matchMedia||!window.matchMedia('(prefers-reduced-motion: reduce)').matches)FX.confetti(90);FX.banner('🎉 Tebrikler!','good');if(typeof Game!=='undefined'&&Game.finishActivity)Game.finishActivity({activityId:'molworkshop',mode:'tab'+tab,correct:1,total:1,xp:20,badge:'molMaster',silent:true});}
   function mount(app){root=app;tab=0;scaleIndex=0;weights=[];released=false;formulaIndex=0;atoms={};built=false;coefficient=1;transferIndex=0;bridgeStep=0;quizIndex=0;quizAnswers={};message='';bad=false;freeIndex=0;freeUnit='mol';freeValue=1;render();}
   function unmount(){root=null;}
   function choiceButtons(items,active,attr){return `<div class="mw-choices">${items.map((text,i)=>`<button class="btn btn-sm ${i===active?'btn-primary':'btn-ghost'}" ${attr}="${i}" aria-pressed="${i===active}">${text}</button>`).join('')}</div>`;}
