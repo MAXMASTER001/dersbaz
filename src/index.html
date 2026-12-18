@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>try{var _s=JSON.parse(localStorage.getItem("ko_settings")||"{}");document.documentElement.setAttribute("data-theme",_s.theme||"defter");}catch(e){document.documentElement.setAttribute("data-theme","defter");}</script>
+<title>Dersbaz – Kimya Etkinlikleri</title>
+<script>if(!location.hash){window.DERSBAZ_CHEMISTRY_START=true;location.hash="/menu";}</script>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/mobile.css">
+<script src="assets/periodic-pdf.js"></script>
+<link rel="stylesheet" href="css/atom-number.css">
+<link rel="stylesheet" href="css/group-finding.css">
+<link rel="stylesheet" href="css/gas-heat.css">
+<link rel="stylesheet" href="css/gas-laws.css">
+</head>
+<body>
+<canvas id="bg-canvas"></canvas>
+
+<header id="hud">
+  <a class="brand" href="#/menu"><span class="brand-icon" id="brand-icon">⚗️</span><span><span id="brand-a">Ders</span><b id="brand-b">baz</b><small class="brand-sub" id="brand-sub"></small></span></a>
+  <div class="hud-actions">
+    <div class="player" id="player-chip" title="Profili düzenle">
+      <div class="avatar" id="avatar">🧑‍🔬</div>
+      <div class="player-info">
+        <div class="pname" id="pname">Oyuncu</div>
+        <div class="xpbar"><div class="xpfill" id="xpfill"></div></div>
+        <div class="plevel" id="plevel">Seviye 1</div>
+      </div>
+    </div>
+    <a class="icon-btn" href="#/dersler" title="Ders değiştir">📚</a>
+    <a class="btn btn-sm btn-ghost" id="btn-subject-back" href="#/menu" hidden>← Ders menüsüne dön</a>
+    <button class="btn btn-sm btn-ghost" id="btn-lesson-notes" aria-expanded="false" aria-controls="lesson-notes">✎ Yazı sayfası aç</button>
+    <button class="btn btn-sm btn-ghost" id="btn-lesson-pdf" aria-controls="lesson-notes">＋ PDF ekle</button>
+    <input id="lesson-pdf-file" type="file" accept="application/pdf,.pdf" hidden>
+    <button class="icon-btn" id="btn-theme" title="Tema değiştir">🎨</button>
+    <button class="icon-btn" id="btn-sound" title="Sesi aç/kapat">🔊</button>
+    <button type="button" class="btn btn-sm btn-ghost" id="hi-toggle" aria-pressed="false" aria-controls="handout-ink-tools" disabled title="Konu anlatımı üzerinde çizim yap">✎ Çizime başla</button>
+    <button class="icon-btn" id="btn-full" title="Tam ekran (akıllı tahta)">⛶</button>
+    <button type="button" class="btn btn-sm btn-ghost" id="btn-class-back" hidden>← Sınıf menüsüne dön</button>
+  </div>
+</header>
+
+<div id="handout-ink-tools" class="handout-ink-tools" aria-label="Konu anlatımı çizim araçları" hidden></div>
+<div id="lesson-workspace">
+<main id="app"></main>
+<aside id="lesson-notes" class="lesson-notes" aria-label="Ders yazı sayfası" hidden></aside>
+</div>
+
+<canvas id="fx-canvas"></canvas>
+<div id="modal-root"></div>
+<div id="toast-root"></div>
+
+<script src="js/ui.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/chem.js"></script>
+<script src="js/mathcore.js"></script>
+<script src="js/data.js"></script>
+<script src="js/math-data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/render.js"></script>
+<script src="js/quiz.js"></script>
+<script src="js/balance.js"></script>
+<script src="js/atom.js"></script>
+<script src="js/orbital.js"></script>
+<script src="js/k-simetri.js"></script>
+<script src="js/k-grup.js"></script>
+<script src="js/periodic-handout.js"></script>
+<script src="js/atomic-radius-analogy.js"></script>
+<script src="js/snowman-group-analogy.js"></script>
+<script src="js/electronegativity-magnets.js"></script>
+<script src="js/periodic-properties.js"></script>
+<script src="js/atom-to-ion.js"></script>
+<script src="js/ionic-formation.js"></script>
+<script src="js/covalent-formation.js"></script>
+<script src="js/chemical-bonds.js"></script>
+<script src="js/meb-chemistry-book.js"></script>
+<script src="js/yield-purity.js"></script>
+<script src="js/chemical-calculations.js"></script>
+<script src="js/mol-workshop.js"></script>
+<script src="js/mol-packages.js"></script>
+<script src="js/counting-shop.js"></script>
+<script src="js/mol-visual.js"></script>
+<script src="js/precipitation.js"></script>
+<script src="js/redox.js"></script>
+<script src="js/ph.js"></script>
+<script src="js/gas-laws.js"></script>
+<script src="js/gas-lessons.js"></script>
+<script src="js/gas.js"></script>
+<script src="js/m-balloon.js"></script>
+<script src="js/m-pizza.js"></script>
+<script src="js/m-clock.js"></script>
+<script src="js/m-graph.js"></script>
+<script src="js/m-equation.js"></script>
+<script src="js/admin.js"></script>
+<script src="js/lesson-notes.js"></script>
+<script src="js/atom-number.js"></script>
+<script src="js/group-finding.js"></script>
+<script src="js/app.js"></script>
+<script src="js/handout-ink.js"></script>
+<script src="js/mobile-ui.js"></script>
+</body>
+</html>

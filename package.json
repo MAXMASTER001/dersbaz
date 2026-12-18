@@ -1,0 +1,12 @@
+{
+  "name": "dersbaz",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dersbaz — Kimya ve Matematik etkileşimli eğitim etkinlikleri (modüler kaynak, tek HTML çıktı)",
+  "scripts": {
+    "dev": "node dev.js",
+    "check": "node build.js --check",
+    "build": "node build.js",
+    "build:root": "node build.js --out dersbaz.html"
+  }
+}
