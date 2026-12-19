@@ -5340,11 +5340,12 @@ const KSimetri = (()=>{
     S.cards.forEach((c,i)=>{
       const ok=correctCard(c),good=ok===c.on;if(good) right++;
       const b=$(`.sy-card[data-i="${i}"]`);
-      $('.sy-select',b).disabled=true;
+      const sel=$('.sy-select',b);if(sel){sel.disabled=true;sel.hidden=true;}
+      const wr=$('.sy-writing',b);if(wr)wr.hidden=true;
       if(one){b.classList.remove('on');b.classList.add(ok?'sy-answer':'sy-muted');}
       else b.classList.add(good?'right':'wrong');
       $('.cf',b).innerHTML=c.exception?`Cr: [Ar] ${c.cr}<br>Cu: [Ar] ${c.cu}`:ChemX.confHTML(c.conf,!one||ok);
-      $('.vd',b).innerHTML=one?(ok?'<span class="good">✓ Doğru cevap</span>':''):(ok?'<span class="good">💎 Küresel simetrik</span>':'<span class="bad">Simetrik değil</span>');
+      $('.vd',b).innerHTML='';
     });
     const perfect=right===S.cards.length;
     S.score+=one?(perfect?1:0):right;S.res[S.round]=perfect;
