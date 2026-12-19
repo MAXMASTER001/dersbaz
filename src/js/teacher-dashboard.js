@@ -24,6 +24,7 @@ const TeacherDashboard = (() => {
     ph: 'pH Laboratuvarı',
     gas: 'Gaz Simülatörü',
     gasquiz: 'Gazlar ve Gaz Yasaları Soru Kartları',
+    idealgas: 'İdeal Gaz Denklemi (PV = nRT)',
     quiz: 'Soru Arenası',
     mbalon: 'Balon Patlat',
     mpizza: 'Kesir Pizzacısı',
