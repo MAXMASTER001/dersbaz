@@ -11,14 +11,14 @@
 .gf-info-card{padding:12px 14px;border-radius:11px;border:1px solid #dbe4f0;background:#f8fafc;color:#1e293b}
 .gf-info-card.gf-b-card{border-color:#c7d2fe;background:#eef2ff}
 .gf-rule-code{display:inline-block;margin:4px 0;padding:4px 8px;border-radius:7px;background:#fff;border:1px solid #cbd5e1;font-weight:700;font-size:13.5px;color:#002395}
-.gf-stem-box{margin:14px 0 20px;padding:24px 20px;border-radius:16px;border:2.5px solid #002395;background:linear-gradient(135deg,#eef4ff 0%,#ffffff 100%);text-align:center;box-shadow:0 8px 22px rgba(0,35,149,.09)}
-.gf-stem-tag{display:inline-block;margin-bottom:10px;padding:4px 12px;border-radius:999px;background:#002395;color:#fff;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
-.gf-config{font-size:clamp(24px,4vw,38px);line-height:1.5;font-weight:800;color:#002395;overflow-wrap:anywhere;margin:6px 0}
-.gf-proton-visual{display:inline-flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;margin:6px 0}
-.gf-proton-badge{display:grid;place-items:center;width:86px;height:86px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#2563eb,#002395);color:#fff;box-shadow:0 6px 18px rgba(0,35,149,.28);border:4px solid #bfdbfe}
-.gf-proton-badge b{font-size:32px;line-height:1}
-.gf-proton-badge small{font-size:12px;opacity:.9;letter-spacing:.04em}
-.gf-clue-text{font-size:clamp(20px,2.8vw,26px);font-weight:700;color:#0f172a;line-height:1.55;margin:6px auto;max-width:640px}
-.gf-quiz-panel{padding:22px}
-.gf-quiz-prompt{margin:0 0 6px;font-size:clamp(19px,2.4vw,24px);color:#c0392b}
-@media(max-width:600px){.gf-stem-box{padding:18px 14px}.gf-proton-badge{width:72px;height:72px}.gf-proton-badge b{font-size:26px}}
+.gf-stem-box{margin:10px 0 14px;padding:16px 16px;border-radius:14px;border:2px solid #002395;background:linear-gradient(135deg,#eef4ff 0%,#ffffff 100%);text-align:center;box-shadow:0 6px 16px rgba(0,35,149,.08)}
+.gf-stem-tag{display:inline-block;margin-bottom:8px;padding:3px 10px;border-radius:999px;background:#002395;color:#fff;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.gf-config{font-size:clamp(20px,3vw,28px);line-height:1.45;font-weight:800;color:#002395;overflow-wrap:anywhere;margin:4px 0}
+.gf-proton-visual{display:inline-flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin:4px 0}
+.gf-proton-badge{display:grid;place-items:center;width:68px;height:68px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#2563eb,#002395);color:#fff;box-shadow:0 5px 14px rgba(0,35,149,.25);border:3px solid #bfdbfe}
+.gf-proton-badge b{font-size:24px;line-height:1}
+.gf-proton-badge small{font-size:11px;opacity:.9;letter-spacing:.04em}
+.gf-clue-text{font-size:clamp(16px,2vw,19.5px);font-weight:700;color:#0f172a;line-height:1.5;margin:4px auto;max-width:640px}
+.gf-quiz-panel{padding:16px 18px}
+.gf-quiz-prompt{margin:0 0 6px;font-size:clamp(16px,2vw,19px);color:#c0392b}
+@media(max-width:600px){.gf-stem-box{padding:14px 12px}.gf-proton-badge{width:60px;height:60px}.gf-proton-badge b{font-size:21px}}
