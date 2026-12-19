@@ -1520,12 +1520,15 @@ window.DERSBAZ_ALKIS_AUDIO="data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADT
 .gas-laws .gas-number-tick,.gl-boyles .gas-number-tick{font-size:11.5px;min-width:34px;min-height:30px;padding:6px 2px 0}
 .gas-laws .gl-control-btns{margin-top:4px;gap:6px}
 .gas-laws .gl-layout{gap:14px}
-.gas-laws .gl-readouts{gap:7px;margin-top:10px}
-.gas-laws .gl-readouts .panel{padding:8px 6px;gap:3px}
-.gas-laws .gl-readouts small{font-size:11px}
-.gas-laws .gl-readouts b{font-size:clamp(14px,1.5vw,18px)}
-.gl-boyles .gl-readouts{grid-template-columns:repeat(2,minmax(0,1fr))}
-.gl-boyles #gl-P,.gl-boyles #gl-V{font-size:clamp(19px,2.3vw,26px);color:#002395}
+.gas-laws .gl-readouts{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:0 0 10px}
+.gas-laws .gl-readouts .panel{padding:7px 6px;gap:2px}
+.gas-laws .gl-readouts .gl-var-active{border:2px solid #002395;background:#edf4fb}
+.gas-laws .gl-readouts .gl-var-fixed{opacity:.82}
+.gas-laws .gl-readouts small{font-size:11px;color:#334155}
+.gas-laws .gl-readouts b{font-size:clamp(14px,1.5vw,18px);color:#002395}
+.gl-boyles .gl-readouts{grid-template-columns:repeat(4,minmax(0,1fr))}
+.gl-boyles #gl-P,.gl-boyles #gl-V{font-size:clamp(16px,1.8vw,21px);color:#002395}
+@media(max-width:600px){.gas-laws .gl-readouts,.gl-boyles .gl-readouts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .gas-laws h3{font-size:15px;margin:0 0 6px}
 .gas-laws p,.gas-laws li,.gas-laws summary,.gas-laws label{font-size:13.5px;line-height:1.5}
 .gas-laws .help,.gas-laws .gl-model-note{font-size:12px;line-height:1.45;margin-top:8px}
@@ -7392,13 +7395,15 @@ const GasLaws=(()=>{
     raf=requestAnimationFrame(frame);
   }
   function render(){if(!root)return;if(raf!==null)cancelAnimationFrame(raf);raf=null;const l=laws[law];
+    const activeVars=[['P','V'],['V','T'],['P','T'],['V','n']][law];
     root.innerHTML=`${backToLaws?'<nav class="btn-row"><button class="btn btn-sm btn-ghost" id="gl-back-laws">← Gaz yasaları menüsüne dön</button></nav>':''}<section class="screen gas-laws lesson-handout ${law===0?'gl-boyles':''}" data-handout-key="${law}"><span class="tag">10. sınıf · Gaz yasaları</span><h1 class="screen-title">🎈 Gaz Yasaları Deney Atölyesi</h1><p class="sub">Bir değişkeni değiştir, sabitleri koru, tahminini modelle sınayıp grafiği yorumla.</p><nav class="mv-tabs" aria-label="Gaz yasası seç">${laws.map((l,i)=>`<button class="btn ${i===law?'btn-primary':'btn-ghost'}" data-gl-law="${i}" aria-pressed="${i===law}">${l.name} · ${l.pair}</button>`).join('')}</nav><div class="panel gl-fixed"><b>🔒 ${l.fixed}</b><span>${l.formula}</span></div>
+      <div class="gl-readouts gl-under-formula">${[['P','Basınç (atm)'],['V','Hacim (L)'],['T','Sıcaklık (K)'],['n','Mol (mol)']].map(([id,title])=>{const on=activeVars.includes(id);return `<div class="panel ${on?'gl-var-active':'gl-var-fixed'}"><small>${on?'':'🔒 '}${id} · ${title}</small><b id="gl-${id}"></b></div>`;}).join('')}</div>
       <div class="panel gl-control"><div class="gl-control-top"><label for="gl-slider"><b id="gl-slider-label"></b></label><span id="gl-celsius" class="gl-celsius"></span></div><input class="gl-range" type="range" id="gl-slider" min="${law===0?0:law===3?50:150}" max="${law===0?5:law===3?200:600}" step="${law===0?1:law===3?5:10}" value="${sliderValue()}"><div class="btn-row gl-control-btns"><button class="btn btn-sm btn-good" id="gl-auto"></button><button class="btn btn-sm btn-ghost" id="gl-motion"></button><button class="btn btn-sm btn-ghost" id="gl-reset">↺ Başlangıca dön</button></div></div>
-      <div class="gl-layout"><div><div class="gl-lab"><canvas id="gl-canvas" width="640" height="330" aria-label="Pistonlu kapta hareketli gaz taneciklerinin şematik modeli"></canvas></div>${GasHeat.legend()}<div class="gl-readouts">${[['P','Basınç'],['V','Hacim'],['T','Sıcaklık'],['n','Madde miktarı']].map(([id,title])=>`<div class="panel"><small>${title}</small><b id="gl-${id}"></b></div>`).join('')}</div><p class="help gl-model-note">Hacim ve basınç, değişim sonrası denge değerleridir. İdeal gaz modeli: PV = nRT; R ≈ 0,082 L·atm/(mol·K). Grafik sayısal modelden hesaplanır; tanecik animasyonu ölçüm üretmez. Tanecik sayısı ve hızlar şematiktir.</p></div>
+      <div class="gl-layout"><div><div class="gl-lab"><canvas id="gl-canvas" width="640" height="330" aria-label="Pistonlu kapta hareketli gaz taneciklerinin şematik modeli"></canvas></div>${GasHeat.legend()}<p class="help gl-model-note">Hacim ve basınç, değişim sonrası denge değerleridir. Grafik sayısal modelden hesaplanır; tanecik animasyonu ölçüm üretmez. Tanecik sayısı ve hızlar şematiktir.</p></div>
       <div><div class="panel"><h3>${l.name}: ${l.summary}</h3><div id="gl-graph"></div><p id="gl-invariant" class="gl-formula"></p><p>Turuncu nokta mevcut ayarı, yeşil noktalar kaydettiğin denge durumlarını gösterir. Çizgi yalnızca seçilen sıcaklık/hacim aralığını gösterir.</p></div>${law===0?'<div class="panel gl-boyles-examples"><h3>Kolay okunur değerler</h3><p>2 L → 12 atm · 3 L → 8 atm · 4 L → 6 atm<br>6 L → 4 atm · 8 L → 3 atm · 12 L → 2 atm</p><p>Her durumda <b>basınç × hacim = 24 atm·L</b>.</p></div>':''}<div class="panel"><h3>Taneciklerle açıkla</h3><p>${l.explain}</p><p><b>Sıcaklık oranlarında Kelvin kullan.</b> 300 K → 600 K iki kat artıştır; 20 °C → 40 °C değildir. T(K) = t(°C) + 273,15.</p></div></div></div>
       <div class="panel"><label for="gl-prediction"><b>Deney öncesi tahminin</b></label><textarea class="inp" id="gl-prediction" rows="2" placeholder="Değişkeni artırınca ne olacak? Neden?">${esc(prediction)}</textarea><div class="btn-row"><button class="btn btn-primary" id="gl-save">＋ Veriyi kaydet</button><button class="btn btn-ghost" id="gl-clear">Tabloyu temizle</button></div><div id="gl-records"></div></div>
       <div class="panel"><h3>🎯 Tahminini kontrol et</h3><p>${l.question}</p><div class="btn-row">${l.values.map((v,i)=>`<button class="btn ${choice===i?(i===l.correct?'btn-good':'btn-danger'):'btn-ghost'}" data-gl-answer="${i}" ${choice!==null?'disabled':''}>${v}</button>`).join('')}</div>${choice!==null?`<p role="status">${choice===l.correct?'✓ Doğru.':'Tekrar düşün.'} ${l.answer} ${l.fixed} tutulduğunda ${l.formula} kullanılır.</p>`:''}</div>
-      <details class="panel"><summary><b>🧪 Sınıfta deneysel gösteri: ${l.name}</b></summary><p>${l.demo}</p><p>Uygulama sırası: sabitleri belirle → tahmin al → tek değişkeni değiştir → dengeyi bekle → gözlemi kaydet → grafikle karşılaştır. Ekipman sınırlarını aşmayın; şırınga pistonunu zorlamayın.</p></details><details class="panel"><summary><b>İdeal gaz denklemine bağla</b></summary><p>Boyle: V ∝ 1/P; Charles: V ∝ T; Avogadro: V ∝ n. Birleştirince V ∝ nT/P, dolayısıyla <b>PV = nRT</b>. Gay-Lussac aynı denklemde V ve n sabitken elde edilir.</p><p>${law===0?'Boyle başlangıcı: P = 4 atm, V = 6 L, T = 300 K. P × V = 24 atm·L; gaz miktarı sabittir (yaklaşık 0,976 mol).':'Başlangıç: P = 1 atm, V = 2,46 L, T = 300 K, n = 0,100 mol (R ≈ 0,082 ile).'} Mutlak sıfırda modelin matematiksel uzantısı gerçek gaz davranışını temsil etmez; yoğuşma ve ideal gazdan sapmalar bu simülasyona dahil değildir.</p><p>Kapsam: KİM.10.1.9–10.1.10. <a href="https://tymm.meb.gov.tr/kimya-dersi/unite/138" target="_blank" rel="noopener">MEB öğretim programı</a></p></details></section>`;
+      <details class="panel"><summary><b>🧪 Sınıfta deneysel gösteri: ${l.name}</b></summary><p>${l.demo}</p><p>Uygulama sırası: sabitleri belirle → tahmin al → tek değişkeni değiştir → dengeyi bekle → gözlemi kaydet → grafikle karşılaştır. Ekipman sınırlarını aşmayın; şırınga pistonunu zorlamayın.</p></details></section>`;
     if(backToLaws)$('#gl-back-laws',root).onclick=backToLaws;
     $$('[data-gl-law]',root).forEach(b=>b.onclick=()=>{stopAuto();law=+b.dataset.glLaw;ratio=1;records=[];choice=null;prediction='';particles=[];render();});
     $('#gl-slider',root).oninput=e=>{stopAuto();ratio=law===0?boyleVolumes[Number(e.target.value)]/6:(law===1||law===2)?Number(e.target.value)/300:Number(e.target.value)/100;update();};
@@ -7440,7 +7445,7 @@ const GasLessons=(()=>{
  function card(title,description,id){return `<button class="panel gs-card" data-gs="${id}"><strong>${title}</strong><span>${description}</span><small>Aç →</small></button>`;}
  function home(){stop();root.innerHTML=header('🎈 Gazlar','none')+`<p class="sub">10. sınıf · Gazları tanı, tanecikleri gözle ve değişkenler arasındaki ilişkileri keşfet.</p><div class="gs-grid">${card('Gazların Özellikleri','Basınç, hacim, sıcaklık, sıkıştırılabilirlik, genleşme, yayılma ve yoğunluk.','properties')}${card('Gaz Yasaları','Önce birimler; sonra Boyle, Charles, Gay-Lussac ve Avogadro simülasyonları.','laws')}${card('📐 İdeal Gaz Denklemi','P·V = n·R·T konu anlatımı, atm–cmHg çevirici ve 12 hesaplama sorusu.','idealgas')}${card('🎯 Soru Kartları','Gazların özellikleri ve gaz yasaları · 16 dört şıklı soru kartı.','quiz')}</div></section>`;$$('[data-gs]',root).forEach(b=>b.onclick=()=>b.dataset.gs==='laws'?laws():b.dataset.gs==='idealgas'?showIdealGas(home):b.dataset.gs==='quiz'?showQuiz(home):propertyMenu());}
  function propertyMenu(){stop();root.innerHTML=header('Gazların Özellikleri')+`<div class="gs-grid">${properties.map((p,i)=>card(p[0],p[1],i)).join('')}</div></section>`;bindBack(home);$$('[data-gs]',root).forEach(b=>b.onclick=()=>showProperty(+b.dataset.gs));}
- function laws(){stop();root.innerHTML=header('Gaz Yasaları')+`<p>Bir değişkeni değiştirirken diğer iki değişkeni sabit tut. Tahmin et, gözle, veri kaydet ve grafiği yorumla.</p><div class="gs-grid">${card('Birimleri Tanıyalım','Basınç (P), hacim (V), sıcaklık (T), madde miktarı (n).','units')}${lawNames.map((n,i)=>card(n,pairs[i],i)).join('')}${card('📐 İdeal Gaz Denklemi','P·V = n·R·T · atm–cmHg çevirileri ve 12 hesaplama sorusu.','idealgas')}${card('🎯 Soru Kartları','Gazların özellikleri ve dört gaz yasası · 16 soru kartı.','quiz')}</div></section>`;bindBack(home);$$('[data-gs]',root).forEach(b=>b.onclick=()=>b.dataset.gs==='units'?units():b.dataset.gs==='idealgas'?showIdealGas(laws):b.dataset.gs==='quiz'?showQuiz(laws):showLaw(+b.dataset.gs));}
+ function laws(){stop();root.innerHTML=header('Gaz Yasaları')+`<p>Bir değişkeni değiştirirken diğer iki değişkeni sabit tut. Tahmin et, gözle, veri kaydet ve grafiği yorumla.</p><div class="gs-grid">${card('Birimleri Tanıyalım','Basınç (P), hacim (V), sıcaklık (T), madde miktarı (n).','units')}${lawNames.map((n,i)=>card(n,pairs[i],i)).join('')}${card('🎯 Soru Kartları','Gazların özellikleri ve dört gaz yasası · 16 soru kartı.','quiz')}</div></section>`;bindBack(home);$$('[data-gs]',root).forEach(b=>b.onclick=()=>b.dataset.gs==='units'?units():b.dataset.gs==='quiz'?showQuiz(laws):showLaw(+b.dataset.gs));}
  function showLaw(i){stop();GasLaws.mount(root,i,laws);}
  function showIdealGas(onBack){stop();IdealGasLesson.mount(root,onBack);}
  function showQuiz(onBack){stop();GasQuiz.mount(root,onBack);}
@@ -7678,18 +7683,18 @@ const GasQuiz = (() => {
     },
     {
       cat: 'yasa',
-      topic: 'Gaz Yasaları · İdeal Gaz Denklemi',
-      badges: [['Boyle', 'Charles'], ['Avogadro', '→ Birleşim']],
-      q: 'Boyle (V ∝ 1/P), Charles (V ∝ T) ve Avogadro (V ∝ n) yasalarının birleştirilmesiyle elde edilen ideal gaz denklemi hangisidir?',
+      topic: 'Gaz Yasaları · Yasa Eşleştirme',
+      badges: [['P, T sabit', 'V ∝ n'], ['4 Gaz Yasası', 'Karşılaştırma']],
+      q: 'Hangi gaz yasasında basınç (P) ve sıcaklık (T) sabit tutularak hacim (V) ile mol sayısı (n) arasındaki doğru orantı incelenir?',
       options: [
-        'P · T = n · R · V',
-        'P · V = n · R · T',
-        'V · n = P · R · T',
-        'P / V = n · R · T'
+        'Boyle Yasası',
+        'Charles Yasası',
+        'Gay-Lussac Yasası',
+        'Avogadro Yasası'
       ],
-      correct: 1,
-      hint: 'V ∝ (n · T) / P orantısında orantı sabiti R ile çarpılır.',
-      why: 'V = R · (n · T / P) düzenlenince tüm gaz yasalarını tek çatı altında toplayan ideal gaz denklemi elde edilir: P · V = n · R · T.'
+      correct: 3,
+      hint: 'Aynı sıcaklık ve basınçta eşit hacimli gazların eşit mol sayıda tanecik içerdiğini belirten yasayı düşün.',
+      why: 'Basınç ve sıcaklık sabitken hacim ile mol sayısı arasındaki doğru orantı (V₁ / n₁ = V₂ / n₂) Avogadro Yasası ile açıklanır.'
     }
   ];
 

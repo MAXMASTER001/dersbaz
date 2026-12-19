@@ -201,18 +201,18 @@ const GasQuiz = (() => {
     },
     {
       cat: 'yasa',
-      topic: 'Gaz Yasaları · İdeal Gaz Denklemi',
-      badges: [['Boyle', 'Charles'], ['Avogadro', '→ Birleşim']],
-      q: 'Boyle (V ∝ 1/P), Charles (V ∝ T) ve Avogadro (V ∝ n) yasalarının birleştirilmesiyle elde edilen ideal gaz denklemi hangisidir?',
+      topic: 'Gaz Yasaları · Yasa Eşleştirme',
+      badges: [['P, T sabit', 'V ∝ n'], ['4 Gaz Yasası', 'Karşılaştırma']],
+      q: 'Hangi gaz yasasında basınç (P) ve sıcaklık (T) sabit tutularak hacim (V) ile mol sayısı (n) arasındaki doğru orantı incelenir?',
       options: [
-        'P · T = n · R · V',
-        'P · V = n · R · T',
-        'V · n = P · R · T',
-        'P / V = n · R · T'
+        'Boyle Yasası',
+        'Charles Yasası',
+        'Gay-Lussac Yasası',
+        'Avogadro Yasası'
       ],
-      correct: 1,
-      hint: 'V ∝ (n · T) / P orantısında orantı sabiti R ile çarpılır.',
-      why: 'V = R · (n · T / P) düzenlenince tüm gaz yasalarını tek çatı altında toplayan ideal gaz denklemi elde edilir: P · V = n · R · T.'
+      correct: 3,
+      hint: 'Aynı sıcaklık ve basınçta eşit hacimli gazların eşit mol sayıda tanecik içerdiğini belirten yasayı düşün.',
+      why: 'Basınç ve sıcaklık sabitken hacim ile mol sayısı arasındaki doğru orantı (V₁ / n₁ = V₂ / n₂) Avogadro Yasası ile açıklanır.'
     }
   ];
 
