@@ -10,7 +10,7 @@ const MolPackages=(()=>{
   function clear(){packs=[];done=false;hint=false;message='';wrong=false;}
   function mount(app){root=app;tab=0;task=0;people=8;answers={};released=false;clear();render();}
   function unmount(){root=null;}
-  function success(){FX.banner('🎉 Tebrikler!','good');if(!window.matchMedia||!window.matchMedia('(prefers-reduced-motion: reduce)').matches)FX.confetti(100);}
+  function success(){FX.banner('🎉 Tebrikler!','good');FX.sfx.correct();if(!window.matchMedia||!window.matchMedia('(prefers-reduced-motion: reduce)').matches)FX.confetti(100);}
   function fail(text){message=text;wrong=true;FX.banner('✗ Yeniden dene','bad');}
   function answer(key,value,correct){if(answers[key]===value)return;answers[key]=value;if(value===correct)success();else FX.banner('✗ Yanlış cevap · Açıklamayı oku','bad');render();}
   function add(v){if(done)return;if(packs.length>=10){fail('Masada 10 kutu var. Son kutuyu kaldırabilir veya masayı boşaltabilirsin.');render();return;}packs.push(v);message='';wrong=false;render();}

@@ -27,20 +27,44 @@ const FX = (()=>{
     o.start(t); o.stop(t+d+.05);
   }
   let congratulations=null;
-  function congratulate(){
+  let tebrikAudio=null;
+  function getTebrikAudio(){
+    if(!tebrikAudio){
+      const src=window.DERSBAZ_TEBRIKLER_AUDIO||'assets/tebrikler.mp3';
+      try{tebrikAudio=new Audio(src);tebrikAudio.preload='auto';tebrikAudio.volume=.95;}catch(e){tebrikAudio=null;}
+    }
+    return tebrikAudio;
+  }
+  function speakFallback(){
     if(!soundOn||!window.speechSynthesis||!window.SpeechSynthesisUtterance)return;
     try{
       const synth=window.speechSynthesis;
       if(congratulations&&synth.speaking)synth.cancel();
       const message=new window.SpeechSynthesisUtterance('Tebrikler!');
-      message.lang='tr-TR';message.rate=.95;message.pitch=1.08;message.volume=.9;
+      message.lang='tr-TR';message.rate=.98;message.pitch=1.12;message.volume=.9;
       const voices=synth.getVoices();
-      const voice=voices.find(v=>/^tr(?:-|_)/i.test(v.lang)&&v.localService)||voices.find(v=>/^tr(?:-|_)/i.test(v.lang));
+      const voice=voices.find(v=>/^tr(?:-|_)/i.test(v.lang)&&/yelda|emel|filiz|seda|female|kadın/i.test(v.name))
+        ||voices.find(v=>/^tr(?:-|_)/i.test(v.lang)&&v.localService)
+        ||voices.find(v=>/^tr(?:-|_)/i.test(v.lang));
       if(voice)message.voice=voice;
       congratulations=message;
       message.onend=message.onerror=()=>{if(congratulations===message)congratulations=null;};
       synth.speak(message);
-    }catch(e){/* Ses kullanılamazsa yazılı tebrik gösterilir. */}
+    }catch(e){}
+  }
+  function congratulate(){
+    if(!soundOn)return;
+    const audio=getTebrikAudio();
+    if(audio){
+      try{
+        audio.pause();
+        audio.currentTime=0;
+        const p=audio.play();
+        if(p&&typeof p.catch==='function')p.catch(()=>speakFallback());
+        return;
+      }catch(e){}
+    }
+    speakFallback();
   }
   const sfx={
     click(){tone(660,.06,'triangle',.07);},
@@ -58,7 +82,7 @@ const FX = (()=>{
     down(){tone(500,.07,'triangle',.07,0,-200);},
     combo(){[880,1109,1319].forEach((f,i)=>tone(f,.12,'square',.05,i*.05));},
   };
-  function setSound(on){soundOn=on;if(!on&&congratulations&&window.speechSynthesis){window.speechSynthesis.cancel();congratulations=null;}const s=Store.settings();s.sound=on;Store.saveSettings(s);}
+  function setSound(on){soundOn=on;if(!on){if(tebrikAudio){try{tebrikAudio.pause();tebrikAudio.currentTime=0;}catch(e){}}if(congratulations&&window.speechSynthesis){window.speechSynthesis.cancel();congratulations=null;}}const s=Store.settings();s.sound=on;Store.saveSettings(s);}
 
   /* ---- Parçacık / konfeti ---- */
   const cv=document.getElementById('fx-canvas');

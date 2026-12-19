@@ -171,8 +171,8 @@ const GroupFinding=(()=>{
   root.querySelector('#gf-info-toggle').onclick=()=>{showInfo=!showInfo;render();};
   root.querySelectorAll('[data-gf-choice]').forEach(b=>b.onclick=()=>{
    const picked=Number(b.dataset.gfChoice);
-   if(picked!==right)missedThis=true;
-   else if(!missedThis)firstTryCorrect++;
+   if(picked!==right){missedThis=true;if(typeof FX!=='undefined')FX.sfx.wrong();}
+   else{if(!missedThis)firstTryCorrect++;if(typeof FX!=='undefined')FX.sfx.correct();}
    choice=picked;
    render();
   });

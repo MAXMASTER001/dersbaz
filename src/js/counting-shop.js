@@ -20,6 +20,7 @@ const CountingShop=(()=>{
   function celebrateCorrect(){
     if(!window.matchMedia||!window.matchMedia('(prefers-reduced-motion: reduce)').matches) FX.confetti(140);
     FX.banner('🎉 TEBRİKLER!','good');
+    FX.sfx.correct();
   }
   function notifyWrong(){FX.banner('✗ Yanlış cevap · Yeniden dene','bad');}
   function deliver(){const t=tasks[index],n=total();if(solved)return;
