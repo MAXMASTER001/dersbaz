@@ -37,6 +37,7 @@ const Balance = (()=>{
       </div>
       <div class="panel bal-stage" id="stage">
         <div class="bal-context"><b>${esc(L.icon||'🧪')} ${esc(L.title||'Seviye '+(idx+1))}</b>${esc(L.context||'')}</div>
+        <div class="bal-scale-wrap">${scaleSVG()}</div>
         <div class="eq-row">${side(eq.left,0)}<span class="eq-arrow">→</span>${side(eq.right,n)}</div>
       </div>
       <div class="bal-bottom">
@@ -44,7 +45,6 @@ const Balance = (()=>{
           <div class="ac-head"><span>Atom</span><span>GİRENLER</span><span></span><span>ÜRÜNLER</span></div>
           <div id="ac"></div>
         </div>
-        <div class="panel"><h3>⚖️ Kütle Terazisi <span class="muted" style="font-size:13px;font-family:var(--font-b)">(Lavoisier)</span></h3>${scaleSVG()}</div>
       </div>
       <div class="bal-actions">
         <button class="btn btn-gold" id="hint">💡 İpucu</button>
