@@ -1,1 +1,31 @@
-.gl-boyles .gl-readouts{grid-template-columns:repeat(2,minmax(0,1fr))}.gl-boyles #gl-P,.gl-boyles #gl-V{font-size:clamp(32px,5vw,48px);color:#002395}.gl-boyles #gl-slider-label{font-size:26px}.gl-boyles-examples p{font-size:20px;font-weight:700;line-height:1.9}.gl-boyles .gas-number-scale{margin-left:16px;margin-right:16px}.gl-boyles .gas-number-tick{font-size:14px;min-width:36px}
+.gas-laws .tag{font-size:11px;padding:3px 9px}
+.gas-laws h1.screen-title{font-size:clamp(20px,2.4vw,26px)!important;margin:4px 0}
+.gas-laws .sub{font-size:13.5px;margin:0 0 10px;line-height:1.45}
+.gas-laws .mv-tabs{gap:6px;margin-bottom:10px}
+.gas-laws .mv-tabs .btn,.gas-laws .btn{font-size:13px;padding:7px 12px;min-height:36px}
+.gas-laws .panel{padding:12px 14px}
+.gas-laws .gl-fixed{font-size:15px;padding:9px 14px;margin-bottom:10px;align-items:center}
+.gas-laws .gl-fixed span{font-size:16.5px}
+.gas-laws .gl-control{margin-bottom:12px;padding:10px 14px;border-left:5px solid #002395}
+.gas-laws .gl-control-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:2px}
+.gas-laws #gl-slider-label,.gl-boyles #gl-slider-label{font-size:15.5px;color:#002395}
+.gas-laws .gl-celsius{font-size:12.5px;color:var(--ink-2);margin:0}
+.gas-laws .gl-range{min-height:32px;margin:2px 0}
+.gas-laws .gas-number-scale,.gl-boyles .gas-number-scale{height:34px;margin:0 18px 6px}
+.gas-laws .gas-number-tick,.gl-boyles .gas-number-tick{font-size:11.5px;min-width:34px;min-height:30px;padding:6px 2px 0}
+.gas-laws .gl-control-btns{margin-top:4px;gap:6px}
+.gas-laws .gl-layout{gap:14px}
+.gas-laws .gl-readouts{gap:7px;margin-top:10px}
+.gas-laws .gl-readouts .panel{padding:8px 6px;gap:3px}
+.gas-laws .gl-readouts small{font-size:11px}
+.gas-laws .gl-readouts b{font-size:clamp(14px,1.5vw,18px)}
+.gl-boyles .gl-readouts{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gl-boyles #gl-P,.gl-boyles #gl-V{font-size:clamp(19px,2.3vw,26px);color:#002395}
+.gas-laws h3{font-size:15px;margin:0 0 6px}
+.gas-laws p,.gas-laws li,.gas-laws summary,.gas-laws label{font-size:13.5px;line-height:1.5}
+.gas-laws .help,.gas-laws .gl-model-note{font-size:12px;line-height:1.45;margin-top:8px}
+.gas-laws .gl-formula{font-size:15px;margin:6px 0}
+.gas-laws .gl-table{font-size:12.5px;margin:10px 0}
+.gas-laws .gl-table td,.gas-laws .gl-table th{padding:6px}
+.gas-laws .gas-heat-legend span{padding:5px 8px;min-width:38px;font-size:11.5px}
+.gl-boyles-examples p{font-size:13.5px;font-weight:700;line-height:1.55;margin:4px 0}
