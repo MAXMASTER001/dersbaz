@@ -37,12 +37,157 @@ const GroupFinding=(()=>{
  {s:'Si',z:14,p:3,g:'4A',given:'config',c:'1s² 2s² 2p⁶ 3s² 3p²',opts:['2A','4B','6A'],pos:3,why:'Son katman 3. enerji düzeyidir. 3s² + 3p² → 2 + 2 = 4 değerlik elektronu bulunduğundan grup 4A’dır (Si, Z = 14).'},
  {s:'Zn',z:30,p:4,g:'2B',given:'proton',opts:['2A','1B','8B'],pos:1,why:'30 protonlu nötr atomun dizilimi 1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ şeklindedir. d blokunda 4s² + 3d¹⁰ → 2 + 10 = 12 olduğundan grup 2B’dir (Zn).'}
  ];
- let root=null,mode='lesson',kind='orbital',q=0,choice=-1,firstTryCorrect=0,missedThis=false;
- const value=(a,k)=>k==='orbital'?`${a.p}. periyot · ${a.g}`:a.g;
- function options(a){if(kind==='ab'){const result=a.opts.slice();result.splice(a.pos,0,a.g);return result;}const good=value(a,kind);const groups=['1A','2A','3A','4A','5A','6A','7A','8A','1B','2B','3B','8B'];const alternatives=groups.filter(g=>g!==a.g).map(g=>kind==='orbital'?`${a.p}. periyot · ${g}`:g);if(kind==='orbital')alternatives.unshift(`${a.p===3?4:3}. periyot · ${a.g}`);const result=alternatives.slice(0,3);result.splice(q%4,0,good);return result;}
- function nav(){return '<nav class="topic-back"><a class="btn btn-ghost" href="#/menu">← Kimya menüsüne dön</a><button class="btn btn-ghost" id="gf-menu">← Grup Bulma menüsüne dön</button></nav>';}
- function home(){mode='lesson';q=0;choice=-1;root.innerHTML=`<section class="screen lesson-handout periodic-foy gf-lesson"><a class="btn btn-ghost" href="#/menu">← Kimya menüsüne dön</a><h1 class="screen-title">Grup Bulma</h1><p>9. sınıf · Elektron dizilimi, periyot ve grup ilişkisi</p><div class="pf-notes"><h2>Önce nötr atomun temel hâl elektron dizilimini yaz</h2><p><b>Valans elektronları:</b> Atomun en dış temel enerji kabuğundaki elektronlarıdır.</p><p><b>Valans orbitalleri:</b> Valans elektronlarının yer aldığı orbitallerdir.</p><p><b>Periyot:</b> Dizilimdeki en büyük ana enerji düzeyi (n), periyot numarasıdır. Dizilimin en son yazılan orbitalindeki sayı her zaman en büyük n değildir.</p></div><h2>s ve p blokları · A grupları</h2><p>Son katmandaki s ve p elektronlarını topla. Toplam, A grup numarasını verir.</p><p class="gf-config">ns¹ → 1A · ns² → 2A<br>ns² np¹ → 3A … ns² np⁶ → 8A</p><p><b>He istisnası:</b> 1s² dizilimine sahiptir; 1. periyot, 8A grubundadır.</p><article class="panel"><h3>Birlikte inceleyelim · Cl (Z = 17)</h3><p class="gf-config">1s² 2s² 2p⁶ 3s² 3p⁵</p><details><summary>Grup ve periyodu göster</summary><p>En büyük n = 3 → 3. periyot. Son katmandaki 3s² ve 3p⁵ elektronları: 2 + 5 = 7 → 7A.</p></details></article><article class="panel"><h3>Birlikte inceleyelim · Mg (Z = 12)</h3><p class="gf-config">1s² 2s² 2p⁶ 3s²</p><details><summary>Grup ve periyodu göster</summary><p>En büyük n = 3 → 3. periyot. 3s² → 2A.</p></details></article><details class="panel"><summary><b>d bloku · B grupları ve örnek</b></summary><p>ns ve (n−1)d elektron sayılarını topla. Toplam 3–7 ise 3B–7B; 8, 9 veya 10 ise 8B; 11 ise 1B; 12 ise 2B.</p><p><b>Fe (Z = 26):</b> 1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d⁶. En büyük n = 4 → 4. periyot. 2 + 6 = 8 → 8B.</p><p><b>Temel hâl istisnaları:</b> Cr (Z = 24): 1s² 2s² 2p⁶ 3s² 3p⁶ 4s¹ 3d⁵ → 6B. Cu (Z = 29): 1s² 2s² 2p⁶ 3s² 3p⁶ 4s¹ 3d¹⁰ → 1B. İkisi de 4. periyottadır.</p></details><div class="pf-notes"><h2>Yalnız periyot verilirse grup bulunur mu?</h2><p><b>Hayır.</b> Aynı periyotta farklı gruplardan elementler vardır. Grup bulmak için valans elektron sayısı veya valans orbital dizilimi gibi ek bilgi gerekir.</p><p>Örneğin 3. periyotta 1 değerlik elektronlu A grubu elementi Na → 1A; 7 değerlik elektronlu A grubu elementi Cl → 7A.</p></div><h2>Sıra sende</h2><div class="mode-pick sy-menu-compact"><button class="mode-card" data-gf-kind="orbital"><h3>Elektron dizilimine göre</h3><p>10 soru · Grup ve periyodu bul.</p></button><button class="mode-card" data-gf-kind="period"><h3>Periyot ve ek bilgiye göre</h3><p>10 soru · Verilen valans bilgisinden grubu bul.</p></button><button class="mode-card" data-gf-kind="ab"><h3>A ve B grupları (karma)</h3><p>10 soru · Elektron dizilimi ve proton sayısından grubu bul.</p></button></div></section>`;root.querySelectorAll('[data-gf-kind]').forEach(b=>b.onclick=()=>{kind=b.dataset.gfKind;mode='quiz';q=0;choice=-1;firstTryCorrect=0;missedThis=false;window.scrollTo(0,0);render();});}
- function render(){const list=kind==='orbital'?orbitalQuestions:kind==='ab'?abQuestions:periodQuestions,a=list[q],answers=options(a),right=answers.indexOf(value(a,kind)),correct=choice===right,title=kind==='orbital'?'Elektron dizilimi':kind==='ab'?'A ve B grupları':'Periyot ve ek bilgi',sub=kind==='ab'?`Soru ${q+1} / ${list.length} · Nötr, temel hâl atomları · ${a.given==='config'?'Elektron dizilimi verildi':'Proton sayısı verildi'}`:`Soru ${q+1} / ${list.length} · Nötr, temel hâl atomları`,prompt=kind==='orbital'?'Bu atomun grubu ve periyodu nedir?':kind==='ab'?(a.given==='config'?'Verilen elektron dizilimine göre bu atomun grubu nedir?':'Verilen proton sayısına göre bu nötr atomun grubu nedir?'):'Bu elementin grubu nedir?',stem=kind==='orbital'?`<p class="gf-config">${a.c}</p>`:kind==='ab'?(a.given==='config'?`<p class="gf-config">${a.c}</p>`:`<p class="gf-config">Proton sayısı (Z) = ${a.z}</p>`):`<p class="pp-lead">${a.clue}</p>`,retry=kind==='ab'&&a.given==='proton'?'Yanlış cevap. Önce elektron dizilimini yazıp valans elektronlarını kontrol ederek tekrar dene.':'Yanlış cevap. Periyot ve valans elektronlarını kontrol ederek tekrar dene.';root.innerHTML=`<section class="screen lesson-handout periodic-foy gf-lesson">${nav()}<h1 class="screen-title">Grup Bulma · ${title}</h1><p>${sub}</p><article class="panel"><h2>${prompt}</h2>${stem}<div class="pp-choice-grid">${answers.map((answer,i)=>correct&&i!==right?'':`<button class="pp-choice ${correct?'pp-correct':''}" data-gf-choice="${i}" ${correct?'disabled':''}><b>${'ABCD'[i]}</b><span>${answer}</span></button>`).join('')}</div><div aria-live="polite">${correct?`<div class="pp-celebration"><h2>🎉 Tebrikler!</h2><p>${a.why}</p></div><button class="btn btn-primary" id="gf-next">${q===list.length-1?'Tamamla':'Sonraki soru →'}</button>`:choice>=0?`<p class="pp-retry">${retry}</p>`:''}</div></article></section>`;root.querySelector('#gf-menu').onclick=home;root.querySelectorAll('[data-gf-choice]').forEach(b=>b.onclick=()=>{const picked=Number(b.dataset.gfChoice);if(picked!==right)missedThis=true;else if(!missedThis)firstTryCorrect++;choice=picked;render();});if(correct)root.querySelector('#gf-next').onclick=()=>{if(q===list.length-1){if(typeof Game!=='undefined'&&Game.finishActivity){Game.finishActivity({activityId:'groupfinding',mode:kind,correct:firstTryCorrect,total:list.length,xp:40+firstTryCorrect*4,badge:firstTryCorrect===list.length?'groupMaster':null});}home();}else{q++;choice=-1;missedThis=false;render();}};}
- return {mount(app){root=app;home();},unmount(){root=null;}};
-})();
 
+ let root=null,mode='lesson',kind='orbital',q=0,choice=-1,firstTryCorrect=0,missedThis=false,showInfo=false;
+ const value=(a,k)=>k==='orbital'?`${a.p}. periyot · ${a.g}`:a.g;
+
+ function options(a){
+  if(kind==='ab'){const result=a.opts.slice();result.splice(a.pos,0,a.g);return result;}
+  const good=value(a,kind);
+  const groups=['1A','2A','3A','4A','5A','6A','7A','8A','1B','2B','3B','8B'];
+  const alternatives=groups.filter(g=>g!==a.g).map(g=>kind==='orbital'?`${a.p}. periyot · ${g}`:g);
+  if(kind==='orbital')alternatives.unshift(`${a.p===3?4:3}. periyot · ${a.g}`);
+  const result=alternatives.slice(0,3);
+  result.splice(q%4,0,good);
+  return result;
+ }
+
+ function infoMarkup(){
+  if(!showInfo) return '';
+  return `<div class="gf-info-drawer" id="gf-info-panel">
+   <div class="gf-info-grid">
+    <div class="gf-info-card">
+     <h3>📌 Temel Kural & Periyot</h3>
+     <p>Önce nötr atomun temel hâl elektron dizilimini yaz (proton sayısı = elektron sayısı).</p>
+     <p><b>Periyot:</b> Dizilimdeki en büyük ana enerji düzeyi (<b>n</b>) periyot numarasıdır. En son yazılan orbitaldeki sayı her zaman en büyük n değildir (örn. 4s² 3d⁶ → 4. periyot).</p>
+     <p><b>Not:</b> Yalnız periyot verilirse grup bulunamaz; valans elektronu veya orbital bilgisi gerekir.</p>
+    </div>
+    <div class="gf-info-card">
+     <h3>🔵 A Grupları (s ve p blokları)</h3>
+     <p>Dizilim <b>s</b> veya <b>p</b> orbitali ile bitiyorsa <b>A grubundadır</b>. Son katmandaki s + p elektronlarını topla:</p>
+     <div class="gf-rule-code">ns¹ → 1A · ns² → 2A · ns² np¹–⁶ → 3A–8A</div>
+     <ul>
+      <li><b>He istisnası (Z = 2):</b> 1s² → 1. periyot, <b>8A</b> grubu.</li>
+      <li><b>Cl (Z = 17):</b> ... 3s² 3p⁵ → 2 + 5 = <b>7A</b> (3. periyot).</li>
+      <li><b>Br (Z = 35):</b> ... 4s² 3d¹⁰ 4p⁵ → 4s² + 4p⁵ = <b>7A</b> (3d¹⁰ sayılmaz).</li>
+     </ul>
+    </div>
+    <div class="gf-info-card gf-b-card">
+     <h3>🟣 B Grupları (d bloku · Geçiş metalleri)</h3>
+     <p>Dizilim <b>d</b> orbitali ile bitiyorsa <b>B grubundadır</b>. <b>ns + (n−1)d</b> elektronlarını topla:</p>
+     <div class="gf-rule-code">3–7 → 3B–7B · 8, 9, 10 → 8B · 11 → 1B · 12 → 2B</div>
+     <ul>
+      <li><b>Sc (Z = 21):</b> ... 4s² 3d¹ → 2 + 1 = 3 → <b>3B</b></li>
+      <li><b>Fe (Z = 26):</b> ... 4s² 3d⁶ → 2 + 6 = 8 → <b>8B</b> (Ni: 2 + 8 = 10 → <b>8B</b>)</li>
+      <li><b>Zn (Z = 30):</b> ... 4s² 3d¹⁰ → 2 + 10 = 12 → <b>2B</b></li>
+      <li><b>İstisnalar:</b> Cr (Z = 24): ... 4s¹ 3d⁵ → <b>6B</b> · Cu (Z = 29): ... 4s¹ 3d¹⁰ → <b>1B</b>.</li>
+     </ul>
+    </div>
+   </div>
+  </div>`;
+ }
+
+ function infoBtn(){
+  return `<button type="button" class="btn btn-sm ${showInfo?'btn-primary':'btn-ghost'}" id="gf-info-toggle" aria-expanded="${showInfo}">${showInfo?'📘 Bilgiyi gizle':'📘 Konu Bilgisi (A & B Grupları)'}</button>`;
+ }
+
+ function nav(){
+  return `<nav class="topic-back"><a class="btn btn-sm btn-ghost" href="#/menu">← Kimya menüsü</a><button type="button" class="btn btn-sm btn-ghost" id="gf-menu">← Grup Bulma</button>${infoBtn()}</nav>`;
+ }
+
+ function stemMarkup(a){
+  if(kind==='orbital'){
+   return `<div class="gf-stem-box">
+    <span class="gf-stem-tag">Elektron Dizilimi</span>
+    <p class="gf-config">${a.c}</p>
+   </div>`;
+  }
+  if(kind==='ab'){
+   if(a.given==='config'){
+    return `<div class="gf-stem-box">
+     <span class="gf-stem-tag">Elektron Dizilimi Verildi</span>
+     <p class="gf-config">${a.c}</p>
+    </div>`;
+   }
+   return `<div class="gf-stem-box">
+    <span class="gf-stem-tag">Proton Sayısı Verildi</span>
+    <div class="gf-proton-visual">
+     <div class="gf-proton-badge" aria-hidden="true"><b>${a.z}</b><small>p⁺</small></div>
+     <div class="gf-config">Proton sayısı (Z) = ${a.z}</div>
+    </div>
+   </div>`;
+  }
+  return `<div class="gf-stem-box">
+   <span class="gf-stem-tag">Periyot ve Valans Bilgisi</span>
+   <p class="gf-clue-text">${a.clue}</p>
+  </div>`;
+ }
+
+ function home(){
+  mode='lesson';q=0;choice=-1;
+  root.innerHTML=`<section class="screen lesson-handout periodic-foy gf-lesson">
+   <div class="gf-toolbar">
+    <a class="btn btn-sm btn-ghost" href="#/menu">← Kimya menüsüne dön</a>
+    ${infoBtn()}
+   </div>
+   <h1 class="screen-title">🧩 Grup Bulma</h1>
+   <p class="sub">9. sınıf · A ve B grupları · Elektron dizilimi, proton sayısı ve periyot ilişkisi</p>
+   ${infoMarkup()}
+   <h2 style="margin-top:8px">Sıra sende · Test seç</h2>
+   <div class="mode-pick sy-menu-compact">
+    <button class="mode-card" data-gf-kind="ab"><h3>A ve B grupları (karma)</h3><p>10 soru · Elektron dizilimi ve proton sayısından grubu bul.</p></button>
+    <button class="mode-card" data-gf-kind="orbital"><h3>Elektron dizilimine göre</h3><p>10 soru · Grup ve periyodu birlikte bul.</p></button>
+    <button class="mode-card" data-gf-kind="period"><h3>Periyot ve ek bilgiye göre</h3><p>10 soru · Verilen valans bilgisinden grubu bul.</p></button>
+   </div>
+  </section>`;
+  root.querySelector('#gf-info-toggle').onclick=()=>{showInfo=!showInfo;home();};
+  root.querySelectorAll('[data-gf-kind]').forEach(b=>b.onclick=()=>{
+   kind=b.dataset.gfKind;mode='quiz';q=0;choice=-1;firstTryCorrect=0;missedThis=false;showInfo=false;window.scrollTo(0,0);render();
+  });
+ }
+
+ function render(){
+  const list=kind==='orbital'?orbitalQuestions:kind==='ab'?abQuestions:periodQuestions;
+  const a=list[q],answers=options(a),right=answers.indexOf(value(a,kind)),correct=choice===right;
+  const title=kind==='orbital'?'Elektron dizilimi':kind==='ab'?'A ve B grupları':'Periyot ve ek bilgi';
+  const sub=kind==='ab'?`Soru ${q+1} / ${list.length} · Nötr, temel hâl atomu · ${a.given==='config'?'Elektron dizilimi':'Proton sayısı'}`:`Soru ${q+1} / ${list.length} · Nötr, temel hâl atomu`;
+  const prompt=kind==='orbital'?'Bu atomun grubu ve periyodu nedir?':kind==='ab'?(a.given==='config'?'Verilen elektron dizilimine göre bu atomun grubu nedir?':'Verilen proton sayısına göre bu nötr atomun grubu nedir?'):'Bu elementin grubu nedir?';
+  const retry=kind==='ab'&&a.given==='proton'?'Yanlış cevap. Önce elektron dizilimini yazıp valans elektronlarını kontrol ederek tekrar dene.':'Yanlış cevap. Periyot ve valans elektronlarını kontrol ederek tekrar dene.';
+
+  root.innerHTML=`<section class="screen lesson-handout periodic-foy gf-lesson">
+   ${nav()}
+   <h1 class="screen-title">Grup Bulma · ${title}</h1>
+   <p class="muted" style="margin-top:0">${sub}</p>
+   ${infoMarkup()}
+   <article class="panel gf-quiz-panel">
+    <h2 class="gf-quiz-prompt">${prompt}</h2>
+    ${stemMarkup(a)}
+    <div class="pp-choice-grid">${answers.map((answer,i)=>correct&&i!==right?'':`<button class="pp-choice ${correct?'pp-correct':''}" data-gf-choice="${i}" ${correct?'disabled':''}><b>${'ABCD'[i]}</b><span>${answer}</span></button>`).join('')}</div>
+    <div aria-live="polite">${correct?`<div class="pp-celebration"><h2>🎉 Tebrikler!</h2><p>${a.why}</p></div><button class="btn btn-primary" id="gf-next">${q===list.length-1?'Tamamla':'Sonraki soru →'}</button>`:choice>=0?`<p class="pp-retry">${retry}</p>`:''}</div>
+   </article>
+  </section>`;
+
+  root.querySelector('#gf-menu').onclick=()=>{showInfo=false;home();};
+  root.querySelector('#gf-info-toggle').onclick=()=>{showInfo=!showInfo;render();};
+  root.querySelectorAll('[data-gf-choice]').forEach(b=>b.onclick=()=>{
+   const picked=Number(b.dataset.gfChoice);
+   if(picked!==right)missedThis=true;
+   else if(!missedThis)firstTryCorrect++;
+   choice=picked;
+   render();
+  });
+  if(correct)root.querySelector('#gf-next').onclick=()=>{
+   if(q===list.length-1){
+    if(typeof Game!=='undefined'&&Game.finishActivity){
+     Game.finishActivity({activityId:'groupfinding',mode:kind,correct:firstTryCorrect,total:list.length,xp:40+firstTryCorrect*4,badge:firstTryCorrect===list.length?'groupMaster':null});
+    }
+    showInfo=false;
+    home();
+   }else{
+    q++;choice=-1;missedThis=false;render();
+   }
+  };
+ }
+
+ return {mount(app){root=app;showInfo=false;home();},unmount(){root=null;}};
+})();
