@@ -94,7 +94,7 @@ const KSimetri = (()=>{
     const prof=Store.profile();
     app.innerHTML=`<section class="screen simetri">
       <h1 class="screen-title">💎 Küresel Simetri</h1>
-      <p class="sub">Elektron dizilimi <span class="sy-chip">s¹</span> <span class="sy-chip">s²</span> <span class="sy-chip">p³</span> <span class="sy-chip">p⁶</span> <span class="sy-chip">d⁵</span> <span class="sy-chip">d¹⁰</span> ile biten atomlar <b>küresel simetriktir</b>: orbitallerinin hepsi ya tam dolu ya yarı doludur.</p>
+      <p class="sub">Elektron dizilimi <span class="sy-chip sy-half">s¹</span> <span class="sy-chip">s²</span> <span class="sy-chip sy-half">p³</span> <span class="sy-chip">p⁶</span> <span class="sy-chip sy-half">d⁵</span> <span class="sy-chip">d¹⁰</span> ile biten atomlar <b>küresel simetriktir</b>: orbitallerinin hepsi ya tam dolu ya yarı doludur.</p>
       <div class="mode-pick sy-menu-compact">
         <button type="button" class="mode-card" id="sy-theory"><div class="mi">📖</div><h4>Küresel simetri nedir?</h4><p>İki örnek, krom ve bakır istisnaları.</p></button>
         <button class="mode-card sy-lv" data-l="kesfet"><div class="mi">🔍</div><h4>Keşfet</h4><p>Bir element ya da iyon seç; orbitallerini ve elektron küresini gör.</p></button>
@@ -235,7 +235,7 @@ const KSimetri = (()=>{
         <div class="score-box"><span>PUAN</span><b id="syscore">0</b></div>
       </div>
       <div class="challenge-bar"><div class="ct"><span id="sy-instruction">${single(lv)?'Dört karttan <b>küresel simetrik olan tek kartı</b> seç, sonra <b>Kontrol Et</b>.':'Küresel simetrik olan <b>bütün</b> kartları seç, sonra <b>Kontrol Et</b>.'}</span>
-        <div class="muted" style="font-size:13px;margin-top:4px">Hatırla: <span class="sy-chip">s¹</span> <span class="sy-chip">s²</span> <span class="sy-chip">p³</span> <span class="sy-chip">p⁶</span> <span class="sy-chip">d⁵</span> <span class="sy-chip">d¹⁰</span></div></div></div>
+        <div class="muted" style="font-size:13px;margin-top:6px">Hatırla: <span class="sy-chip sy-half">s¹</span> <span class="sy-chip">s²</span> <span class="sy-chip sy-half">p³</span> <span class="sy-chip">p⁶</span> <span class="sy-chip sy-half">d⁵</span> <span class="sy-chip">d¹⁰</span></div></div></div>
       <div class="sy-grid ${single(lv)?'sy-grid-four':''}" id="sygrid"></div>
       <div id="symsg"></div>
     </section>`;

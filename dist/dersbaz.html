@@ -597,7 +597,8 @@ html[data-spin] .spin{animation-play-state:running}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1px solid rgba(0,0,0,.2)}
 
 /* ---------- Küresel simetri ---------- */
-.sy-chip{display:inline-block;padding:1px 9px;border-radius:999px;background:var(--good-soft);color:var(--good-ink);font-weight:900;font-size:.95em;line-height:1.5}
+.sy-chip{display:inline-block;padding:2px 10px;border-radius:999px;background:#1d4ed8;color:#fff;font-weight:900;font-size:.95em;line-height:1.5;box-shadow:0 2px 5px rgba(29,78,216,.22)}
+.sy-chip.sy-half{background:#dc2626;box-shadow:0 2px 5px rgba(220,38,38,.22)}
 .sy-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;margin-top:14px;align-items:start}
 .sy-tools{display:flex;gap:8px;flex-wrap:wrap}
 .pt.sym{box-shadow:0 0 0 3px var(--good),0 0 12px var(--good);position:relative;z-index:1}
@@ -5069,7 +5070,7 @@ const KSimetri = (()=>{
     const prof=Store.profile();
     app.innerHTML=`<section class="screen simetri">
       <h1 class="screen-title">💎 Küresel Simetri</h1>
-      <p class="sub">Elektron dizilimi <span class="sy-chip">s¹</span> <span class="sy-chip">s²</span> <span class="sy-chip">p³</span> <span class="sy-chip">p⁶</span> <span class="sy-chip">d⁵</span> <span class="sy-chip">d¹⁰</span> ile biten atomlar <b>küresel simetriktir</b>: orbitallerinin hepsi ya tam dolu ya yarı doludur.</p>
+      <p class="sub">Elektron dizilimi <span class="sy-chip sy-half">s¹</span> <span class="sy-chip">s²</span> <span class="sy-chip sy-half">p³</span> <span class="sy-chip">p⁶</span> <span class="sy-chip sy-half">d⁵</span> <span class="sy-chip">d¹⁰</span> ile biten atomlar <b>küresel simetriktir</b>: orbitallerinin hepsi ya tam dolu ya yarı doludur.</p>
       <div class="mode-pick sy-menu-compact">
         <button type="button" class="mode-card" id="sy-theory"><div class="mi">📖</div><h4>Küresel simetri nedir?</h4><p>İki örnek, krom ve bakır istisnaları.</p></button>
         <button class="mode-card sy-lv" data-l="kesfet"><div class="mi">🔍</div><h4>Keşfet</h4><p>Bir element ya da iyon seç; orbitallerini ve elektron küresini gör.</p></button>
@@ -5210,7 +5211,7 @@ const KSimetri = (()=>{
         <div class="score-box"><span>PUAN</span><b id="syscore">0</b></div>
       </div>
       <div class="challenge-bar"><div class="ct"><span id="sy-instruction">${single(lv)?'Dört karttan <b>küresel simetrik olan tek kartı</b> seç, sonra <b>Kontrol Et</b>.':'Küresel simetrik olan <b>bütün</b> kartları seç, sonra <b>Kontrol Et</b>.'}</span>
-        <div class="muted" style="font-size:13px;margin-top:4px">Hatırla: <span class="sy-chip">s¹</span> <span class="sy-chip">s²</span> <span class="sy-chip">p³</span> <span class="sy-chip">p⁶</span> <span class="sy-chip">d⁵</span> <span class="sy-chip">d¹⁰</span></div></div></div>
+        <div class="muted" style="font-size:13px;margin-top:6px">Hatırla: <span class="sy-chip sy-half">s¹</span> <span class="sy-chip">s²</span> <span class="sy-chip sy-half">p³</span> <span class="sy-chip">p⁶</span> <span class="sy-chip sy-half">d⁵</span> <span class="sy-chip">d¹⁰</span></div></div></div>
       <div class="sy-grid ${single(lv)?'sy-grid-four':''}" id="sygrid"></div>
       <div id="symsg"></div>
     </section>`;
