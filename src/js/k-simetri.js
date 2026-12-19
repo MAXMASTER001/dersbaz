@@ -249,17 +249,27 @@ const KSimetri = (()=>{
   function round(){
     $('#sygrid').classList.remove('sy-solved');
     dots();
-    S.cards=S.questions[S.round].map(x=>({...x,on:false,conf:ChemX.conf(x.z,x.q),ink:[]}));
+    const orbList=S.lv==='zor'?['1s','2s','2p','3s','3p','4s','3d','4p']:['1s','2s','2p','3s','3p','4s','3d'];
+    S.cards=S.questions[S.round].map(x=>({...x,on:false,conf:ChemX.conf(x.z,x.q),built:[],activeOrb:'1s'}));
     S.checked=false;
     const L=LEVELS[S.lv],exception=!!S.cards[0].exception;
     $('#sy-instruction').textContent=exception?'Krom (Cr) ve bakırın (Cu) doğru temel hâl dizilimlerini birlikte veren kart hangisidir?':'Dört karttan küresel simetrik olan tek kartı seç, sonra Kontrol Et.';
     $('#sygrid').innerHTML=S.cards.map((c,i)=>{const el=ELEMENTS[c.z-1];
+      const showBuilder=(S.lv==='orta'||S.lv==='zor')&&!c.exception;
       return `<article class="sy-card" data-i="${i}" style="--d:${i*60}ms"><span class="z">${c.z}</span><span class="tick">✔</span>
         <div class="sy">${c.exception?'Cr · Cu':ChemX.ionHTML(el.sym,c.q)}</div><div class="nm">${c.exception?'Krom ve bakır':el.name}${c.q?' iyonu':''}</div>
         <div class="cf">${c.exception?`Cr: [Ar] ${c.cr}<br>Cu: [Ar] ${c.cu}`:L.showConf?ChemX.confHTML(c.conf):''}</div>
-        ${S.lv==='orta'||S.lv==='zor'?`<div class="sy-writing"><span class="sy-write-label">Dizilimi elle yaz</span><canvas class="sy-ink" width="1200" height="360" data-ink="${i}" aria-label="${el.name} elektron dizilimini kalemle yazma alanı"></canvas><div class="sy-ink-tools"><button type="button" class="btn btn-sm btn-ghost" data-ink-undo="${i}">Geri al</button><button type="button" class="btn btn-sm btn-ghost" data-ink-clear="${i}">Temizle</button></div></div>`:''}
+        ${showBuilder?`<div class="sy-writing" data-builder="${i}">
+          <div class="sy-write-head"><span>Dizilimi oluştur</span><span class="sy-sum-badge" data-sum="${i}">0 e⁻</span></div>
+          <div class="sy-builder-cols">
+            <div><span class="sy-col-lbl">Orbital</span><div class="sy-orb-grid">${orbList.map(o=>`<button type="button" class="sy-orb-btn ${o==='1s'?'active':''}" data-orb="${o}" data-card="${i}">${o}</button>`).join('')}</div></div>
+            <div><span class="sy-col-lbl">Elektron (1–10)</span><div class="sy-num-grid">${Array.from({length:10},(_,k)=>`<button type="button" class="sy-num-btn" data-num="${k+1}" data-card="${i}">${k+1}</button>`).join('')}</div></div>
+          </div>
+          <div class="sy-built-seq" data-seq="${i}" aria-label="${el.name} oluşturulan elektron dizilimi"><span class="sy-built-empty">Orbital + sayı seçerek sırala…</span></div>
+          <div class="sy-ink-tools"><button type="button" class="btn btn-sm btn-ghost" data-seq-undo="${i}">Geri al</button><button type="button" class="btn btn-sm btn-ghost" data-seq-clear="${i}">Temizle</button></div>
+        </div>`:''}
         <div class="vd"></div><button type="button" class="btn btn-sm btn-ghost sy-select" aria-pressed="false">Bu kartı seç</button></article>`;}).join('');
-    bindHandwriting();
+    bindOrbitalBuilder(orbList);
     $$('.sy-card',S.app).forEach(b=>b.onclick=e=>{
       if(e&&e.target.closest('.sy-writing'))return;
       if(S.checked) return;
@@ -272,32 +282,62 @@ const KSimetri = (()=>{
     $('#symsg').innerHTML=`<div style="text-align:center;margin-top:16px"><button class="btn btn-big btn-good" id="sycheck">Kontrol Et ✔</button></div>`;
     $('#sycheck').onclick=check;
   }
-  function bindHandwriting(){
-    $$('.sy-ink',S.app).forEach(canvas=>{
-      const card=S.cards[+canvas.dataset.ink],ctx=canvas.getContext('2d');
-      let active=null,pointer=null;
-      const paint=()=>{
-        ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,600,180);
-        ctx.strokeStyle='#153b75';ctx.fillStyle='#153b75';ctx.lineWidth=3;ctx.lineCap='round';ctx.lineJoin='round';
-        for(const points of card.ink){
-          if(!points.length)continue;
-          ctx.beginPath();
-          if(points.length===1){ctx.arc(points[0].x,points[0].y,1.5,0,Math.PI*2);ctx.fill();}
-          else {ctx.moveTo(points[0].x,points[0].y);for(const p of points.slice(1))ctx.lineTo(p.x,p.y);ctx.stroke();}
-        }
+  function bindOrbitalBuilder(orbList){
+    const paintCard=idx=>{
+      const card=S.cards[idx];
+      const box=$(`[data-builder="${idx}"]`,S.app);
+      if(!box)return;
+      $$(`[data-orb][data-card="${idx}"]`,box).forEach(btn=>btn.classList.toggle('active',btn.dataset.orb===card.activeOrb));
+      const seq=$(`[data-seq="${idx}"]`,box);
+      const sum=card.built.reduce((t,item)=>t+item.e,0);
+      const sumEl=$(`[data-sum="${idx}"]`,box);
+      if(sumEl)sumEl.textContent=`${sum} e⁻`;
+      if(!card.built.length){
+        seq.innerHTML='<span class="sy-built-empty">Orbital + sayı seçerek sırala…</span>';
+      }else{
+        seq.innerHTML=card.built.map((item,k)=>`<button type="button" class="sy-built-chip" data-rm="${k}" title="Kaldırmak için tıkla">${item.o}<sup>${item.e}</sup></button>`).join('');
+        $$('[data-rm]',seq).forEach(ch=>ch.onclick=ev=>{
+          ev.stopPropagation();
+          card.built.splice(+ch.dataset.rm,1);
+          FX.sfx.click();
+          paintCard(idx);
+        });
+      }
+    };
+    $$('[data-builder]',S.app).forEach(box=>{
+      const idx=+box.dataset.builder;
+      const card=S.cards[idx];
+      $$('[data-orb]',box).forEach(btn=>btn.onclick=ev=>{
+        ev.stopPropagation();
+        card.activeOrb=btn.dataset.orb;
+        FX.sfx.click();
+        paintCard(idx);
+      });
+      $$('[data-num]',box).forEach(btn=>btn.onclick=ev=>{
+        ev.stopPropagation();
+        if(!card.activeOrb)card.activeOrb=orbList[0];
+        const eCount=+btn.dataset.num;
+        card.built.push({o:card.activeOrb,e:eCount});
+        const pos=orbList.indexOf(card.activeOrb);
+        if(pos>=0&&pos<orbList.length-1)card.activeOrb=orbList[pos+1];
+        FX.sfx.pop();
+        paintCard(idx);
+      });
+      $(`[data-seq-undo="${idx}"]`,box).onclick=ev=>{
+        ev.stopPropagation();
+        const removed=card.built.pop();
+        if(removed)card.activeOrb=removed.o;
+        FX.sfx.click();
+        paintCard(idx);
       };
-      const point=e=>{const r=canvas.getBoundingClientRect();return {x:clamp((e.clientX-r.left)*600/r.width,0,600),y:clamp((e.clientY-r.top)*180/r.height,0,180)};};
-      const end=()=>{const id=pointer;active=null;pointer=null;try{if(id!==null&&canvas.hasPointerCapture(id))canvas.releasePointerCapture(id);}catch(e){}};
-      canvas.onpointerdown=e=>{
-        if(active||e.isPrimary===false||(e.pointerType==='mouse'&&e.button!==0))return;
-        e.preventDefault();pointer=e.pointerId;active=[point(e)];card.ink.push(active);canvas.setPointerCapture(pointer);paint();
+      $(`[data-seq-clear="${idx}"]`,box).onclick=ev=>{
+        ev.stopPropagation();
+        card.built=[];
+        card.activeOrb=orbList[0];
+        FX.sfx.click();
+        paintCard(idx);
       };
-      canvas.onpointermove=e=>{if(!active||e.pointerId!==pointer)return;e.preventDefault();active.push(point(e));paint();};
-      canvas.onpointerup=e=>{if(e.pointerId===pointer)end();};
-      canvas.onpointercancel=canvas.onpointerup;canvas.onlostpointercapture=end;
-      $(`[data-ink-undo="${canvas.dataset.ink}"]`,S.app).onclick=()=>{end();card.ink.pop();paint();};
-      $(`[data-ink-clear="${canvas.dataset.ink}"]`,S.app).onclick=()=>{end();card.ink=[];paint();};
-      paint();
+      paintCard(idx);
     });
   }
 
@@ -323,7 +363,7 @@ const KSimetri = (()=>{
     if(perfect){
       $('#sygrid').classList.add('sy-solved');
       S.cards.forEach((c,i)=>{$(`.sy-card[data-i="${i}"]`).hidden=!correctCard(c);});
-      FX.celebrate($('#sygrid'));FX.confetti(100);
+      FX.sfx.correct();FX.celebrate($('#sygrid'));FX.confetti(100);
     }
     else if(!one){FX.sfx.wrong();}
     dots();
