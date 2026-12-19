@@ -31,6 +31,7 @@ const SUBJECTS = {
       {title:'10. Sınıf',grade:10,tiles:[
       {href:'#/precipitation',ico:'🧪',t:'Çökelme Deneyi',d:'Çözeltileri karıştır, çökeleği gözle, iyonları incele ve süz.',c1:'#0284c7',c2:'#7c3aed',tag:'1. TEMA · TEPKİME TÜRÜ'},
       {href:'#/redox',ico:'⚡',t:'İndirgenme–Yükseltgenme',d:'Elektron aktarımını izle; yükseltgen ve indirgen maddeleri keşfet.',c1:'#ea580c',c2:'#7c3aed',tag:'1. TEMA · TEPKİME TÜRÜ'},
+      {href:'#/acidbase',ico:'🧪',t:'Asitler ve Bazlar',d:'Kuvvetli–zayıf asit/baz butonları, şekilli nötralleşme tepkimeleri ve 8 dört şıklı soru.',c1:'#dc2626',c2:'#2563eb',tag:'1. TEMA · ASİT–BAZ'},
       {href:'#/ph',ico:'💧',t:'pH Laboratuvarı',d:'Asit-baz damlat, indikatör renklerini keşfet.',c1:'#db2777',c2:'#9333ea',tag:'1. TEMA · ASİT–BAZ'},
       {href:'#/countingshop',ico:'📦',t:'Say, Grupla, Mole Ulaş',d:'Kutuları tezgâha taşı; düzine, çift ve desteden mol fikrine geç.',c1:'#0d9488',c2:'#f59e0b',tag:'1. TEMA · MOL 1'},
       {href:'#/molpackages',ico:'📦',t:'Büyük Sayılar, Mol Kutuları',d:'Mol kutularını masaya taşı; gizli sayaçla hedefi bul, eşit tanecikleri ve kütleleri karşılaştır.',c1:'#7c3aed',c2:'#0d9488',tag:'1. TEMA · MOL 2'},
@@ -52,7 +53,7 @@ const SUBJECTS = {
       {href:'#/admin',ico:'🛠️',t:'Öğretmen Paneli',d:'Kendi sorularını, şıklarını ve denklemlerini ekle.',c1:'#334155',c2:'#475569',tag:'ÖĞRETMEN'},
       ]},
     ],
-    routes:['groupfinding','groupfamilies','atomnumber','gaslessons','gasquiz','idealgas','metallicbond','ionicbond','covalentbond','lewis','polarmolecules','apolarmolecules','atomtoion','periodicproperties','chemicalcalculations','mebkimya10','mebkimya9','molworkshop','molpackages','countingshop','yieldpurity','molvisual','molquiz','balance','atom','orbital','simetri','periodic','grup','precipitation','redox','ph','gaslaws','gas'],
+    routes:['groupfinding','groupfamilies','atomnumber','gaslessons','gasquiz','idealgas','metallicbond','ionicbond','covalentbond','lewis','polarmolecules','apolarmolecules','atomtoion','periodicproperties','chemicalcalculations','mebkimya10','mebkimya9','molworkshop','molpackages','countingshop','yieldpurity','molvisual','molquiz','balance','atom','orbital','simetri','periodic','grup','precipitation','redox','acidbase','ph','gaslaws','gas'],
   },
   matematik:{
     id:'matematik',name:'Matematik',icon:'📐',mascot:'Piko',c1:'#f59e0b',c2:'#ef4444',
@@ -439,7 +440,7 @@ const Menu = {
 /* ---------- Yönlendirici ---------- */
 const Router = (()=>{
   const screens={dersler:SubjectPicker,menu:Menu,quiz:Quiz,admin:Admin,profile:ProfilePage,teacher:TeacherDashboard,
-    groupfinding:GroupFinding,groupfamilies:GroupFamilies,atomnumber:AtomNumberLesson,gaslessons:GasLessons,gasquiz:GasQuiz,idealgas:IdealGasLesson,metallicbond:BondLessons.screens[0],ionicbond:BondLessons.screens[1],covalentbond:BondLessons.screens[2],lewis:BondLessons.screens[3],polarmolecules:BondLessons.screens[4],apolarmolecules:BondLessons.screens[5],atomtoion:AtomToIon,periodicproperties:PeriodicProperties,chemicalcalculations:ChemicalCalculations,mebkimya10:MEBChemistryBook10,mebkimya9:MEBChemistryBook,molworkshop:MolWorkshop,molpackages:MolPackages,countingshop:CountingShop,yieldpurity:YieldPurity,molvisual:MolVisual,molquiz:MolQuiz,balance:Balance,atom:AtomBuilder,orbital:Orbital,simetri:KSimetri,periodic:PeriodicHandout,grup:KGrup,redox:RedoxSim,precipitation:PrecipitationSim,ph:PHLab,gaslaws:GasLaws,gas:GasSim,
+    groupfinding:GroupFinding,groupfamilies:GroupFamilies,atomnumber:AtomNumberLesson,gaslessons:GasLessons,gasquiz:GasQuiz,idealgas:IdealGasLesson,metallicbond:BondLessons.screens[0],ionicbond:BondLessons.screens[1],covalentbond:BondLessons.screens[2],lewis:BondLessons.screens[3],polarmolecules:BondLessons.screens[4],apolarmolecules:BondLessons.screens[5],atomtoion:AtomToIon,periodicproperties:PeriodicProperties,chemicalcalculations:ChemicalCalculations,mebkimya10:MEBChemistryBook10,mebkimya9:MEBChemistryBook,molworkshop:MolWorkshop,molpackages:MolPackages,countingshop:CountingShop,yieldpurity:YieldPurity,molvisual:MolVisual,molquiz:MolQuiz,balance:Balance,atom:AtomBuilder,orbital:Orbital,simetri:KSimetri,periodic:PeriodicHandout,grup:KGrup,redox:RedoxSim,precipitation:PrecipitationSim,acidbase:AcidBaseLesson,ph:PHLab,gaslaws:GasLaws,gas:GasSim,
     mbalon:MBalloon,mpizza:MPizza,msaat:MClock,mgrafik:MGraph,mdenklem:MEquation};
   let current=null,forced=null;
   const parse=h=>(String(h||'').replace(/^#\/?/,'')).split('?')[0];

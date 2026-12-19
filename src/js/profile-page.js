@@ -23,6 +23,7 @@ const ProfilePage = (() => {
     orbital: 'Orbital Yerleşimi',
     simetri: 'Küresel Simetri',
     grup: 'Periyodik Tablo Yer Bulma',
+    acidbase: 'Asitler ve Bazlar',
     ph: 'pH Laboratuvarı',
     gas: 'Gaz Simülatörü',
     gasquiz: 'Gazlar ve Gaz Yasaları Soru Kartları',

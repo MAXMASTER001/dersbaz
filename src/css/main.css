@@ -1062,6 +1062,24 @@ input[type=range]{width:100%;accent-color:var(--accent);height:26px}
 .cp-eq{font-size:clamp(18px,2.5vw,28px);font-weight:900;line-height:1.8;margin:14px 0;overflow-wrap:anywhere}
 .precipitation p,.precipitation li{line-height:1.75}.cp-observation{border-left:6px solid #0284c7}.cp-numbers{display:flex;gap:20px;flex-wrap:wrap}
 .cp-settle{animation:cp-settle .9s ease-out both}@keyframes cp-settle{from{transform:translateY(-55px)}to{transform:translateY(0)}}
+.ab-screen p,.ab-screen li{font-size:13.5px;line-height:1.5}
+.ab-section{margin-bottom:14px;padding:14px 16px}
+.ab-section h2{margin:0 0 6px;font-size:17.5px;color:#002395}
+.ab-sub{margin:0 0 10px;color:#334155}
+.ab-str-btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.ab-str-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;align-items:start}
+.ab-svg-wrap{background:linear-gradient(#f8fbff,#fff);border:1.5px solid #cbd5e1;border-radius:14px;overflow-x:auto;padding:6px}
+.ab-svg{display:block;width:100%;height:auto;font-family:Arial,sans-serif}
+.ab-list-box{padding:12px 14px;border-radius:14px;border:2px solid #cbd5e1}
+.ab-list-box h3{margin:0 0 8px;font-size:15px}
+.ab-chem-list{margin:0 0 8px;padding-left:18px}
+.ab-chem-list li{margin:4px 0}
+.ab-note{margin:4px 0 0;font-size:13px!important;color:#1e293b;font-weight:700}
+.ab-eq-card{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin-top:10px}
+.ab-eq-card>div{display:grid;gap:2px;padding:9px 12px;border-radius:11px;background:#edf4fb;border:1px solid #b9cbdf}
+.ab-eq-card small{font-size:11.5px;color:#475569;font-weight:800}
+.ab-eq-card b{font-size:14.5px;color:#002395}
+@media(max-width:780px){.ab-str-grid{grid-template-columns:1fr}}
 @media(max-width:850px){.cp-layout{grid-template-columns:1fr}.cp-controls button{flex:1}.cp-settings{margin-bottom:0}}
 @media(prefers-reduced-motion:reduce){.cp-settle{animation:none}}
 
