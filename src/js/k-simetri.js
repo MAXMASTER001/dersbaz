@@ -172,9 +172,9 @@ const KSimetri = (()=>{
       cells.push(el?`<button class="pt" data-z="${el.z}" style="--cat:${CAT_INFO[el.cat].color}" title="${el.name} (${el.z})">${el.sym}</button>`:'<span class="pt-empty"></span>');
     }
     $('#sytable').innerHTML=cells.join('');
-    $$('#sytable .pt').forEach(b=>b.onclick=()=>{S.z=+b.dataset.z;S.q=0;FX.sfx.pop();view();});
+    $$('#sytable .pt').forEach(b=>b.onclick=()=>{S.z=+b.dataset.z;S.q=0;FX.sfx.pop();view(true);});
     $('#syshow').onclick=()=>{S.show=!S.show;FX.sfx.click();marks();};
-    view();
+    view(false);
   }
   function marks(){
     $$('#sytable .pt').forEach(b=>{
@@ -184,7 +184,7 @@ const KSimetri = (()=>{
     });
     $('#syshow').innerHTML=S.show?'🙈 İşaretleri gizle':'💎 Küresel simetrikleri göster';
   }
-  function view(){
+  function view(fromUser=false){
     const el=ELEMENTS[S.z-1],conf=ChemX.conf(S.z,S.q),ok=ChemX.isSym(conf);
     const e=S.z-S.q;
     $('#syview').innerHTML=`
@@ -203,12 +203,12 @@ const KSimetri = (()=>{
     $('#qm').onclick=()=>charge(-1);
     $('#qp').onclick=()=>charge(1);
     marks();
-    if(ok) FX.celebrate($('#syview .sphere'));
+    if(ok){FX.celebrate($('#syview .sphere'));if(fromUser)FX.sfx.applause();}
   }
   function charge(d){
     const q=clamp(S.q+d,-3,4),e=S.z-q;
     if(q===S.q||e<1||e>36){FX.sfx.down();return;}
-    S.q=q;d>0?FX.sfx.up():FX.sfx.down();view();
+    S.q=q;d>0?FX.sfx.up():FX.sfx.down();view(true);
   }
 
   /* ---------- Avcı ---------- */

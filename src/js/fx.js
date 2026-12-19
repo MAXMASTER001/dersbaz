@@ -28,12 +28,32 @@ const FX = (()=>{
   }
   let congratulations=null;
   let tebrikAudio=null;
+  let alkisAudio=null;
   function getTebrikAudio(){
     if(!tebrikAudio){
       const src=window.DERSBAZ_TEBRIKLER_AUDIO||'assets/tebrikler.mp3';
       try{tebrikAudio=new Audio(src);tebrikAudio.preload='auto';tebrikAudio.volume=.95;}catch(e){tebrikAudio=null;}
     }
     return tebrikAudio;
+  }
+  function getAlkisAudio(){
+    if(!alkisAudio){
+      const src=window.DERSBAZ_ALKIS_AUDIO||'assets/alkis.mp3';
+      try{alkisAudio=new Audio(src);alkisAudio.preload='auto';alkisAudio.volume=.85;}catch(e){alkisAudio=null;}
+    }
+    return alkisAudio;
+  }
+  function applause(vol=.85){
+    if(!soundOn)return;
+    const audio=getAlkisAudio();
+    if(!audio)return;
+    try{
+      audio.pause();
+      audio.currentTime=0;
+      audio.volume=vol;
+      const p=audio.play();
+      if(p&&typeof p.catch==='function')p.catch(()=>{});
+    }catch(e){}
   }
   function speakFallback(){
     if(!soundOn||!window.speechSynthesis||!window.SpeechSynthesisUtterance)return;
@@ -54,6 +74,7 @@ const FX = (()=>{
   }
   function congratulate(){
     if(!soundOn)return;
+    applause(.45);
     const audio=getTebrikAudio();
     if(audio){
       try{
@@ -70,6 +91,7 @@ const FX = (()=>{
     click(){tone(660,.06,'triangle',.07);},
     pop(){tone(420,.09,'sine',.12,0,500);},
     correct(){congratulate();},
+    applause(){applause(.85);},
     reward(){[659,831,988,1319].forEach((f,i)=>tone(f,.18,'sine',.055,i*.09));},
     wrong(){tone(220,.38,'sawtooth',.08,0,-120);tone(150,.42,'square',.05,.06,-50);},
     tick(){tone(1250,.035,'square',.035);},
@@ -82,7 +104,7 @@ const FX = (()=>{
     down(){tone(500,.07,'triangle',.07,0,-200);},
     combo(){[880,1109,1319].forEach((f,i)=>tone(f,.12,'square',.05,i*.05));},
   };
-  function setSound(on){soundOn=on;if(!on){if(tebrikAudio){try{tebrikAudio.pause();tebrikAudio.currentTime=0;}catch(e){}}if(congratulations&&window.speechSynthesis){window.speechSynthesis.cancel();congratulations=null;}}const s=Store.settings();s.sound=on;Store.saveSettings(s);}
+  function setSound(on){soundOn=on;if(!on){if(tebrikAudio){try{tebrikAudio.pause();tebrikAudio.currentTime=0;}catch(e){}}if(alkisAudio){try{alkisAudio.pause();alkisAudio.currentTime=0;}catch(e){}}if(congratulations&&window.speechSynthesis){window.speechSynthesis.cancel();congratulations=null;}}const s=Store.settings();s.sound=on;Store.saveSettings(s);}
 
   /* ---- Parçacık / konfeti ---- */
   const cv=document.getElementById('fx-canvas');
