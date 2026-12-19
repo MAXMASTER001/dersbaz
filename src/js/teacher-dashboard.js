@@ -23,6 +23,7 @@ const TeacherDashboard = (() => {
     grup: 'Periyodik Tablo',
     ph: 'pH Laboratuvarı',
     gas: 'Gaz Simülatörü',
+    gasquiz: 'Gazlar ve Gaz Yasaları Soru Kartları',
     quiz: 'Soru Arenası',
     mbalon: 'Balon Patlat',
     mpizza: 'Kesir Pizzacısı',
