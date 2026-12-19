@@ -1075,9 +1075,9 @@ input[type=range]{width:100%;accent-color:var(--accent);height:26px}
 @media(max-width:720px){.rx-top-bar,.rx-pair{grid-template-columns:1fr}.rx-steps li{flex:1;min-width:110px}.rx-controls .btn{flex:1;min-width:110px}.rx-scene{min-width:520px}.rx-lab{overflow-x:auto}}
 @media(prefers-reduced-motion:reduce){.rx-moving .rx-electron{animation:none;transform:translateX(110px)}.rx-beam{transition:none}}
 
-.cp-layout{display:grid;grid-template-columns:285px 1fr;gap:22px;align-items:start}
-.cp-settings label{display:block;font-weight:800;margin:14px 0 7px}.cp-range{width:100%;accent-color:#7c3aed;min-height:36px}
-.cp-lab{background:#f3f8ff;border:3px solid #52657c;border-radius:20px;overflow:auto}.cp-scene{display:block;width:100%;min-width:570px;height:auto}
+.cp-exp-tabs{margin:10px 0 12px;gap:8px}
+.cp-main-wrap{max-width:860px}
+.cp-lab{background:#f3f8ff;border:3px solid #52657c;border-radius:20px;overflow:auto}.cp-scene{display:block;width:100%;min-width:540px;height:auto}
 .cp-steps{display:flex;gap:8px;padding:0;margin:0 0 10px;flex-wrap:wrap;align-items:center}
 .cp-step-btn{padding:8px 13px;border-radius:12px;border:2px solid var(--ink-2);background:var(--paper);color:var(--ink);font:800 14px/1.2 inherit;cursor:pointer;transition:transform .12s,background .15s,border-color .15s}
 .cp-step-btn:hover{transform:translateY(-1px);background:#f1f5f9;border-color:#7c3aed}
@@ -7234,57 +7234,242 @@ const MolVisual=(()=>{
 <script>
 /* js/precipitation.js */
 'use strict';
-/* Çökelme: tahmin, gözlem, iyon modeli, süzme. */
+/* 10. sınıf Çökelme Deneyleri: PbI₂, AgCl ve BaSO₄ — gözlem, iyon modeli, süzme. */
 const PrecipitationSim=(()=>{
-  let root=null,stage=0,a=10,b=10,reagent='carbonate',prediction='',choice=null;
-  const second={carbonate:{name:'Sodyum karbonat',formula:'Na₂CO₃',desc:'0,1 mol/L'},salt:{name:'Sodyum klorür',formula:'NaCl',desc:'0,1 mol/L'},water:{name:'Saf su',formula:'H₂O',desc:'Kontrol deneyi'}};
-  function model(){const ca=a/10,other=b/10,solid=reagent==='carbonate'?Math.min(ca,other):0;return {ca,other,solid,mass:solid*.1,na:reagent==='carbonate'?2*other:reagent==='salt'?other:0,cl:2*ca+(reagent==='salt'?other:0)};}
-  function mount(app){root=app;stage=0;a=10;b=10;reagent='carbonate';prediction='';choice=null;render();}
+  const EXPS=[
+    {
+      id:'pbi2',
+      tab:'🟡 Kurşun(II) İyodür (PbI₂)',
+      title:'Kurşun(II) iyodür çökelmesi',
+      leftTitle:'Pb(NO₃)₂ çözeltisi',
+      rightTitle:'KI çözeltisi',
+      leftIons:[
+        ['Pb²⁺','#cbd5e1'],['Pb²⁺','#cbd5e1'],
+        ['NO₃⁻','#bfdbfe'],['NO₃⁻','#bfdbfe'],['NO₃⁻','#bfdbfe'],['NO₃⁻','#bfdbfe']
+      ],
+      rightIons:[
+        ['I⁻','#ddd6fe'],['I⁻','#ddd6fe'],['I⁻','#ddd6fe'],['I⁻','#ddd6fe'],
+        ['K⁺','#fde68a'],['K⁺','#fde68a'],['K⁺','#fde68a'],['K⁺','#fde68a']
+      ],
+      spectators:[
+        ['K⁺','#fde68a'],['K⁺','#fde68a'],['K⁺','#fde68a'],['K⁺','#fde68a'],
+        ['NO₃⁻','#bfdbfe'],['NO₃⁻','#bfdbfe'],['NO₃⁻','#bfdbfe'],['NO₃⁻','#bfdbfe']
+      ],
+      solidLabel:'PbI₂(k)',
+      solidCount:2,
+      solidFill:'#facc15',
+      solidStroke:'#a16207',
+      cloudColor:'#fef08a',
+      colorName:'parlak sarı',
+      eq:'Pb(NO₃)₂(suda) + 2KI(suda) → PbI₂(k) ↓ + 2KNO₃(suda)',
+      netEq:'Pb²⁺(suda) + 2I⁻(suda) → PbI₂(k) ↓',
+      spectatorText:'K⁺ ve NO₃⁻',
+      explain:'Pb²⁺ ve I⁻ iyonları birleşerek suda az çözünen <b>parlak sarı kurşun(II) iyodür (PbI₂)</b> katısını oluşturur. Bu klasik çökelme tepkimesi “altın yağmuru” olarak da bilinir.',
+      observations:[
+        'İki çözelti de (Pb(NO₃)₂ ve KI) renksiz ve berraktır. Karıştırıldığında ne olacağını gözle.',
+        'Karışım anında parlak sarı renge dönerek bulanıklaşır. Suda az çözünen sarı PbI₂ katısı oluşmuştur.',
+        'Bekletildiğinde sarı PbI₂ çökeleği kabın dibine çöker; üstteki çözelti daha berrak hâle gelir.',
+        'Sarı PbI₂ katısı filtre kâğıdında kalır. K⁺ ve NO₃⁻ seyirci iyonları suyla birlikte süzüntüye geçer.'
+      ],
+      q:'Pb(NO₃)₂ ile KI çözeltileri karıştırıldığında oluşan çökelek ve seyirci iyonlar hangileridir?',
+      opts:['Sarı PbI₂ çöker; K⁺ ve NO₃⁻ seyirci iyondur.','Beyaz KNO₃ çöker; Pb²⁺ ve I⁻ seyirci iyondur.','Çökelme olmaz; karışım renksiz kalır.'],
+      correct:0
+    },
+    {
+      id:'agcl',
+      tab:'⚪ Gümüş Klorür (AgCl)',
+      title:'Gümüş klorür çökelmesi',
+      leftTitle:'AgNO₃ çözeltisi',
+      rightTitle:'NaCl çözeltisi',
+      leftIons:[
+        ['Ag⁺','#e2e8f0'],['Ag⁺','#e2e8f0'],
+        ['NO₃⁻','#bfdbfe'],['NO₃⁻','#bfdbfe']
+      ],
+      rightIons:[
+        ['Cl⁻','#a7f3d0'],['Cl⁻','#a7f3d0'],
+        ['Na⁺','#fde68a'],['Na⁺','#fde68a']
+      ],
+      spectators:[
+        ['Na⁺','#fde68a'],['Na⁺','#fde68a'],
+        ['NO₃⁻','#bfdbfe'],['NO₃⁻','#bfdbfe']
+      ],
+      solidLabel:'AgCl(k)',
+      solidCount:2,
+      solidFill:'#fffdf2',
+      solidStroke:'#64748b',
+      cloudColor:'#e9eef2',
+      colorName:'beyaz',
+      eq:'AgNO₃(suda) + NaCl(suda) → AgCl(k) ↓ + NaNO₃(suda)',
+      netEq:'Ag⁺(suda) + Cl⁻(suda) → AgCl(k) ↓',
+      spectatorText:'Na⁺ ve NO₃⁻',
+      explain:'Ag⁺ ve Cl⁻ iyonları birleşerek suda az çözünen <b>beyaz gümüş klorür (AgCl)</b> katısını oluşturur. Bu tepkime klorür (Cl⁻) iyonunun tanınmasında da kullanılır.',
+      observations:[
+        'İki çözelti de (AgNO₃ ve NaCl) renksiz ve berraktır. Karıştırıldığında ne olacağını gözle.',
+        'Karışım süt gibi beyazlaşıp bulanıklaşır. Suda az çözünen beyaz AgCl katısı oluşmuştur.',
+        'Bekletildiğinde beyaz AgCl çökeleği kabın dibine çöker; üstteki sıvı berraklaşır.',
+        'Beyaz AgCl katısı filtre kâğıdında kalır. Çözünmüş Na⁺ ve NO₃⁻ seyirci iyonları süzüntüye geçer.'
+      ],
+      q:'AgNO₃ ile NaCl çözeltileri karıştırıldığında oluşan çökelek ve net iyon denklemi hangisidir?',
+      opts:['NaNO₃ çöker · Na⁺ + NO₃⁻ → NaNO₃(k)','AgCl çöker · Ag⁺(suda) + Cl⁻(suda) → AgCl(k) ↓','Çökelek oluşmaz; karışım berrak kalır.'],
+      correct:1
+    },
+    {
+      id:'baso4',
+      tab:'⚪ Baryum Sülfat (BaSO₄)',
+      title:'Baryum sülfat çökelmesi',
+      leftTitle:'BaCl₂ çözeltisi',
+      rightTitle:'Na₂SO₄ çözeltisi',
+      leftIons:[
+        ['Ba²⁺','#c4b5fd'],['Ba²⁺','#c4b5fd'],
+        ['Cl⁻','#a7f3d0'],['Cl⁻','#a7f3d0'],['Cl⁻','#a7f3d0'],['Cl⁻','#a7f3d0']
+      ],
+      rightIons:[
+        ['SO₄²⁻','#fdba74'],['SO₄²⁻','#fdba74'],
+        ['Na⁺','#fde68a'],['Na⁺','#fde68a'],['Na⁺','#fde68a'],['Na⁺','#fde68a']
+      ],
+      spectators:[
+        ['Na⁺','#fde68a'],['Na⁺','#fde68a'],['Na⁺','#fde68a'],['Na⁺','#fde68a'],
+        ['Cl⁻','#a7f3d0'],['Cl⁻','#a7f3d0'],['Cl⁻','#a7f3d0'],['Cl⁻','#a7f3d0']
+      ],
+      solidLabel:'BaSO₄(k)',
+      solidCount:2,
+      solidFill:'#ffffff',
+      solidStroke:'#64748b',
+      cloudColor:'#eceff4',
+      colorName:'beyaz',
+      eq:'BaCl₂(suda) + Na₂SO₄(suda) → BaSO₄(k) ↓ + 2NaCl(suda)',
+      netEq:'Ba²⁺(suda) + SO₄²⁻(suda) → BaSO₄(k) ↓',
+      spectatorText:'Na⁺ ve Cl⁻',
+      explain:'Ba²⁺ ve SO₄²⁻ iyonları birleşerek suda çözünürlüğü çok düşük olan <b>beyaz baryum sülfat (BaSO₄)</b> katısını oluşturur. Bu tepkime sülfat (SO₄²⁻) iyonunun tanınmasında kullanılır.',
+      observations:[
+        'İki çözelti de (BaCl₂ ve Na₂SO₄) renksiz ve berraktır. Karıştırıldığında ne olacağını gözle.',
+        'Karışım yoğun beyaz renkte bulanıklaşır. Suda az çözünen beyaz BaSO₄ katısı oluşmuştur.',
+        'Bekletildiğinde beyaz BaSO₄ çökeleği dibe çöker; üstteki sıvı daha berrak görünür.',
+        'Beyaz BaSO₄ katısı filtre kâğıdında kalır. Na⁺ ve Cl⁻ seyirci iyonları süzüntüye geçer.'
+      ],
+      q:'BaCl₂ ile Na₂SO₄ çözeltileri karıştırıldığında oluşan çökelek ve seyirci iyonlar hangileridir?',
+      opts:['Beyaz NaCl çöker; Ba²⁺ ve SO₄²⁻ seyirci iyondur.','Gaz çıkışı olur; katı oluşmaz.','Beyaz BaSO₄ çöker; Na⁺ ve Cl⁻ seyirci iyondur.'],
+      correct:2
+    }
+  ];
+
+  let root=null,expIdx=0,stage=0,choice=null;
+
+  function mount(app){root=app;expIdx=0;stage=0;choice=null;render();}
   function unmount(){root=null;}
-  function ion(x,y,label,color){return `<g><circle cx="${x}" cy="${y}" r="23" fill="${color}" stroke="#34445b" stroke-width="1.5"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="${label.length>4?11:13}" font-weight="800" fill="#16233a">${label}</text></g>`;}
-  function beaker(x,y,w,h,cloud=false){return `<path d="M${x} ${y}v${h-12}q0 12 12 12h${w-24}q12 0 12-12V${y}" fill="none" stroke="#52657c" stroke-width="4"/><path d="M${x+4} ${y+35}h${w-8}v${h-50}q0 11-11 11h${14-w}q-11 0-11-11Z" fill="${cloud?'#e9e9df':'#dceff9'}" opacity=".95"/>`;}
-  function scene(m){
+
+  function ion(x,y,label,color){
+    return `<g><circle cx="${x}" cy="${y}" r="23" fill="${color}" stroke="#34445b" stroke-width="1.5"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="${label.length>4?11:13}" font-weight="800" fill="#16233a">${label}</text></g>`;
+  }
+
+  function beaker(x,y,w,h,fill='#dceff9'){
+    return `<path d="M${x} ${y}v${h-12}q0 12 12 12h${w-24}q12 0 12-12V${y}" fill="none" stroke="#52657c" stroke-width="4"/><path d="M${x+4} ${y+35}h${w-8}v${h-50}q0 11-11 11h${14-w}q-11 0-11-11Z" fill="${fill}" opacity=".95"/>`;
+  }
+
+  function layoutPairBeaker(ions,baseX){
+    // Place cations/first row at y=150, second group at y=215/270 cleanly inside 270px beaker
+    const firstLabel=ions[0][0];
+    const top=ions.filter(d=>d[0]===firstLabel);
+    const bot=ions.filter(d=>d[0]!==firstLabel);
+    let out='';
+    top.forEach((d,i)=>out+=ion(baseX+i%4*58,150,d[0],d[1]));
+    bot.forEach((d,i)=>out+=ion(baseX+i%4*58,215+Math.floor(i/4)*55,d[0],d[1]));
+    return out;
+  }
+
+  function scene(ex){
     let drawing='';
     if(stage===0){
       drawing+=beaker(45,75,270,240)+beaker(445,75,270,240);
-      drawing+='<text x="180" y="48" text-anchor="middle">CaCl₂ çözeltisi</text><text x="580" y="48" text-anchor="middle">'+second[reagent].formula+(reagent==='water'?'':' çözeltisi')+'</text>';
-      for(let i=0;i<m.ca;i++)drawing+=ion(90+i%4*58,150,'Ca²⁺','#c4b5fd');
-      for(let i=0;i<2*m.ca;i++)drawing+=ion(90+i%4*58,215+Math.floor(i/4)*55,'Cl⁻','#a7f3d0');
-      if(reagent==='water') drawing+='<text x="580" y="210" text-anchor="middle">Saf su</text>';
-      else {for(let i=0;i<m.other;i++) drawing+=ion(490+i%4*58,150,reagent==='carbonate'?'CO₃²⁻':'Cl⁻',reagent==='carbonate'?'#fdba74':'#a7f3d0');for(let i=0;i<m.na;i++)drawing+=ion(490+i%4*58,215+Math.floor(i/4)*55,'Na⁺','#fde68a');}
-      drawing+='<text x="180" y="350" text-anchor="middle">'+a+' mL · renksiz, berrak</text><text x="580" y="350" text-anchor="middle">'+b+' mL · renksiz, berrak</text>';
+      drawing+=`<text x="180" y="48" text-anchor="middle">${ex.leftTitle}</text><text x="580" y="48" text-anchor="middle">${ex.rightTitle}</text>`;
+      drawing+=layoutPairBeaker(ex.leftIons,90);
+      drawing+=layoutPairBeaker(ex.rightIons,490);
+      drawing+='<text x="180" y="350" text-anchor="middle">Renksiz, berrak çözelti</text><text x="580" y="350" text-anchor="middle">Renksiz, berrak çözelti</text>';
     } else {
-      drawing+=beaker(110,65,540,260,stage===1&&m.solid>0);
-      drawing+='<text x="380" y="40" text-anchor="middle">'+(stage===3?'Süzüntü: çözünmüş iyonlar içerir':stage===1&&m.solid?'Beyaz bulanıklık: katı tanecikler oluşuyor':stage===2&&m.solid?'Katı çökelek dibe ayrılıyor':'Karışım berrak kalır')+'</text>';
-      const dissolved=[];for(let i=0;i<m.ca-m.solid;i++)dissolved.push(['Ca²⁺','#c4b5fd']);
-      if(reagent==='carbonate')for(let i=0;i<m.other-m.solid;i++)dissolved.push(['CO₃²⁻','#fdba74']);
-      for(let i=0;i<m.na;i++)dissolved.push(['Na⁺','#fde68a']);for(let i=0;i<m.cl;i++)dissolved.push(['Cl⁻','#a7f3d0']);
-      dissolved.forEach((d,i)=>drawing+=ion(150+i%9*56,125+Math.floor(i/9)*58,d[0],d[1]));
-      if(stage<3){for(let i=0;i<m.solid;i++){const x=205+i*100,y=stage===1?262:292;drawing+=`<g class="${stage===2?'cp-settle':''}"><rect x="${x-42}" y="${y-19}" width="84" height="38" rx="8" fill="#fffdf2" stroke="#6b7280" stroke-width="2"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="16" fill="#16233a">CaCO₃(k)</text></g>`;}}
-      if(stage===3){drawing+='<path d="M675 110h75l-37 80Z" fill="#fffdf2" stroke="#52657c" stroke-width="3"/><path d="M713 190v55" stroke="#52657c" stroke-width="5"/><text x="710" y="85" text-anchor="middle">Filtre</text>';for(let i=0;i<m.solid;i++)drawing+=`<circle cx="${695+i*9}" cy="${125+i%2*12}" r="6" fill="white" stroke="#6b7280"/>`;drawing+=`<text x="710" y="280" text-anchor="middle" font-size="16">${m.solid?'Katı filtrede':'Katı yok'}</text>`;}
-      drawing+='<text x="380" y="365" text-anchor="middle">'+(m.solid?'Na⁺ ve Cl⁻ iyonları çözeltide kalır.':'Çözünürlüğü düşük yeni bir katı oluşmaz.')+'</text>';
+      drawing+=beaker(110,65,540,260,stage===1?ex.cloudColor:'#dceff9');
+      const heading=stage===3
+        ?'Süzüntü: çözünmüş seyirci iyonlar içerir'
+        :stage===1
+          ?`${ex.colorName.charAt(0).toUpperCase()+ex.colorName.slice(1)} bulanıklık: ${ex.solidLabel} katı tanecikleri oluşuyor`
+          :`${ex.solidLabel} çökeleği dibe ayrılıyor`;
+      drawing+=`<text x="380" y="40" text-anchor="middle">${heading}</text>`;
+      ex.spectators.forEach((d,i)=>drawing+=ion(165+i%8*61,132+Math.floor(i/8)*58,d[0],d[1]));
+      if(stage<3){
+        for(let i=0;i<ex.solidCount;i++){
+          const x=290+i*180,y=stage===1?258:292;
+          drawing+=`<g class="${stage===2?'cp-settle':''}"><rect x="${x-50}" y="${y-19}" width="100" height="38" rx="8" fill="${ex.solidFill}" stroke="${ex.solidStroke}" stroke-width="2.2"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="16" font-weight="800" fill="#16233a">${ex.solidLabel}</text></g>`;
+        }
+      }
+      if(stage===3){
+        drawing+=`<path d="M675 110h75l-37 80Z" fill="#fffdf2" stroke="#52657c" stroke-width="3"/><path d="M713 190v55" stroke="#52657c" stroke-width="5"/><text x="710" y="85" text-anchor="middle">Filtre</text>`;
+        for(let i=0;i<5;i++){
+          drawing+=`<circle cx="${692+i*9}" cy="${126+i%2*12}" r="6.5" fill="${ex.solidFill}" stroke="${ex.solidStroke}" stroke-width="1.5"/>`;
+        }
+        drawing+=`<text x="710" y="276" text-anchor="middle" font-size="15" font-weight="800">${ex.solidLabel}</text><text x="710" y="296" text-anchor="middle" font-size="14">filtrede kaldı</text>`;
+      }
+      drawing+=`<text x="380" y="365" text-anchor="middle">${ex.spectatorText} seyirci iyonları çözeltide kalır.</text>`;
     }
-    return `<svg class="cp-scene" viewBox="0 0 800 395" role="img" aria-label="${stage===0?'Karıştırılmadan önce iki berrak çözelti':m.solid?'Beyaz kalsiyum karbonat çökeleği ve çözeltide kalan iyonlar':'Çökelti oluşmayan berrak karışım'}"><g font-family="system-ui,sans-serif" font-size="19" fill="#16233a">${drawing}</g></svg>`;
+    return `<svg class="cp-scene" viewBox="0 0 800 395" role="img" aria-label="${ex.title}: ${stage===0?'Karıştırılmadan önce iki berrak çözelti':ex.observations[stage]}"><g font-family="system-ui,sans-serif" font-size="19" fill="#16233a">${drawing}</g></svg>`;
   }
-  function render(){if(!root)return;const m=model(),positive=m.solid>0;
-    const observations=['İki sıvı da renksiz ve berrak. Karıştırılınca ne olacağını tahmin et.',positive?'Karışım beyazlaşır ve bulanıklaşır. Suda az çözünen CaCO₃ katısı oluşmuştur.':'Karışım berrak kalır. Bu koşullarda görünür bir çökelek oluşmaz.',positive?'Bekletildiğinde katı tanecikler dibe ayrılabilir; üstteki sıvı daha berrak görünür. Gerçek deneyde bekleme süresi değişebilir.':'Bekletmek tek başına çökelme tepkimesi oluşturmaz. Karışım berraktır.',positive?'CaCO₃ katısı filtre kâğıdında kalır. Çözünmüş iyonlar suyla birlikte filtreden geçer; süzüntü saf su değildir.':'Filtrede görünür katı kalmaz. Süzme, suda çözünmüş iyonları ayırmaz.'][stage];
-    root.innerHTML=`<section class="screen precipitation lesson-handout" data-handout-key="${stage}:${reagent}"><span class="tag">10. sınıf · Kimyasal tepkimeler</span><h1 class="screen-title">🧪 Çökelme Deneyi</h1><p class="sub">Tahmin et → Karıştır → Gözle → Süz → İyonlarla açıkla</p>
-      <div class="cp-layout"><div class="panel cp-settings"><h3>Deney düzeneği</h3><label for="cp-reagent">İkinci kaba ne koyalım?</label><select class="inp" id="cp-reagent" ${stage?'disabled':''}>${Object.entries(second).map(([id,r])=>`<option value="${id}" ${id===reagent?'selected':''}>${r.formula} · ${r.name} (${r.desc})</option>`).join('')}</select><p>Birinci kap: <b>0,1 mol/L CaCl₂</b></p><label for="cp-a">CaCl₂ hacmi: <b>${a} mL</b></label><input id="cp-a" class="cp-range" type="range" min="10" max="40" step="10" value="${a}" ${stage?'disabled':''}><label for="cp-b">İkinci sıvı: <b>${b} mL</b></label><input id="cp-b" class="cp-range" type="range" min="10" max="40" step="10" value="${b}" ${stage?'disabled':''}><label for="cp-prediction">Tahminin</label><textarea class="inp" id="cp-prediction" rows="3" placeholder="Renk, berraklık veya katı oluşumu nasıl değişir?">${esc(prediction)}</textarea><p class="help">Değişkenleri yeniden ayarlamak için deneyi sıfırla.</p></div>
-      <div><div class="cp-steps" role="group" aria-label="Deney adımları">${['Hazırla','Karıştır','Beklet','Süz'].map((t,i)=>`<button type="button" class="cp-step-btn ${stage===i?'cp-active':''}" data-cp-stage="${i}" aria-pressed="${stage===i}">${i+1}. ${t}</button>`).join('')}<button type="button" class="cp-step-btn cp-reset-btn" id="cp-reset">↺ Sıfırla</button></div><div class="cp-lab">${scene(m)}</div><p class="help">Şematik iyon modeli: her simge 1 mmol taneciği temsil eder. H₂O molekülleri gösterilmemiştir. CaCO₃ kutuları ayrı moleküller değil, iyonik katının formül birimi miktarını temsil eder. Çökelme ve süzme süreleri ölçekli değildir.</p><div class="panel cp-observation" role="status"><h3>Gözlem</h3><p>${observations}</p></div></div></div>
-      ${stage>0?`<div class="panel"><h3>${positive?'Beyaz katı nasıl oluştu?':'Kontrol deneyini yorumla'}</h3>${positive?`<p>Ca²⁺ ve CO₃²⁻ iyonları birleşerek suda az çözünen <b>kalsiyum karbonat</b> katısını oluşturur. Bu bir çökelme tepkimesidir.</p><div class="cp-eq">CaCl₂(suda) + Na₂CO₃(suda) → CaCO₃(k) ↓ + 2NaCl(suda)</div><h4>Net iyon denklemi</h4><div class="cp-eq">Ca²⁺(suda) + CO₃²⁻(suda) → CaCO₃(k) ↓</div><p><b>Seyirci iyonlar:</b> Na⁺ ve Cl⁻. Katıyı oluşturmaz, çözeltide kalırlar. (k) katıyı, ↓ çökeleği gösterir.</p><p>Atom türleri ve sayıları korunur. Net iyon denkleminde toplam yük solda +2 − 2 = 0, sağda 0'dır. <b>Elektron aktarımı yoktur; bu tepkime redoks değildir.</b></p>`:`<p>${reagent==='water'?'Saf su eklemek CaCl₂ çözeltisini seyreltir.':'CaCl₂ ile NaCl çözeltileri karışınca iyonlar çözeltide kalır.'} Bu koşullarda suda az çözünen yeni bir madde oluşmadığından görünür çökelek yoktur.</p><p>Her iki berrak sıvının karıştırılması çökelme tepkimesi oluşturmaz. Sıfırlayıp Na₂CO₃ seçerek karşılaştır.</p>`}</div>
-      ${positive?`<details class="panel"><summary><b>İsteğe bağlı: mol ve artan madde</b></summary><p>0,1 mol/L çözeltinin her 10 mL'si 1 mmol ilgili madde içerir.</p><div class="cp-numbers"><span>Ca²⁺: <b>${m.ca} mmol</b></span><span>CO₃²⁻: <b>${m.other} mmol</b></span><span>CaCO₃: <b>${m.solid} mmol</b></span></div><p>Oran 1 : 1. Çözeltide kalan Ca²⁺: ${m.ca-m.solid} mmol, CO₃²⁻: ${m.other-m.solid} mmol.</p><p>M(CaCO₃) ≈ 100 g/mol alınırsa teorik kuru katı kütlesi: <b>${m.mass.toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2})} g</b>. Hesapta çökelmenin tam olduğu varsayılmıştır; gerçek deneyde çözünürlük, süzme ve kurutma kayıpları sonucu etkiler.</p></details>`:''}
-      <div class="panel"><h3>🎯 Sonucu yorumla</h3><p>Bu deneyde ${positive?'kimyasal değişimin en belirgin kanıtı':'gözlenen sonuç'} hangisidir?</p><div class="btn-row">${['Gaz kabarcığı çıkması','Çözeltiden katı oluşması','Karışımın berrak kalması'].map((t,i)=>`<button class="btn ${choice===i?(i===(positive?1:2)?'btn-good':'btn-danger'):'btn-ghost'}" data-cp-answer="${i}" ${choice!==null?'disabled':''}>${t}</button>`).join('')}</div>${choice!==null?`<p role="status">${choice===(positive?1:2)?'✓ Doğru.':'Tekrar düşün.'} ${positive?'Beyaz CaCO₃ katısının oluşması kimyasal değişimin kanıtıdır.':'Bu kontrol deneyinde görünür çökelek oluşmaz; karışım berrak kalır.'}</p>`:''}</div>`:''}
-      <details class="panel"><summary><b>Sınıfta gerçek deney için öğretmen rehberi</b></summary><p>Malzemeler: iki küçük beher, ölçü silindiri, cam baget, huni, filtre kâğıdı; öğretmenin hazırladığı 0,1 mol/L CaCl₂ ve 0,1 mol/L Na₂CO₃ çözeltileri.</p><ol><li>Bir behere 10 mL CaCl₂, diğerine 10 mL Na₂CO₃ çözeltisi koyun. Başlangıç görünümünü kaydedin.</li><li>Çözeltileri aynı beherde karıştırın; beyaz bulanıklığı gözleyin.</li><li>Bir süre bekleyip gözlemi kaydedin; katının ayrılmasını inceleyin.</li><li>Karışımı süzün. Filtrede kalan katı ve süzüntüyü karşılaştırın.</li><li>Ayrı bir denemede Na₂CO₃ yerine saf su kullanın; kontrol sonucu ile karşılaştırın.</li></ol><p>Gözlük kullanın; çözeltileri tatmayın ve cilt/göz temasından kaçının. Deney öğretmen gözetiminde yapılmalı; atıklar okulun laboratuvar kurallarına göre toplanmalıdır. Simülasyondaki hız, çökelme ve süzmenin gerçek süresini göstermez.</p><p>Öğrenme odağı: KİM.10.1.3; gözlenebilir değişim, tanecik modeli, sembolik denklem. <a href="https://www.colorado.edu/lab/lecture-demo-manual/general-reactions/s130-chemical-rxns-precipitation-cacl2-na2co3-caco3" target="_blank" rel="noopener">Üniversite deney örneği</a> · <a href="https://tymm.meb.gov.tr/kimya-dersi/unite/138" target="_blank" rel="noopener">MEB programı</a></p></details></section>`;
-    $('#cp-reagent',root).onchange=e=>{reagent=e.target.value;choice=null;render();};
-    $('#cp-a',root).onchange=e=>{a=+e.target.value;render();};$('#cp-b',root).onchange=e=>{b=+e.target.value;render();};
-    $('#cp-prediction',root).oninput=e=>prediction=e.target.value;
+
+  function render(){
+    if(!root) return;
+    const ex=EXPS[expIdx];
+    root.innerHTML=`<section class="screen precipitation lesson-handout" data-handout-key="${ex.id}:${stage}">
+      <span class="tag">10. sınıf · Kimyasal tepkimeler</span>
+      <h1 class="screen-title">🧪 Çökelme Deneyleri</h1>
+      <p class="sub">Kurşun(II) iyodür, gümüş klorür ve baryum sülfat çökelme deneylerini adım adım gözle ve iyonlarla açıkla.</p>
+
+      <nav class="mv-tabs cp-exp-tabs" aria-label="Çökelme deneyi seç">
+        ${EXPS.map((e,i)=>`<button type="button" class="btn btn-sm ${i===expIdx?'btn-primary':'btn-ghost'}" data-cp-exp="${i}" aria-pressed="${i===expIdx}">${e.tab}</button>`).join('')}
+      </nav>
+
+      <div class="cp-main-wrap">
+        <div class="cp-steps" role="group" aria-label="Deney adımları">
+          ${['Hazırla','Karıştır','Beklet','Süz'].map((t,i)=>`<button type="button" class="cp-step-btn ${stage===i?'cp-active':''}" data-cp-stage="${i}" aria-pressed="${stage===i}">${i+1}. ${t}</button>`).join('')}
+          <button type="button" class="cp-step-btn cp-reset-btn" id="cp-reset">↺ Sıfırla</button>
+        </div>
+        <div class="cp-lab">${scene(ex)}</div>
+        <p class="help">Şematik iyon modeli: H₂O molekülleri gösterilmemiştir. ${ex.solidLabel} kutuları iyonik katının çökelek birimlerini temsil eder.</p>
+        <div class="panel cp-observation" role="status"><h3>Gözlem · ${ex.title}</h3><p>${ex.observations[stage]}</p></div>
+      </div>
+
+      ${stage>0?`
+        <div class="panel">
+          <h3>${ex.solidLabel} çökeleği nasıl oluştu?</h3>
+          <p>${ex.explain}</p>
+          <div class="cp-eq">${ex.eq}</div>
+          <h4>Net iyon denklemi</h4>
+          <div class="cp-eq">${ex.netEq}</div>
+          <p><b>Seyirci iyonlar:</b> ${ex.spectatorText}. Katıyı oluşturmaz, çözeltide kalırlar. (k) katıyı, ↓ çökeleği gösterir.</p>
+          <p>Atom türleri ve sayıları ile toplam yük korunur. <b>Elektron aktarımı yoktur; çökelme tepkimeleri redoks değildir.</b></p>
+        </div>
+        <div class="panel">
+          <h3>🎯 Sonucu yorumla</h3>
+          <p>${ex.q}</p>
+          <div class="btn-row">${ex.opts.map((t,i)=>`<button class="btn btn-sm ${choice===i?(i===ex.correct?'btn-good':'btn-danger'):'btn-ghost'}" data-cp-answer="${i}" ${choice!==null?'disabled':''}>${t}</button>`).join('')}</div>
+          ${choice!==null?`<p role="status">${choice===ex.correct?'✓ Doğru!':'Tekrar düşün:'} ${ex.opts[ex.correct]}</p>`:''}
+        </div>`:''}
+
+      <details class="panel"><summary><b>Sınıfta gerçek deney için öğretmen rehberi</b></summary>
+        <p><b>Üç klasik 10. sınıf çökelme deneyi:</b></p>
+        <ol>
+          <li><b>Kurşun(II) iyodür (PbI₂):</b> Pb(NO₃)₂ + 2KI → PbI₂(k) ↓ + 2KNO₃ (parlak sarı çökelek).</li>
+          <li><b>Gümüş klorür (AgCl):</b> AgNO₃ + NaCl → AgCl(k) ↓ + NaNO₃ (beyaz çökelek).</li>
+          <li><b>Baryum sülfat (BaSO₄):</b> BaCl₂ + Na₂SO₄ → BaSO₄(k) ↓ + 2NaCl (beyaz çökelek).</li>
+        </ol>
+        <p>Güvenlik: Gözlük ve eldiven kullanın; özellikle kurşun ve baryum tuzlarını lavaboya dökmeyin, okulun kimyasal atık kurallarına göre toplayın. Kapsam: KİM.10.1.3.</p>
+      </details>
+    </section>`;
+
+    $$('[data-cp-exp]',root).forEach(btn=>btn.onclick=()=>{expIdx=+btn.dataset.cpExp;stage=0;choice=null;if(typeof FX!=='undefined'&&FX.sfx)FX.sfx.click();render();});
     $$('[data-cp-stage]',root).forEach(btn=>btn.onclick=()=>{stage=+btn.dataset.cpStage;if(stage===0)choice=null;if(typeof FX!=='undefined'&&FX.sfx)(stage?FX.sfx.pop:FX.sfx.click)();render();});
     $('#cp-reset',root).onclick=()=>{stage=0;choice=null;if(typeof FX!=='undefined'&&FX.sfx)FX.sfx.click();render();};
-    $$('[data-cp-answer]',root).forEach(btn=>btn.onclick=()=>{if(choice===null){choice=+btn.dataset.cpAnswer;if(typeof FX!=='undefined'&&FX.sfx)(choice===(positive?1:2)?FX.sfx.correct:FX.sfx.wrong)();render();}});
+    $$('[data-cp-answer]',root).forEach(btn=>btn.onclick=()=>{if(choice===null){choice=+btn.dataset.cpAnswer;if(typeof FX!=='undefined'&&FX.sfx)(choice===ex.correct?FX.sfx.correct:FX.sfx.wrong)();render();}});
   }
+
   return {mount,unmount};
 })();
-
 </script>
 <script>
 /* js/redox.js */
