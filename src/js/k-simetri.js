@@ -253,12 +253,12 @@ const KSimetri = (()=>{
     S.cards=S.questions[S.round].map(x=>({...x,on:false,conf:ChemX.conf(x.z,x.q),built:[],activeOrb:'1s'}));
     S.checked=false;
     const L=LEVELS[S.lv],exception=!!S.cards[0].exception;
-    $('#sy-instruction').textContent=exception?'Krom (Cr) ve bakırın (Cu) doğru temel hâl dizilimlerini birlikte veren kart hangisidir?':'Dört karttan küresel simetrik olan tek kartı seç, sonra Kontrol Et.';
+    $('#sy-instruction').innerHTML=exception?'Krom (<sub>24</sub>Cr) ve bakırın (<sub>29</sub>Cu) doğru temel hâl dizilimlerini birlikte veren kart hangisidir?':'Dört karttan küresel simetrik olan tek kartı seç, sonra Kontrol Et.';
     $('#sygrid').innerHTML=S.cards.map((c,i)=>{const el=ELEMENTS[c.z-1];
       const showBuilder=(S.lv==='orta'||S.lv==='zor')&&!c.exception;
-      return `<article class="sy-card" data-i="${i}" style="--d:${i*60}ms"><span class="z">${c.z}</span><span class="tick">✔</span>
-        <div class="sy">${c.exception?'Cr · Cu':ChemX.ionHTML(el.sym,c.q)}</div><div class="nm">${c.exception?'Krom ve bakır':el.name}${c.q?' iyonu':''}</div>
-        <div class="cf">${c.exception?`Cr: [Ar] ${c.cr}<br>Cu: [Ar] ${c.cu}`:L.showConf?ChemX.confHTML(c.conf):''}</div>
+      return `<article class="sy-card" data-i="${i}" style="--d:${i*60}ms"><span class="z">${c.exception?'24 · 29':c.z}</span><span class="tick">✔</span>
+        <div class="sy">${c.exception?'<sub>24</sub>Cr · <sub>29</sub>Cu':ChemX.ionHTML(el.sym,c.q)}</div><div class="nm">${c.exception?'Krom (24) ve bakır (29)':el.name}${c.q?' iyonu':''}</div>
+        <div class="cf">${c.exception?`<sub>24</sub>Cr: [Ar] ${c.cr}<br><sub>29</sub>Cu: [Ar] ${c.cu}`:L.showConf?ChemX.confHTML(c.conf):''}</div>
         ${showBuilder?`<div class="sy-writing" data-builder="${i}">
           <div class="sy-write-head"><span>Dizilimi oluştur</span><span class="sy-sum-badge" data-sum="${i}">0 e⁻</span></div>
           <div class="sy-builder-cols">
@@ -354,7 +354,7 @@ const KSimetri = (()=>{
       const wr=$('.sy-writing',b);if(wr)wr.hidden=true;
       if(one){b.classList.remove('on');b.classList.add(ok?'sy-answer':'sy-muted');}
       else b.classList.add(good?'right':'wrong');
-      $('.cf',b).innerHTML=c.exception?`Cr: [Ar] ${c.cr}<br>Cu: [Ar] ${c.cu}`:ChemX.confHTML(c.conf,!one||ok);
+      $('.cf',b).innerHTML=c.exception?`<sub>24</sub>Cr: [Ar] ${c.cr}<br><sub>29</sub>Cu: [Ar] ${c.cu}`:ChemX.confHTML(c.conf,!one||ok);
       $('.vd',b).innerHTML='';
     });
     const perfect=right===S.cards.length;
@@ -368,7 +368,7 @@ const KSimetri = (()=>{
     }
     else if(!one){FX.sfx.wrong();}
     dots();
-    const explanation=S.cards[0].exception?'<p class="sy-explanation">Cr: [Ar] 4s¹ 3d⁵ → d yarı dolu. Cu: [Ar] 4s¹ 3d¹⁰ → d tam dolu. Bu dizilimler atomun toplam enerjisinin daha düşük olduğu temel hâllerdir.</p>':'';
+    const explanation=S.cards[0].exception?'<p class="sy-explanation"><sub>24</sub>Cr: [Ar] 4s¹ 3d⁵ → d yarı dolu. <sub>29</sub>Cu: [Ar] 4s¹ 3d¹⁰ → d tam dolu. Bu dizilimler atomun toplam enerjisinin daha düşük olduğu temel hâllerdir.</p>':'';
     const last=S.round>=rounds(S.lv)-1;
     $('#symsg').innerHTML=`<div class="orb-msg ${perfect?'good':'warn'}">${one?(perfect?'🎉 Tebrikler! Doğru cevabı buldun.':'Tekrar incele: yeşil kart küresel simetriktir. Orbitalleri yarı ya da tam doludur.'):(perfect?'✅ Hepsi doğru! Tam isabet.':`${right} / ${PER} kart doğru. Kırmızı kartların son orbitaline bak: yarı ya da tam dolu mu?`)}</div>${explanation}
       <div style="text-align:center"><button class="btn btn-big btn-primary" id="synext">${last?'Sonuçlar 🏁':(one?'Sonraki soru ▶':'Sonraki tur ▶')}</button></div>`;

@@ -605,6 +605,7 @@ html[data-spin] .sphere .sp-rings,html[data-spin] .sphere .sp-blob{animation-pla
 .sy-card .z{position:absolute;left:10px;top:8px;font-weight:900;font-size:13px;color:var(--ink-3)}
 .sy-card .sy{font-family:var(--font-d);font-size:calc(46px * var(--d-scale));font-weight:700;line-height:1.05}
 .sy-card .sy sup{font-size:.45em}
+.sy-card .sy sub{font-size:.45em;font-family:var(--font-b);font-weight:800}
 .sy-card .nm{font-weight:800;font-size:13px;color:var(--ink-2)}
 .sy-card .cf{font-size:13px;font-weight:700;margin-top:6px;min-height:18px;line-height:1.5}
 .sy-card .vd{font-size:12px;font-weight:900;margin-top:4px;min-height:16px}
