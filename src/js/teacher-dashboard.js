@@ -8,6 +8,7 @@
 const TeacherDashboard = (() => {
   const ACTIVITY_LABELS = {
     groupfinding: 'Grup Bulma',
+    groupfamilies: '1A, 2A, 3A, 7A ve 8A Grupları',
     atomnumber: 'Atom Numarası Bulma',
     molworkshop: 'Atomdan Mole, Molden Taneciğe',
     molpackages: 'Mol Kutuları',

@@ -10,22 +10,23 @@ const SUBJECTS = {
     grades:[9,10,11,12],topics:()=>TOPICS,facts:()=>FACTS,greet:'Deneye hazır mısın?',
     titles:['Çaylak Simyacı','Laboratuvar Çırağı','Genç Laborant','Deney Ustası','Kimyager','Baş Kimyager','Molekül Mimarı','Profesör','Nobel Adayı'],
     sections:[
-      {title:'9. Sınıf',grade:9,tiles:[
-      {href:'#/groupfinding',ico:'🧩',t:'Grup Bulma',d:'Elektron dizilimi, proton sayısı ve periyot bilgisinden A ve B gruplarını bulma. Konu anlatımı ve 30 soru.',c1:'#002395',c2:'#e02020',tag:'9. SINIF'},
-      {href:'#/atomnumber',ico:'🔢',t:'Atom Numarası Bulma',d:'Orbital dizilimi ve 2–8 katman dağılımından atom numarasını bul. Anlatım, örnekler ve sorular.',c1:'#002395',c2:'#e02020',tag:'9. SINIF'},
-      {href:'#/metallicbond',ico:'🔩',t:'Metalik Bağ',d:'Tanım, görsel anlatım, örnekler ve dört şıklı soru kartları.',c1:'#002395',c2:'#e02020',tag:'9. SINIF'},
-      {href:'#/ionicbond',ico:'🧂',t:'İyonik Bağ',d:'Tanım, görsel anlatım, örnekler ve dört şıklı soru kartları.',c1:'#002395',c2:'#e02020',tag:'9. SINIF'},
-      {href:'#/covalentbond',ico:'🔗',t:'Kovalent Bağ',d:'Tanım, görsel anlatım, örnekler ve dört şıklı soru kartları.',c1:'#002395',c2:'#e02020',tag:'9. SINIF'},
-      {href:'#/lewis',ico:'🔵',t:'Lewis Nokta Gösterimi',d:'Tanım, görsel anlatım, örnekler ve dört şıklı soru kartları.',c1:'#002395',c2:'#e02020',tag:'9. SINIF'},
-      {href:'#/polarmolecules',ico:'🧲',t:'Polar Moleküller',d:'Tanım, görsel anlatım, örnekler ve dört şıklı soru kartları.',c1:'#002395',c2:'#e02020',tag:'9. SINIF'},
-      {href:'#/apolarmolecules',ico:'⚪',t:'Apolar Moleküller',d:'Tanım, görsel anlatım, örnekler ve dört şıklı soru kartları.',c1:'#002395',c2:'#e02020',tag:'9. SINIF'},
-      {href:'#/atomtoion',ico:'⚛️',t:'Atomdan İyona',d:'Elektron al-ver; katyon, anyon ve iyon yükünü öğren. Konu anlatımı ve örnekler.',c1:'#002395',c2:'#16a34a',tag:'9. SINIF'},
-      {href:'#/periodicproperties',ico:'🧭',t:'Periyodik Özellikler',d:'Atom yarıçapı, iyonlaşma enerjisi ve elektronegatiflik: konu anlatımı, çözümlü örnekler ve sorular.',c1:'#002395',c2:'#e02020',tag:'9. SINIF'},
+      {title:'9. Sınıf · Maarif Modeli Yıllık Plan Sırası',grade:9,tiles:[
+      {href:'#/atom',ico:'⚛️',t:'Atom Kurucu',d:'Proton, nötron, elektron ekle; izotop ve iyon yap.',c1:'#0891b2',c2:'#10b981',tag:'1. TEMA · ATOM'},
+      {href:'#/atomnumber',ico:'🔢',t:'Atom Numarası Bulma',d:'Orbital dizilimi ve 2–8 katman dağılımından atom numarasını bul. Anlatım, örnekler ve sorular.',c1:'#002395',c2:'#e02020',tag:'1. TEMA · ATOM NO'},
+      {href:'#/orbital',ico:'🌀',t:'Orbital Yerleşimi',d:'Aufbau, Pauli ve Hund: elektronları orbitallere yerleştir!',c1:'#4f46e5',c2:'#db2777',tag:'1. TEMA · ORBİTAL'},
+      {href:'#/simetri',ico:'💎',t:'Küresel Simetri',d:'s¹, s², p³, p⁶, d⁵, d¹⁰: hangi atomlar küre gibi dengeli? Keşfet ve avla!',c1:'#0ea5e9',c2:'#6366f1',tag:'1. TEMA · DİZİLİM'},
+      {href:'#/periodic',ico:'🧩',t:'Periyodik Tablo',d:'Periyodik tabloyu tanı, grup numarasını bul; konu anlatımı ve yer bulma etkinliği.',c1:'#16a34a',c2:'#0d9488',tag:'1. TEMA · PERİYODİK'},
+      {href:'#/groupfinding',ico:'🧩',t:'Grup Bulma',d:'Elektron dizilimi, proton sayısı ve periyot bilgisinden A ve B gruplarını bulma. Konu anlatımı ve 30 soru.',c1:'#002395',c2:'#e02020',tag:'1. TEMA · GRUP BULMA'},
+      {href:'#/groupfamilies',ico:'🗂️',t:'1A, 2A, 3A, 7A ve 8A Grupları',d:'Alkali, toprak alkali, toprak metalleri, halojenler ve soy gazlar: konu bilgisi ve 15 soru kartı.',c1:'#7c3aed',c2:'#002395',tag:'1. TEMA · GRUP ÖZELLİKLERİ'},
+      {href:'#/atomtoion',ico:'⚛️',t:'Atomdan İyona',d:'Elektron al-ver; katyon, anyon ve iyon yükünü öğren. Konu anlatımı ve örnekler.',c1:'#002395',c2:'#16a34a',tag:'1. TEMA · İYON'},
+      {href:'#/periodicproperties',ico:'🧭',t:'Periyodik Özellikler',d:'Atom yarıçapı, iyonlaşma enerjisi ve elektronegatiflik: konu anlatımı, çözümlü örnekler ve sorular.',c1:'#002395',c2:'#e02020',tag:'1. TEMA · ÖZELLİKLER'},
+      {href:'#/metallicbond',ico:'🔩',t:'Metalik Bağ',d:'Tanım, görsel anlatım, örnekler ve dört şıklı soru kartları.',c1:'#002395',c2:'#e02020',tag:'2. TEMA · BAĞLAR'},
+      {href:'#/ionicbond',ico:'🧂',t:'İyonik Bağ',d:'Tanım, görsel anlatım, örnekler ve dört şıklı soru kartları.',c1:'#002395',c2:'#e02020',tag:'2. TEMA · BAĞLAR'},
+      {href:'#/covalentbond',ico:'🔗',t:'Kovalent Bağ',d:'Tanım, görsel anlatım, örnekler ve dört şıklı soru kartları.',c1:'#002395',c2:'#e02020',tag:'2. TEMA · BAĞLAR'},
+      {href:'#/lewis',ico:'🔵',t:'Lewis Nokta Gösterimi',d:'Tanım, görsel anlatım, örnekler ve dört şıklı soru kartları.',c1:'#002395',c2:'#e02020',tag:'2. TEMA · LEWİS'},
+      {href:'#/polarmolecules',ico:'🧲',t:'Polar Moleküller',d:'Tanım, görsel anlatım, örnekler ve dört şıklı soru kartları.',c1:'#002395',c2:'#e02020',tag:'2. TEMA · POLARLIK'},
+      {href:'#/apolarmolecules',ico:'⚪',t:'Apolar Moleküller',d:'Tanım, görsel anlatım, örnekler ve dört şıklı soru kartları.',c1:'#002395',c2:'#e02020',tag:'2. TEMA · POLARLIK'},
       {href:'#/mebkimya9',ico:'📘',t:'MEB Kimya Ders Kitabı',d:'9. sınıf Maarif Modeli · Güncel MEB kitabını PDF olarak aç.',c1:'#002395',c2:'#2563eb',tag:'PDF · 9. SINIF'},
-      {href:'#/atom',ico:'⚛️',t:'Atom Kurucu',d:'Proton, nötron, elektron ekle; izotop ve iyon yap.',c1:'#0891b2',c2:'#10b981',tag:'SİMÜLASYON'},
-      {href:'#/orbital',ico:'🌀',t:'Orbital Yerleşimi',d:'Aufbau, Pauli ve Hund: elektronları orbitallere yerleştir!',c1:'#4f46e5',c2:'#db2777',tag:'SİMÜLASYON'},
-      {href:'#/simetri',ico:'💎',t:'Küresel Simetri',d:'s¹, s², p³, p⁶, d⁵, d¹⁰: hangi atomlar küre gibi dengeli? Keşfet ve avla!',c1:'#0ea5e9',c2:'#6366f1',tag:'9. SINIF'},
-      {href:'#/periodic',ico:'🧩',t:'Periyodik Tablo',d:'Periyodik tabloyu tanı, grup numarasını bul; konu anlatımı ve yer bulma etkinliği.',c1:'#16a34a',c2:'#0d9488',tag:'9. SINIF'},
       ]},
       {title:'10. Sınıf',grade:10,tiles:[
       {href:'#/gaslessons',ico:'🎈',t:'Gazlar',d:'Gazların özellikleri, birimler ve dört gaz yasası: konu anlatımı ve hareketli tanecik modelleri.',c1:'#002395',c2:'#e02020',tag:'10. SINIF'},
@@ -48,7 +49,7 @@ const SUBJECTS = {
       {href:'#/admin',ico:'🛠️',t:'Öğretmen Paneli',d:'Kendi sorularını, şıklarını ve denklemlerini ekle.',c1:'#334155',c2:'#475569',tag:'ÖĞRETMEN'},
       ]},
     ],
-    routes:['groupfinding','atomnumber','gaslessons','metallicbond','ionicbond','covalentbond','lewis','polarmolecules','apolarmolecules','atomtoion','periodicproperties','chemicalcalculations','mebkimya10','mebkimya9','molworkshop','molpackages','countingshop','yieldpurity','molvisual','balance','atom','orbital','simetri','periodic','grup','precipitation','redox','ph','gaslaws','gas'],
+    routes:['groupfinding','groupfamilies','atomnumber','gaslessons','metallicbond','ionicbond','covalentbond','lewis','polarmolecules','apolarmolecules','atomtoion','periodicproperties','chemicalcalculations','mebkimya10','mebkimya9','molworkshop','molpackages','countingshop','yieldpurity','molvisual','balance','atom','orbital','simetri','periodic','grup','precipitation','redox','ph','gaslaws','gas'],
   },
   matematik:{
     id:'matematik',name:'Matematik',icon:'📐',mascot:'Piko',c1:'#f59e0b',c2:'#ef4444',
@@ -110,6 +111,7 @@ const BADGES = [
   {id:'streak3',sub:'all',icon:'🔥',name:'3 Günlük Seri',desc:'Üst üste 3 gün etkinlik çöz'},
   {id:'streak7',sub:'all',icon:'⚡',name:'Haftanın Şampiyonu',desc:'Üst üste 7 gün çalışma serisi yap'},
   {id:'groupMaster',sub:'kimya',icon:'🧩',name:'Grup Avcısı',desc:'Grup Bulma testini hatasız tamamla'},
+  {id:'familyMaster',sub:'kimya',icon:'🗂️',name:'Grup Aileleri Uzmanı',desc:'1A, 2A, 3A, 7A ve 8A soru kartlarının tamamını çöz'},
   {id:'atomNumMaster',sub:'kimya',icon:'🔢',name:'Atom Kâşifi',desc:'Atom Numarası Bulma testini tamamla'},
   {id:'molMaster',sub:'kimya',icon:'⚗️',name:'Mol Ustası',desc:'Mol etkinliklerinden birini başarıyla tamamla'},
   {id:'bondMaster',sub:'kimya',icon:'🔗',name:'Bağ Mimarı',desc:'Kimyasal Bağlar soru kartlarını tamamla'},
@@ -434,7 +436,7 @@ const Menu = {
 /* ---------- Yönlendirici ---------- */
 const Router = (()=>{
   const screens={dersler:SubjectPicker,menu:Menu,quiz:Quiz,admin:Admin,profile:ProfilePage,teacher:TeacherDashboard,
-    groupfinding:GroupFinding,atomnumber:AtomNumberLesson,gaslessons:GasLessons,metallicbond:BondLessons.screens[0],ionicbond:BondLessons.screens[1],covalentbond:BondLessons.screens[2],lewis:BondLessons.screens[3],polarmolecules:BondLessons.screens[4],apolarmolecules:BondLessons.screens[5],atomtoion:AtomToIon,periodicproperties:PeriodicProperties,chemicalcalculations:ChemicalCalculations,mebkimya10:MEBChemistryBook10,mebkimya9:MEBChemistryBook,molworkshop:MolWorkshop,molpackages:MolPackages,countingshop:CountingShop,yieldpurity:YieldPurity,molvisual:MolVisual,balance:Balance,atom:AtomBuilder,orbital:Orbital,simetri:KSimetri,periodic:PeriodicHandout,grup:KGrup,redox:RedoxSim,precipitation:PrecipitationSim,ph:PHLab,gaslaws:GasLaws,gas:GasSim,
+    groupfinding:GroupFinding,groupfamilies:GroupFamilies,atomnumber:AtomNumberLesson,gaslessons:GasLessons,metallicbond:BondLessons.screens[0],ionicbond:BondLessons.screens[1],covalentbond:BondLessons.screens[2],lewis:BondLessons.screens[3],polarmolecules:BondLessons.screens[4],apolarmolecules:BondLessons.screens[5],atomtoion:AtomToIon,periodicproperties:PeriodicProperties,chemicalcalculations:ChemicalCalculations,mebkimya10:MEBChemistryBook10,mebkimya9:MEBChemistryBook,molworkshop:MolWorkshop,molpackages:MolPackages,countingshop:CountingShop,yieldpurity:YieldPurity,molvisual:MolVisual,balance:Balance,atom:AtomBuilder,orbital:Orbital,simetri:KSimetri,periodic:PeriodicHandout,grup:KGrup,redox:RedoxSim,precipitation:PrecipitationSim,ph:PHLab,gaslaws:GasLaws,gas:GasSim,
     mbalon:MBalloon,mpizza:MPizza,msaat:MClock,mgrafik:MGraph,mdenklem:MEquation};
   let current=null,forced=null;
   const parse=h=>(String(h||'').replace(/^#\/?/,'')).split('?')[0];
