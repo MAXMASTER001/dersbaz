@@ -14,6 +14,7 @@ const TeacherDashboard = (() => {
     molpackages: 'Mol Kutuları',
     countingshop: 'Say, Grupla, Mole Ulaş',
     molvisual: 'Molü Gör, Soruyu Çöz',
+    molquiz: 'Mol Kavramı Soru Kartları',
     chemicalcalculations: 'Kimyasal Hesaplamalar',
     periodicproperties: 'Periyodik Özellikler',
     chemicalbonds: 'Kimyasal Bağlar',
