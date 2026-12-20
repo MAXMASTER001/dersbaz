@@ -14,6 +14,7 @@ const SUBJECTS = {
       {href:'#/atom',ico:'⚛️',t:'Atom Kurucu',d:'Proton, nötron, elektron ekle; izotop ve iyon yap.',c1:'#0891b2',c2:'#10b981',tag:'1. TEMA · ATOM'},
       {href:'#/atomnumber',ico:'🔢',t:'Atom Numarası Bulma',d:'Orbital dizilimi ve 2–8 katman dağılımından atom numarasını bul. Anlatım, örnekler ve sorular.',c1:'#002395',c2:'#e02020',tag:'1. TEMA · ATOM NO'},
       {href:'#/orbital',ico:'🌀',t:'Orbital Yerleşimi',d:'Aufbau, Pauli ve Hund: elektronları orbitallere yerleştir!',c1:'#4f46e5',c2:'#db2777',tag:'1. TEMA · ORBİTAL'},
+      {href:'#/orbitalenergy',ico:'📊',t:'Orbital Enerjileri Soru Kartı',d:'Madelung (n + l) kuralı ile orbitallerin enerjilerinin kıyaslanması: 12 dört şıklı soru.',c1:'#4f46e5',c2:'#0284c7',tag:'1. TEMA · ORBİTAL ENERJİ'},
       {href:'#/simetri',ico:'💎',t:'Küresel Simetri',d:'s¹, s², p³, p⁶, d⁵, d¹⁰: hangi atomlar küre gibi dengeli? Keşfet ve avla!',c1:'#0ea5e9',c2:'#6366f1',tag:'1. TEMA · DİZİLİM'},
       {href:'#/periodic',ico:'🧩',t:'Periyodik Tablo',d:'Periyodik tabloyu tanı, grup numarasını bul; konu anlatımı ve yer bulma etkinliği.',c1:'#16a34a',c2:'#0d9488',tag:'1. TEMA · PERİYODİK'},
       {href:'#/groupfinding',ico:'🧩',t:'Grup Bulma',d:'Elektron dizilimi, proton sayısı ve periyot bilgisinden A ve B gruplarını bulma. Konu anlatımı ve 30 soru.',c1:'#002395',c2:'#e02020',tag:'1. TEMA · GRUP BULMA'},
@@ -23,6 +24,7 @@ const SUBJECTS = {
       {href:'#/metallicbond',ico:'🔩',t:'Metalik Bağ',d:'Tanım, görsel anlatım, örnekler ve dört şıklı soru kartları.',c1:'#002395',c2:'#e02020',tag:'2. TEMA · BAĞLAR'},
       {href:'#/ionicbond',ico:'🧂',t:'İyonik Bağ',d:'Tanım, görsel anlatım, örnekler ve dört şıklı soru kartları.',c1:'#002395',c2:'#e02020',tag:'2. TEMA · BAĞLAR'},
       {href:'#/covalentbond',ico:'🔗',t:'Kovalent Bağ',d:'Tanım, görsel anlatım, örnekler ve dört şıklı soru kartları.',c1:'#002395',c2:'#e02020',tag:'2. TEMA · BAĞLAR'},
+      {href:'#/bondenergy',ico:'⚡',t:'Atomlarda Bağ Enerjisi',d:'Bağ kırılması–oluşması, bağ sayısı, bağ uzunluğu karşılaştırması ve 10 dört şıklı soru.',c1:'#ea580c',c2:'#dc2626',tag:'2. TEMA · BAĞ ENERJİSİ'},
       {href:'#/lewis',ico:'🔵',t:'Lewis Nokta Gösterimi',d:'Tanım, görsel anlatım, örnekler ve dört şıklı soru kartları.',c1:'#002395',c2:'#e02020',tag:'2. TEMA · LEWİS'},
       {href:'#/polarmolecules',ico:'🧲',t:'Polar Moleküller',d:'Tanım, görsel anlatım, örnekler ve dört şıklı soru kartları.',c1:'#002395',c2:'#e02020',tag:'2. TEMA · POLARLIK'},
       {href:'#/apolarmolecules',ico:'⚪',t:'Apolar Moleküller',d:'Tanım, görsel anlatım, örnekler ve dört şıklı soru kartları.',c1:'#002395',c2:'#e02020',tag:'2. TEMA · POLARLIK'},
@@ -53,7 +55,7 @@ const SUBJECTS = {
       {href:'#/admin',ico:'🛠️',t:'Öğretmen Paneli',d:'Kendi sorularını, şıklarını ve denklemlerini ekle.',c1:'#334155',c2:'#475569',tag:'ÖĞRETMEN'},
       ]},
     ],
-    routes:['groupfinding','groupfamilies','atomnumber','gaslessons','gasquiz','idealgas','metallicbond','ionicbond','covalentbond','lewis','polarmolecules','apolarmolecules','atomtoion','periodicproperties','chemicalcalculations','mebkimya10','mebkimya9','molworkshop','molpackages','countingshop','yieldpurity','molvisual','molquiz','balance','atom','orbital','simetri','periodic','grup','precipitation','redox','acidbase','ph','gaslaws','gas'],
+    routes:['groupfinding','groupfamilies','atomnumber','gaslessons','gasquiz','idealgas','metallicbond','ionicbond','covalentbond','bondenergy','lewis','polarmolecules','apolarmolecules','atomtoion','periodicproperties','chemicalcalculations','mebkimya10','mebkimya9','molworkshop','molpackages','countingshop','yieldpurity','molvisual','molquiz','balance','atom','orbital','orbitalenergy','simetri','periodic','grup','precipitation','redox','acidbase','ph','gaslaws','gas'],
   },
   matematik:{
     id:'matematik',name:'Matematik',icon:'📐',mascot:'Piko',c1:'#f59e0b',c2:'#ef4444',
@@ -440,7 +442,7 @@ const Menu = {
 /* ---------- Yönlendirici ---------- */
 const Router = (()=>{
   const screens={dersler:SubjectPicker,menu:Menu,quiz:Quiz,admin:Admin,profile:ProfilePage,teacher:TeacherDashboard,
-    groupfinding:GroupFinding,groupfamilies:GroupFamilies,atomnumber:AtomNumberLesson,gaslessons:GasLessons,gasquiz:GasQuiz,idealgas:IdealGasLesson,metallicbond:BondLessons.screens[0],ionicbond:BondLessons.screens[1],covalentbond:BondLessons.screens[2],lewis:BondLessons.screens[3],polarmolecules:BondLessons.screens[4],apolarmolecules:BondLessons.screens[5],atomtoion:AtomToIon,periodicproperties:PeriodicProperties,chemicalcalculations:ChemicalCalculations,mebkimya10:MEBChemistryBook10,mebkimya9:MEBChemistryBook,molworkshop:MolWorkshop,molpackages:MolPackages,countingshop:CountingShop,yieldpurity:YieldPurity,molvisual:MolVisual,molquiz:MolQuiz,balance:Balance,atom:AtomBuilder,orbital:Orbital,simetri:KSimetri,periodic:PeriodicHandout,grup:KGrup,redox:RedoxSim,precipitation:PrecipitationSim,acidbase:AcidBaseLesson,ph:PHLab,gaslaws:GasLaws,gas:GasSim,
+    groupfinding:GroupFinding,groupfamilies:GroupFamilies,atomnumber:AtomNumberLesson,gaslessons:GasLessons,gasquiz:GasQuiz,idealgas:IdealGasLesson,metallicbond:BondLessons.screens[0],ionicbond:BondLessons.screens[1],covalentbond:BondLessons.screens[2],bondenergy:BondEnergyLesson,lewis:BondLessons.screens[3],polarmolecules:BondLessons.screens[4],apolarmolecules:BondLessons.screens[5],atomtoion:AtomToIon,periodicproperties:PeriodicProperties,chemicalcalculations:ChemicalCalculations,mebkimya10:MEBChemistryBook10,mebkimya9:MEBChemistryBook,molworkshop:MolWorkshop,molpackages:MolPackages,countingshop:CountingShop,yieldpurity:YieldPurity,molvisual:MolVisual,molquiz:MolQuiz,balance:Balance,atom:AtomBuilder,orbital:Orbital,orbitalenergy:OrbitalEnergyQuiz,simetri:KSimetri,periodic:PeriodicHandout,grup:KGrup,redox:RedoxSim,precipitation:PrecipitationSim,acidbase:AcidBaseLesson,ph:PHLab,gaslaws:GasLaws,gas:GasSim,
     mbalon:MBalloon,mpizza:MPizza,msaat:MClock,mgrafik:MGraph,mdenklem:MEquation};
   let current=null,forced=null;
   const parse=h=>(String(h||'').replace(/^#\/?/,'')).split('?')[0];
