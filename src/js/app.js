@@ -14,7 +14,7 @@ const SUBJECTS = {
       {href:'#/atom',ico:'⚛️',t:'Atom Kurucu',d:'Proton, nötron, elektron ekle; izotop ve iyon yap.',c1:'#0891b2',c2:'#10b981',tag:'1. TEMA · ATOM'},
       {href:'#/atomnumber',ico:'🔢',t:'Atom Numarası Bulma',d:'Orbital dizilimi ve 2–8 katman dağılımından atom numarasını bul. Anlatım, örnekler ve sorular.',c1:'#002395',c2:'#e02020',tag:'1. TEMA · ATOM NO'},
       {href:'#/orbital',ico:'🌀',t:'Orbital Yerleşimi',d:'Aufbau, Pauli ve Hund: elektronları orbitallere yerleştir!',c1:'#4f46e5',c2:'#db2777',tag:'1. TEMA · ORBİTAL'},
-      {href:'#/orbitalenergy',ico:'📊',t:'Atom Orbitallerinin Bağıl Enerjileri',d:'(n + l) kuralı, etkileşimli bağıl enerji diyagramı, orbital kıyaslayıcı ve 12 dört şıklı soru.',c1:'#4f46e5',c2:'#0284c7',tag:'1. TEMA · BAĞIL ENERJİ'},
+      {href:'#/orbitalenergy',ico:'📊',t:'Atom Orbitallerinin Bağıl Enerjileri',d:'Artan bağıl enerji diyagramı, orbital dolma sırası, ikili kıyaslayıcı ve 12 dört şıklı soru.',c1:'#4f46e5',c2:'#0284c7',tag:'1. TEMA · BAĞIL ENERJİ'},
       {href:'#/simetri',ico:'💎',t:'Küresel Simetri',d:'s¹, s², p³, p⁶, d⁵, d¹⁰: hangi atomlar küre gibi dengeli? Keşfet ve avla!',c1:'#0ea5e9',c2:'#6366f1',tag:'1. TEMA · DİZİLİM'},
       {href:'#/periodic',ico:'🧩',t:'Periyodik Tablo',d:'Periyodik tabloyu tanı, grup numarasını bul; konu anlatımı ve yer bulma etkinliği.',c1:'#16a34a',c2:'#0d9488',tag:'1. TEMA · PERİYODİK'},
       {href:'#/groupfinding',ico:'🧩',t:'Grup Bulma',d:'Elektron dizilimi, proton sayısı ve periyot bilgisinden A ve B gruplarını bulma. Konu anlatımı ve 30 soru.',c1:'#002395',c2:'#e02020',tag:'1. TEMA · GRUP BULMA'},

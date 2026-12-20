@@ -21,30 +21,30 @@ const Exam9D1Y2 = (() => {
     // --- 1. ORBİTALLERİN BAĞIL ENERJİSİ (1–3) ---
     {
       cat: 'bagil_enerji',
-      topic: 'Orbitallerin Bağıl Enerjisi · Eşit (n + l)',
+      topic: 'Orbitallerin Bağıl Enerjisi · 3d, 4p ve 5s',
       source: 'MEB 1. Dönem 2. Yazılı Senaryo',
-      badges: [['3d (3+2=5)', '4p (4+1=5)'], ['5s (5+0=5)', 's=0 · p=1 · d=2']],
+      badges: [['3d', '4p'], ['5s', 'Bağıl enerji sırası']],
       q: 'Çok elektronlu bir atomda 3d, 4p ve 5s orbitallerinin bağıl enerjilerinin büyükten küçüğe sıralaması hangisidir?',
       options: ['3d > 4p > 5s', '4p > 5s > 3d', '5s > 4p > 3d', '5s = 4p = 3d'],
       correct: 2,
-      hint: 'Üç orbitalin de n + l toplamı 5’tir; baş kuantum sayısı (n) büyük olanın enerjisi büyüktür.',
-      why: 'n + l değerleri eşit (= 5) olduğunda baş kuantum sayısı (n) büyüdükçe bağıl enerji artar: 5s > 4p > 3d.'
+      hint: 'Elektronların artan enerji sırasına göre yerleşme düzenini hatırla: … 4s < 3d < 4p < 5s.',
+      why: 'Bağıl enerji diyagramında sırayla 3d < 4p < 5s geldiğinden büyükten küçüğe sıralama 5s > 4p > 3d olur.'
     },
     {
       cat: 'bagil_enerji',
       topic: 'Orbitallerin Bağıl Enerjisi · 4s ve 3d',
       source: 'MEB Kontrol Noktası Tarzı',
-      badges: [['4s', 'n=4, l=0'], ['3d', 'n=3, l=2']],
+      badges: [['4s', '4. enerji düzeyi'], ['3d', '3. enerji düzeyi']],
       q: 'Çok elektronlu bir atomda elektronların 3d yerine önce 4s orbitaline yerleşmesinin temel nedeni nedir?',
       options: [
-        '4s’nin n + l değeri (4) 3d’nin n + l değerinden (5) küçük olduğundan bağıl enerjisi daha düşüktür.',
+        '4s orbitalinin bağıl enerjisi 3d orbitalinin bağıl enerjisinden daha düşüktür.',
         '4s orbitali daha fazla elektron alabildiği için önce dolar.',
         '3d orbitali çekirdeğe 4s’den daha uzaktır.',
         'Hund kuralına göre s orbitalleri her zaman en son dolar.'
       ],
       correct: 0,
       hint: 'Aufbau kuralına göre elektronlar bağıl enerjisi en düşük orbitalden başlayarak yerleşir.',
-      why: '4s için n + l = 4, 3d için n + l = 5’tir. 4s’nin bağıl enerjisi daha düşük olduğu için elektronlar önce 4s orbitaline yerleşir.'
+      why: 'Çok elektronlu atomlarda 4s orbitalinin bağıl enerjisi 3d’den daha düşük olduğu için (4s < 3d) elektronlar önce 4s’ye yerleşir.'
     },
     {
       cat: 'bagil_enerji',
