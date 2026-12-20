@@ -23,7 +23,7 @@ const ProfilePage = (() => {
     balance: 'Denkleştirme Lab.',
     atom: 'Atom Kurucu',
     orbital: 'Orbital Yerleşimi',
-    orbitalenergy: 'Orbitallerin Enerjilerinin Kıyaslanması',
+    orbitalenergy: 'Atom Orbitallerinin Bağıl Enerjileri',
     simetri: 'Küresel Simetri',
     grup: 'Periyodik Tablo Yer Bulma',
     acidbase: 'Asitler ve Bazlar',
