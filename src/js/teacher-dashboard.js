@@ -20,6 +20,7 @@ const TeacherDashboard = (() => {
     chemicalbonds: 'Kimyasal Bağlar',
     bondenergy: 'Atomlarda Bağ Enerjisi',
     exam9d1y2: '9. Sınıf 1. Dönem 2. Yazılı (20 Soru)',
+    exam9d2y2: '9. Sınıf 2. Dönem 2. Yazılı (20 Soru)',
     balance: 'Denkleştirme Lab.',
     atom: 'Atom Kurucu',
     orbital: 'Orbital Yerleşimi',
