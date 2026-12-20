@@ -19,6 +19,7 @@ const TeacherDashboard = (() => {
     periodicproperties: 'Periyodik Özellikler',
     chemicalbonds: 'Kimyasal Bağlar',
     bondenergy: 'Atomlarda Bağ Enerjisi',
+    exam9d1y2: '9. Sınıf 1. Dönem 2. Yazılı (20 Soru)',
     balance: 'Denkleştirme Lab.',
     atom: 'Atom Kurucu',
     orbital: 'Orbital Yerleşimi',
