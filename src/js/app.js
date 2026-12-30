@@ -480,6 +480,7 @@ const Router = (()=>{
     menuBack.textContent='← '+App.subject().name+' menüsüne dön';
     $('#btn-class-back').hidden=menuBack.hidden||App.subject().id!=='kimya';
     if(current&&current.unmount) current.unmount();
+    if(typeof FX!=='undefined'&&FX.stopNarration) FX.stopNarration();
     $$('.feedback,.modal-back,.banner,.speech').forEach(f=>f.remove());
     const app=$('#app');app.innerHTML='';
     window.scrollTo(0,0);
@@ -515,6 +516,19 @@ const Router = (()=>{
   const syncSound=()=>{sb.textContent=FX.soundOn?'🔊':'🔇';};
   syncSound();
   sb.onclick=()=>{FX.setSound(!FX.soundOn);syncSound();FX.sfx.click();};
+  const ra=$('#btn-read-aloud');
+  if(ra){
+    const syncRead=()=>{const on=FX.isNarrating('page-read');ra.textContent=on?'⏹ Durdur':'🗣️ Sesli dinle';ra.setAttribute('aria-pressed',String(on));ra.classList.toggle('btn-primary',on);ra.classList.toggle('btn-ghost',!on);};
+    ra.onclick=()=>{
+      if(FX.isNarrating('page-read')){FX.stopNarration();syncRead();return;}
+      const clone=$('#app').cloneNode(true);
+      clone.querySelectorAll('nav,button,select,input,textarea,svg,script,style,[hidden],.pf-no-print').forEach(el=>el.remove());
+      const txt=(clone.textContent||'').replace(/\s+/g,' ').trim();
+      if(!txt){UI.toast('Bu ekranda okunacak konu metni bulunamadı.');return;}
+      FX.narrate({text:txt,key:'page-read',onEnd:syncRead});
+      syncRead();
+    };
+  }
   $('#btn-full').onclick=()=>{
     if(document.fullscreenElement) document.exitFullscreen();
     else document.documentElement.requestFullscreen?.().catch(()=>UI.toast('Tam ekran desteklenmiyor.','bad'));
