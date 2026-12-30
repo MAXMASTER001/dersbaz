@@ -104,67 +104,7 @@ const FX = (()=>{
     down(){tone(500,.07,'triangle',.07,0,-200);},
     combo(){[880,1109,1319].forEach((f,i)=>tone(f,.12,'square',.05,i*.05));},
   };
-  let narrateAudio=null;
-  let narrateUtter=null;
-  let narrateKey=null;
-  let narrateOnEnd=null;
-  function chemSpeechText(str){
-    const sup={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁺':' artı ','⁻':' eksi '};
-    const sub={'₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9'};
-    return String(str||'')
-      .replace(/([1-7][spdf])([⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g,(_,o,e)=>`${o[0]} ${o[1]} ${e.split('').map(c=>sup[c]||c).join('')}, `)
-      .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]/g,c=>sup[c]||c)
-      .replace(/[₀₁₂₃₄₅₆₇₈₉]/g,c=>sub[c]||c)
-      .replace(/→/g,' ok ').replace(/⇌/g,' denge oku ').replace(/·/g,', ').replace(/–|—/g,', ')
-      .replace(/\bZ\s*=/g,'atom numarası eşittir ')
-      .replace(/\s+/g,' ').trim();
-  }
-  function stopNarration(){
-    const cb=narrateOnEnd;
-    narrateKey=null;narrateOnEnd=null;
-    if(narrateAudio){try{narrateAudio.onended=null;narrateAudio.onerror=null;narrateAudio.pause();narrateAudio.currentTime=0;}catch(e){}narrateAudio=null;}
-    if(narrateUtter&&window.speechSynthesis){try{window.speechSynthesis.cancel();}catch(e){}narrateUtter=null;}
-    if(typeof cb==='function'){try{cb();}catch(e){}}
-  }
-  function isNarrating(key){return key?narrateKey===key:narrateKey!==null;}
-  function speakText(text,key,onEnd){
-    if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){stopNarration();return false;}
-    try{
-      const synth=window.speechSynthesis;
-      synth.cancel();
-      const msg=new window.SpeechSynthesisUtterance(chemSpeechText(text));
-      msg.lang='tr-TR';msg.rate=.96;msg.pitch=1.08;msg.volume=.95;
-      const voices=synth.getVoices();
-      const voice=voices.find(v=>/^tr(?:-|_)/i.test(v.lang)&&/yelda|emel|filiz|seda|female|kadın/i.test(v.name))
-        ||voices.find(v=>/^tr(?:-|_)/i.test(v.lang)&&v.localService)
-        ||voices.find(v=>/^tr(?:-|_)/i.test(v.lang));
-      if(voice)msg.voice=voice;
-      narrateKey=key||'tts';narrateUtter=msg;narrateOnEnd=onEnd||null;
-      msg.onend=msg.onerror=()=>{if(narrateUtter===msg)stopNarration();};
-      synth.speak(msg);
-      return true;
-    }catch(e){stopNarration();return false;}
-  }
-  function narrate({src,text,key,onEnd}={}){
-    const targetKey=key||'narration';
-    if(narrateKey===targetKey){stopNarration();return false;}
-    stopNarration();
-    if(src){
-      try{
-        const audio=new Audio(src);
-        audio.volume=.95;
-        narrateAudio=audio;narrateKey=targetKey;narrateOnEnd=onEnd||null;
-        audio.onended=()=>{if(narrateAudio===audio)stopNarration();};
-        audio.onerror=()=>{if(narrateAudio===audio){narrateAudio=null;if(text)speakText(text,targetKey,onEnd);else stopNarration();}};
-        const p=audio.play();
-        if(p&&typeof p.catch==='function')p.catch(()=>{if(narrateAudio===audio){narrateAudio=null;if(text)speakText(text,targetKey,onEnd);else stopNarration();}});
-        return true;
-      }catch(e){}
-    }
-    if(text) return speakText(text,targetKey,onEnd);
-    return false;
-  }
-  function setSound(on){soundOn=on;if(!on){stopNarration();if(tebrikAudio){try{tebrikAudio.pause();tebrikAudio.currentTime=0;}catch(e){}}if(alkisAudio){try{alkisAudio.pause();alkisAudio.currentTime=0;}catch(e){}}if(congratulations&&window.speechSynthesis){window.speechSynthesis.cancel();congratulations=null;}}const s=Store.settings();s.sound=on;Store.saveSettings(s);}
+  function setSound(on){soundOn=on;if(!on){if(tebrikAudio){try{tebrikAudio.pause();tebrikAudio.currentTime=0;}catch(e){}}if(alkisAudio){try{alkisAudio.pause();alkisAudio.currentTime=0;}catch(e){}}if(congratulations&&window.speechSynthesis){window.speechSynthesis.cancel();congratulations=null;}}const s=Store.settings();s.sound=on;Store.saveSettings(s);}
 
   /* ---- Parçacık / konfeti ---- */
   const cv=document.getElementById('fx-canvas');
@@ -273,6 +213,6 @@ const FX = (()=>{
   }
   requestAnimationFrame(bgStep);
 
-  return {sfx,setSound,get soundOn(){return soundOn;},narrate,stopNarration,isNarrating,chemSpeechText,burst,confetti,bubbles,floatText,banner,flash,shake,celebrate,centerOf};
+  return {sfx,setSound,get soundOn(){return soundOn;},burst,confetti,bubbles,floatText,banner,flash,shake,celebrate,centerOf};
 })();
 
